@@ -1,0 +1,184 @@
+{
+  "cases": [
+    {
+      "input": "tian1 tan2",
+      "dialect": "meixian",
+      "chars": "天壇",
+      "profile": "standard",
+      "expected_hps_ext": "tian1 tan2",
+      "expected_tone_values": [
+        "45",
+        "11"
+      ],
+      "rules_applied": [
+        "meixian:yinping_44_to_45_before_low_onset"
+      ]
+    },
+    {
+      "input": "tian1 ziang3",
+      "dialect": "meixian",
+      "chars": "天井",
+      "profile": "standard",
+      "expected_hps_ext": "tian1 ziang3",
+      "expected_tone_values": [
+        "45",
+        "31"
+      ],
+      "rules_applied": [
+        "meixian:yinping_44_to_45_before_low_onset"
+      ]
+    },
+    {
+      "input": "guan5 cun1",
+      "dialect": "meixian",
+      "chars": "貫穿",
+      "profile": "traditional",
+      "expected_hps_ext": "guan5 cun1",
+      "expected_tone_values": [
+        "55",
+        "44"
+      ],
+      "rules_applied": [
+        "meixian:qusheng_52_to_55_before_high_onset"
+      ]
+    },
+    {
+      "input": "pag8 sied7 sied7 li3",
+      "dialect": "wuhua",
+      "chars": "白雪雪哩",
+      "profile": "standard",
+      "expected_hps_ext": "pag8 sied7 sied7 di1",
+      "expected_tone_values": [
+        "5",
+        "1",
+        "1",
+        "55"
+      ],
+      "rules_applied": [
+        "wuhua:li_assim_d_to_d+wuhua:li_tone_3_to_1_redup"
+      ]
+    },
+    {
+      "input": "xiong1 xiong1 li3",
+      "dialect": "wuhua",
+      "chars": "香香哩",
+      "profile": "standard",
+      "expected_hps_ext": "xiong1 xiong1 ngi1",
+      "expected_tone_values": [
+        "55",
+        "55",
+        "55"
+      ],
+      "rules_applied": [
+        "wuhua:li_assim_ng_to_ng+wuhua:li_tone_3_to_1_redup"
+      ]
+    },
+    {
+      "input": "tiem2 tiem2 li3",
+      "dialect": "wuhua",
+      "chars": "甜甜哩",
+      "profile": "standard",
+      "expected_hps_ext": "tiem2 tiem2 mi1",
+      "expected_tone_values": [
+        "35",
+        "35",
+        "55"
+      ],
+      "rules_applied": [
+        "wuhua:li_assim_m_to_m+wuhua:li_tone_3_to_1_redup"
+      ]
+    },
+    {
+      "input": "hau3 shii3",
+      "dialect": "changting",
+      "chars": "好使",
+      "profile": "standard",
+      "expected_hps_ext": "hau2 shii3",
+      "expected_tone_values": [
+        "24",
+        "42"
+      ],
+      "rules_applied": [
+        "changting:shang_3_to_2_before_shang"
+      ]
+    },
+    {
+      "input": "da3 gi5",
+      "dialect": "changting",
+      "chars": "打記",
+      "profile": "rao",
+      "expected_hps_ext": "da3 gi5",
+      "expected_tone_values": [
+        "42",
+        "54"
+      ],
+      "rules_applied": []
+    },
+    {
+      "input": "san1 go1",
+      "dialect": "mcp:臺灣四縣腔",
+      "chars": "山歌",
+      "profile": "standard",
+      "expected_hps_ext": "san2 go1",
+      "expected_tone_values": [
+        "11",
+        "24"
+      ],
+      "rules_applied": [
+        "sixian:yinping_1_to_2_before_1_2_7"
+      ]
+    },
+    {
+      "input": "san1 hau3",
+      "dialect": "mcp:臺灣四縣腔",
+      "chars": "山好",
+      "profile": "standard",
+      "expected_hps_ext": "san1 hau3",
+      "expected_tone_values": [
+        "24",
+        "31"
+      ],
+      "rules_applied": []
+    },
+    {
+      "input": "hau3 siid8 fan5",
+      "dialect": "mcp:臺灣海陸腔",
+      "chars": "好食飯",
+      "profile": "standard",
+      "expected_hps_ext": "hau6 siid7 fan5",
+      "expected_tone_values": [
+        "33",
+        "5",
+        "11"
+      ],
+      "rules_applied": [
+        "hailu:shang_3_to_6_nonfinal",
+        "hailu:yangru_8_to_7_nonfinal"
+      ]
+    },
+    {
+      "input": "rhid7 ha5",
+      "dialect": "dabu-baihou",
+      "chars": "一下",
+      "profile": "standard",
+      "expected_hps_ext": "rhid7 ha5",
+      "expected_tone_values": [
+        "21",
+        "51"
+      ],
+      "rules_applied": []
+    },
+    {
+      "input": "gim1 ngid7",
+      "dialect": "huiyang",
+      "chars": "今日",
+      "profile": "standard",
+      "expected_hps_ext": "gim1 ngid7",
+      "expected_tone_values": [
+        "44",
+        "1"
+      ],
+      "rules_applied": []
+    }
+  ]
+}

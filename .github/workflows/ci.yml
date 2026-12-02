@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python (${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install PyHakka and dev dependencies
+        run: |
+          python -m pip install --upgrade pip build
+          pip install -e "./python[dev]"
+      - name: Lint with ruff
+        run: ruff check --config python/pyproject.toml python/src python/tests scripts
+      - name: Test with pytest
+        run: pytest python/tests -v
+      - name: Verify Python package build
+        run: python -m build ./python
+
+  js:
+    name: Node.js (${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Run @hakkacl/hakka tests
+        working-directory: js
+        run: npm test
+      - name: Verify npm pack
+        working-directory: js
+        run: npm pack --dry-run
+
+  rust:
+    name: Rust (stable)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - name: Check formatting
+        working-directory: rust
+        run: cargo fmt --all -- --check
+      - name: Clippy
+        working-directory: rust
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Run tests and doctests
+        working-directory: rust
+        run: |
+          cargo test --all-targets
+          cargo test --doc
+      - name: Verify crate packaging
+        working-directory: rust
+        run: cargo package --allow-dirty --list

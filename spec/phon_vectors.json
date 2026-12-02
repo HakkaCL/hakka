@@ -1,0 +1,453 @@
+{
+  "parse": [
+    {
+      "input": "ziim1",
+      "scheme": "hps_ext",
+      "dialect": "meixian",
+      "expected": {
+        "onset": "z",
+        "medial": "",
+        "nucleus": "ii",
+        "coda": "m",
+        "nasalized": false,
+        "tone": "1",
+        "tone_value": "44",
+        "hps_ext": "ziim1"
+      }
+    },
+    {
+      "input": "tien1",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "t",
+        "medial": "i",
+        "nucleus": "e",
+        "coda": "n",
+        "nasalized": false,
+        "tone": "1",
+        "tone_value": "44",
+        "hps_ext": "tien1"
+      }
+    },
+    {
+      "input": "ngin2",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "ng",
+        "medial": "",
+        "nucleus": "i",
+        "coda": "n",
+        "nasalized": false,
+        "tone": "2",
+        "tone_value": "11",
+        "hps_ext": "ngin2"
+      }
+    },
+    {
+      "input": "eu1",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "",
+        "medial": "",
+        "nucleus": "e",
+        "coda": "u",
+        "nasalized": false,
+        "tone": "1",
+        "tone_value": "44",
+        "hps_ext": "eu1"
+      }
+    },
+    {
+      "input": "m2",
+      "scheme": "hps_ext",
+      "dialect": "meixian",
+      "expected": {
+        "onset": "",
+        "medial": "",
+        "nucleus": "m",
+        "coda": "",
+        "nasalized": false,
+        "tone": "2",
+        "tone_value": "11",
+        "hps_ext": "m2"
+      }
+    },
+    {
+      "input": "ng3",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "",
+        "medial": "",
+        "nucleus": "ng",
+        "coda": "",
+        "nasalized": false,
+        "tone": "3",
+        "tone_value": "31",
+        "hps_ext": "ng3"
+      }
+    },
+    {
+      "input": "v3",
+      "scheme": "hps_ext",
+      "dialect": "dabu-baihou",
+      "expected": {
+        "onset": "",
+        "medial": "",
+        "nucleus": "v",
+        "coda": "",
+        "nasalized": false,
+        "tone": "3",
+        "tone_value": "31",
+        "hps_ext": "v3"
+      }
+    },
+    {
+      "input": "tiann1",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "t",
+        "medial": "i",
+        "nucleus": "a",
+        "coda": "",
+        "nasalized": true,
+        "tone": "1",
+        "tone_value": "44",
+        "hps_ext": "tiann1"
+      }
+    },
+    {
+      "input": "hiunnh7",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "h",
+        "medial": "i",
+        "nucleus": "u",
+        "coda": "h",
+        "nasalized": true,
+        "tone": "7",
+        "tone_value": "1",
+        "hps_ext": "hiunnh7"
+      }
+    },
+    {
+      "input": "jih7",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "j",
+        "medial": "",
+        "nucleus": "i",
+        "coda": "h",
+        "nasalized": false,
+        "tone": "7",
+        "tone_value": "1",
+        "hps_ext": "jih7"
+      }
+    },
+    {
+      "input": "slam1",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "sl",
+        "medial": "",
+        "nucleus": "a",
+        "coda": "m",
+        "nasalized": false,
+        "tone": "1",
+        "tone_value": "44",
+        "hps_ext": "slam1"
+      }
+    },
+    {
+      "input": "ra2",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "r",
+        "medial": "",
+        "nucleus": "a",
+        "coda": "",
+        "nasalized": false,
+        "tone": "2",
+        "tone_value": "11",
+        "hps_ext": "ra2"
+      }
+    },
+    {
+      "input": "'iu1",
+      "scheme": "hps_ext",
+      "dialect": "hongkong-newterritories",
+      "expected": {
+        "onset": "'",
+        "medial": "i",
+        "nucleus": "u",
+        "coda": "",
+        "nasalized": false,
+        "tone": "1",
+        "tone_value": "",
+        "hps_ext": "'iu1"
+      }
+    },
+    {
+      "input": "id7",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "",
+        "medial": "",
+        "nucleus": "i",
+        "coda": "d",
+        "nasalized": false,
+        "tone": "7",
+        "tone_value": "1",
+        "hps_ext": "id7"
+      }
+    },
+    {
+      "input": "zhye3",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "zh",
+        "medial": "y",
+        "nucleus": "e",
+        "coda": "",
+        "nasalized": false,
+        "tone": "3",
+        "tone_value": "31",
+        "hps_ext": "zhye3"
+      }
+    },
+    {
+      "input": "jyn1",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "j",
+        "medial": "",
+        "nucleus": "y",
+        "coda": "n",
+        "nasalized": false,
+        "tone": "1",
+        "tone_value": "44",
+        "hps_ext": "jyn1"
+      }
+    },
+    {
+      "input": "zhaen1",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "zh",
+        "medial": "",
+        "nucleus": "ae",
+        "coda": "n",
+        "nasalized": false,
+        "tone": "1",
+        "tone_value": "44",
+        "hps_ext": "zhaen1"
+      }
+    },
+    {
+      "input": "goeng3",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "g",
+        "medial": "",
+        "nucleus": "oe",
+        "coda": "ng",
+        "nasalized": false,
+        "tone": "3",
+        "tone_value": "31",
+        "hps_ext": "goeng3"
+      }
+    },
+    {
+      "input": "gha2",
+      "scheme": "hps_ext",
+      "dialect": "huiyang",
+      "expected": {
+        "onset": "gh",
+        "medial": "",
+        "nucleus": "a",
+        "coda": "",
+        "nasalized": false,
+        "tone": "2",
+        "tone_value": "11",
+        "hps_ext": "gha2"
+      }
+    },
+    {
+      "input": "njin2",
+      "scheme": "hps_ext",
+      "dialect": "mcp:1860新安",
+      "expected": {
+        "onset": "nj",
+        "medial": "",
+        "nucleus": "i",
+        "coda": "n",
+        "nasalized": false,
+        "tone": "2",
+        "tone_value": "",
+        "hps_ext": "njin2"
+      }
+    }
+  ],
+  "convert": [
+    {
+      "input": "tien1 ngin2 eu1",
+      "src": "hps_ext",
+      "dst": "ipa",
+      "dialect": "huiyang",
+      "expected": "tʰien1 ŋin2 eu1"
+    },
+    {
+      "input": "tien1 ngin2 eu1",
+      "src": "hps_ext",
+      "dst": "ipa_value",
+      "dialect": "huiyang",
+      "expected": "tʰien⁴⁴ ŋin¹¹ eu⁴⁴"
+    },
+    {
+      "input": "tien1 ngin2 eu1",
+      "src": "hps_ext",
+      "dst": "ipa_chao",
+      "dialect": "huiyang",
+      "expected": "tʰien˦˦ ŋin˩˩ eu˦˦"
+    },
+    {
+      "input": "ziim1 ngin2",
+      "src": "hps_ext",
+      "dst": "ipa",
+      "dialect": "meixian",
+      "expected": "tsəm1 ŋin2"
+    },
+    {
+      "input": "ziim1 ngin2",
+      "src": "hps_ext",
+      "dst": "ipa_value",
+      "dialect": "meixian",
+      "expected": "tsəm⁴⁴ ŋin¹¹"
+    },
+    {
+      "input": "ziim1 ngin2",
+      "src": "hps_ext",
+      "dst": "ipa_chao",
+      "dialect": "meixian",
+      "expected": "tsəm˦˦ ŋin˩˩"
+    },
+    {
+      "input": "ziim1 ngin2",
+      "src": "hps_ext",
+      "dst": "gd",
+      "dialect": "meixian",
+      "expected": "zem1 ngin2"
+    },
+    {
+      "input": "zem1 ngin2",
+      "src": "gd",
+      "dst": "hps_ext",
+      "dialect": "meixian",
+      "expected": "ziim1 ngin2"
+    },
+    {
+      "input": "ngit5 teu2 ngiet6 gong1 sia4",
+      "src": "hkilang",
+      "dst": "hps_ext",
+      "dialect": "hongkong-newterritories",
+      "expected": "ngid7 teu2 ngied8 gong1 sia5"
+    },
+    {
+      "input": "ngid7 teu2 ngied8 gong1 sia5",
+      "src": "hps_ext",
+      "dst": "hkilang",
+      "dialect": "hongkong-newterritories",
+      "expected": "ngit5 teu2 ngiet6 gong1 sia4"
+    },
+    {
+      "input": "yid5 yiu1 ya2 yen1 yung4 iu1",
+      "src": "hkilang",
+      "dst": "hps_ext",
+      "dialect": "hongkong-newterritories",
+      "expected": "id7 iu1 ia2 ien1 iung5 'iu1"
+    },
+    {
+      "input": "id7 iu1 ia2 ien1 iung5 'iu1",
+      "src": "hps_ext",
+      "dst": "hkilang",
+      "dialect": "hongkong-newterritories",
+      "expected": "yit5 yiu1 ya2 yen1 yung4 iu1"
+    },
+    {
+      "input": "o1 oo1 chii2 leu2",
+      "src": "hps_ext",
+      "dst": "ipa",
+      "dialect": "changting",
+      "expected": "o1 ɔ1 tʃʰɨ2 ləɯ2"
+    },
+    {
+      "input": "zhii1",
+      "src": "hps_ext",
+      "dst": "ipa",
+      "dialect": "xingning",
+      "expected": "tʂʅ1"
+    },
+    {
+      "input": "gung1 xe1 v3",
+      "src": "hps_ext",
+      "dst": "ipa",
+      "dialect": "dabu-baihou",
+      "expected": "koŋ1 çe1 v̩3"
+    },
+    {
+      "input": "zhu1",
+      "src": "hps_ext",
+      "dst": "ipa",
+      "dialect": "wuhua",
+      "expected": "tʃu1"
+    },
+    {
+      "input": "tɕiʔ7 ɬam1 tʃye3 ʝa2 ʔiu1 hiũʔ7 ɣa2 tɕyn1",
+      "src": "ipa",
+      "dst": "hps_ext",
+      "dialect": "huiyang",
+      "expected": "jih7 slam1 zhye3 ra2 'iu1 hiunnh7 gha2 jyn1"
+    },
+    {
+      "input": "jih7 slam1 zhye3 ra2 'iu1 hiunnh7 gha2 jyn1",
+      "src": "hps_ext",
+      "dst": "ipa",
+      "dialect": "huiyang",
+      "expected": "tɕiʔ7 ɬam1 tʃye3 ʝa2 ʔiu1 hiũʔ7 ɣa2 tɕyn1"
+    },
+    {
+      "input": "ngai2 he5 hag7 ga1 ngin2",
+      "src": "hps_ext",
+      "dst": "hps_diacritic",
+      "dialect": "mcp:臺灣四縣腔",
+      "expected": "ngaiˇ he hagˋ gaˊ nginˇ"
+    },
+    {
+      "input": "ngaiˇ he hagˋ gaˊ nginˇ",
+      "src": "hps_diacritic",
+      "dst": "hps_ext",
+      "dialect": "mcp:臺灣四縣腔",
+      "expected": "ngai2 he5 hag7 ga1 ngin2"
+    },
+    {
+      "input": "ngai2 he5 hag7 ga1 ngin2",
+      "src": "hps_ext",
+      "dst": "hps_diacritic",
+      "dialect": "mcp:臺灣海陸腔",
+      "expected": "ngai heˇ hag gaˋ ngin"
+    }
+  ]
+}

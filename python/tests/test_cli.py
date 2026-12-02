@@ -1,0 +1,54 @@
+"""End-to-end tests for the `pyhakka` CLI."""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+from pyhakka.cli import main
+
+
+def test_cli_info_and_dialects(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["info"]) == 0
+    out = capsys.readouterr().out
+    assert "PyHakka" in out
+    assert "Default dialect: huiyang" in out
+    assert "229 total" in out
+
+    assert main(["info", "huiyang", "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["slug"] == "huiyang"
+    assert data["tier"] == "standard"
+
+    assert main(["dialects", "--tier", "core", "--json"]) == 0
+    ds = json.loads(capsys.readouterr().out)
+    assert len(ds) == 10
+
+
+def test_cli_convert_lookup_compare_sandhi_search(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["convert", "tien1 ngin2", "--from", "hps_ext", "--to", "ipa"]) == 0
+    assert capsys.readouterr().out.strip() == "tʰien1 ŋin2"
+
+    assert main(["convert", "ziim1 ngin2", "-d", "meixian", "--from", "hps_ext", "--to", "ipa"]) == 0
+    assert capsys.readouterr().out.strip() == "tsəm1 ŋin2"
+
+    assert main(["lookup", "人", "--json"]) == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert any(r["hps_ext"] == "ngin2" for r in rows)
+
+    assert main(["compare", "魚", "--dialects", "huiyang,meixian,changting", "--json"]) == 0
+    cmp_data = json.loads(capsys.readouterr().out)
+    assert "huiyang" in cmp_data and "meixian" in cmp_data and "changting" in cmp_data
+
+    assert main(["sandhi", "pag8 sied7 sied7 li3", "-d", "wuhua", "--chars", "白雪雪哩", "-s", "hps_ext"]) == 0
+    assert capsys.readouterr().out.strip() == "pag8 sied7 sied7 di1"
+
+    assert main(["search", "ngin2", "-d", "huiyang", "--json"]) == 0
+    srows = json.loads(capsys.readouterr().out)
+    assert any(r["char"] == "人" for r in srows)
+
+
+def test_cli_error_handling(capsys: pytest.CaptureFixture[str]) -> None:
+    rc = main(["info", "unknown-dialect-xyz"])
+    assert rc == 2
+    assert "Error:" in capsys.readouterr().err

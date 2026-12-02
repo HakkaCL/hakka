@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "db_file": "hakka.sqlite3",
+  "db_bytes": 41414656,
+  "db_sha256": "fa795ceb58522835b18f3bd631cea18400c62b0413f3c9b3384f11044b9062e3",
+  "counts": {
+    "standard_dialects": 1,
+    "core_dialects": 10,
+    "mcpdict_dialects": 218,
+    "total_dialects": 229,
+    "standard_char_rows": 12528,
+    "standard_word_rows": 26634,
+    "core_char_rows": 64855,
+    "core_word_rows": 120189,
+    "mcpdict_char_rows": 628461,
+    "total_char_rows": 705844,
+    "total_word_rows": 146823,
+    "simp_trad_pairs": 3311,
+    "aliases": 851
+  },
+  "sources": {
+    "Standard-Huiyang": {
+      "license": "CC BY 4.0",
+      "dialects": 1,
+      "char_rows": 12528,
+      "word_rows": 26634
+    },
+    "Hakka-Char-Tables": {
+      "license": "CC BY 4.0",
+      "dialects": 10,
+      "rows": 64855
+    },
+    "Hakka-Word-Tables": {
+      "license": "CC BY 4.0",
+      "dialects": 9,
+      "rows": 120189
+    },
+    "MCPDict": {
+      "license": "MIT",
+      "dialects": 218,
+      "rows": 628461
+    }
+  },
+  "core_dialects": [
+    {
+      "slug": "meixian",
+      "tier": "core",
+      "char_rows": 3721,
+      "word_rows": 4087
+    },
+    {
+      "slug": "changting",
+      "tier": "core",
+      "char_rows": 6177,
+      "word_rows": 16120
+    },
+    {
+      "slug": "xingning",
+      "tier": "core",
+      "char_rows": 9114,
+      "word_rows": 5798
+    },
+    {
+      "slug": "wuhua",
+      "tier": "core",
+      "char_rows": 5788,
+      "word_rows": 3215
+    },
+    {
+      "slug": "dabu-baihou",
+      "tier": "core",
+      "char_rows": 4884,
+      "word_rows": 2099
+    },
+    {
+      "slug": "huiyang-danshui",
+      "tier": "core",
+      "char_rows": 1052,
+      "word_rows": 607
+    },
+    {
+      "slug": "huiyang-1987",
+      "tier": "core",
+      "char_rows": 1649,
+      "word_rows": 0
+    },
+    {
+      "slug": "huidong-daling",
+      "tier": "core",
+      "char_rows": 959,
+      "word_rows": 762
+    },
+    {
+      "slug": "shenzhen-baoan",
+      "tier": "core",
+      "char_rows": 19026,
+      "word_rows": 60867
+    },
+    {
+      "slug": "hongkong-newterritories",
+      "tier": "core",
+      "char_rows": 12485,
+      "word_rows": 26634
+    }
+  ]
+}

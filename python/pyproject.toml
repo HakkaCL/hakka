@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "PyHakka"
+version = "0.1.0"
+description = "Computational linguistics and dialectology toolkit for Hakka Chinese: phonetic conversion (HPS-Ext / IPA / Guangdong / HKILANG), lexicon lookup across 229 varieties, and tone sandhi."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "HakkaCL Contributors"},
+]
+keywords = [
+    "hakka",
+    "linguistics",
+    "phonology",
+    "ipa",
+    "dialectology",
+    "tone-sandhi",
+    "chinese",
+    "nlp",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+build = [
+    "opencc-python-reimplemented>=0.1.7",
+]
+
+[project.scripts]
+pyhakka = "pyhakka.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/HakkaCL/hakka"
+Repository = "https://github.com/HakkaCL/hakka"
+Issues = "https://github.com/HakkaCL/hakka/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pyhakka = ["py.typed", "data/hakka.sqlite3", "data/manifest.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "PIE"]

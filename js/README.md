@@ -1,0 +1,206 @@
+# @hakkacl/hakka
+
+Hakka phonology for JavaScript and TypeScript: canonical syllable parsing,
+bidirectional romanization conversion, dialect metadata, validation, and tone
+sandhi.
+
+- Pure ESM, zero runtime dependencies.
+- Node.js >= 18 and modern browsers/bundlers.
+- 229 bundled Hakka varieties, including 10 curated core dialects and 218
+  MCPDict varieties.
+- Hand-written TypeScript declarations.
+- Data is bundled with the package; no network or database access is required.
+
+## Install
+
+```bash
+npm install @hakkacl/hakka
+```
+
+## Quick start
+
+```js
+import {
+  parseSyllable,
+  parseSyllables,
+  formatSyllable,
+  convert,
+  getDialect,
+  listDialects,
+  validateSyllable,
+  applySandhi,
+} from "@hakkacl/hakka";
+
+const syllable = parseSyllable("ziim1", "hps_ext", "meixian");
+syllable.onset;      // "z"
+syllable.nucleus;    // "ii"
+syllable.coda;       // "m"
+syllable.tone;       // "1"
+syllable.tone_value; // "44"
+syllable.hps_ext;    // "ziim1"
+
+convert("ziim1 ngin2", "hps_ext", "ipa", "meixian");
+// "tsəm1 ŋin2"
+
+convert("ziim1 ngin2", "hps_ext", "ipa_value", "meixian");
+// "tsəm⁴⁴ ŋin¹¹"
+
+formatSyllable(parseSyllable("tien1", "hps_ext", "huiyang"), "ipa", "huiyang");
+// "tʰien1"
+```
+
+Every parsing/formatting function also accepts an options object:
+
+```js
+parseSyllable("ngin2", { scheme: "hps_ext", dialect: "huiyang" });
+convert("ngin2", { src: "hps_ext", dst: "ipa", dialect: "huiyang" });
+validateSyllable("ngin2", { dialect: "meixian" });
+```
+
+## Dialects
+
+The default dialect is standard Huiyang (`"huiyang"`). Lookup accepts a slug,
+an alias, or a traditional/simplified Chinese name.
+
+```js
+getDialect().slug;              // "huiyang"
+getDialect("梅縣").slug;        // "meixian"
+getDialect("梅县").slug;        // "meixian"
+getDialect("hk").slug;          // "hongkong-newterritories"
+getDialect("sixian").slug;      // "mcp:臺灣四縣腔"
+getDialect("1860新安").slug;    // "mcp:1860新安"
+
+listDialects().length;                          // 229
+listDialects({ tier: "core" }).length;          // 10
+listDialects({ historicalOnly: true }).length;  // 4
+listDialects({ islandsOnly: true }).length;     // 96
+```
+
+Each `DialectInfo` record exposes `slug`, `name_trad`, `name_simp`, `tier`,
+`subgroup`, `location`, `lat`, `lon`, `tones`, `aliases`, and related metadata.
+Tone values are available through `toneValueFor(toneClass)` and
+`toneClassForValue(toneValue)`.
+
+## Schemes
+
+| Canonical name | Aliases | Description |
+| --- | --- | --- |
+| `hps_ext` | `hps`, `hps-ext`, `hakka_pinyin`, `pinyin` | Canonical HPS-Ext with tone classes 1–8 |
+| `hps_diacritic` | `hps_mark`, `hps-diacritic`, `diacritic` | HPS-Ext with tone diacritics |
+| `ipa` | — | IPA segments with tone class |
+| `ipa_value` | `ipa-value`, `ipa_numeric` | IPA with superscript Chao tone values |
+| `ipa_chao` | `ipa-chao`, `chao` | IPA with Chao tone letters |
+| `gd` | `guangdong`, `gd_pinyin`, `meixian_pinyin` | Guangdong Hakka Pinyin (1–6 tones) |
+| `hkilang` | `hk`, `hk_assoc` | Hong Kong Indigenous Language Association romanization |
+
+```js
+convert("ngit5 teu2 ngiet6 gong1 sia4", "hkilang", "hps_ext", "hk");
+// "ngid7 teu2 ngied8 gong1 sia5"
+
+convert("id7 iu1 ia2 ien1 iung5 'iu1", "hps_ext", "hkilang", "hk");
+// "yit5 yiu1 ya2 yen1 yung4 iu1"
+
+convert("tʃæn1 kœŋ3", "ipa", "hps_ext", "huiyang");
+// "zhaen1 goeng3"
+```
+
+## Parsing and formatting
+
+`parseSyllable(text, scheme?, dialect?)` returns a canonical `Syllable` with
+`onset`, `medial`, `nucleus`, `coda`, `nasalized`, `tone`, `tone_value`,
+`reading_mark`, and `raw`, plus computed accessors:
+
+```js
+const s = parseSyllable("hiunnh7", "hps_ext", "huiyang");
+s.final;                // "iunnh"
+s.base;                 // "hiunnh"
+s.hps_ext;              // "hiunnh7"
+s.is_checked;           // true
+s.is_syllabic_consonant; // false
+
+s.withTone("8", "5").hps_ext; // "hiunnh8"
+```
+
+`parseSyllables("id7 ha5 siid8 fan5")` parses a whitespace- or hyphen-separated
+sequence.
+
+## Validation
+
+```js
+const result = validateSyllable("ngin2", "hps_ext", "meixian");
+result.valid;    // true
+result.errors;   // []
+result.warnings; // []
+
+validateSyllable("ged3", "hps_ext", "hk").warnings;
+// ["Checked coda -d paired with non-checked tone class 3"]
+
+validateSyllable("ngin6", "hps_ext", "meixian").warnings;
+// ["Tone class '6' is not in meixian's tone inventory (['1', '2', '3', '5', '7', '8'])"]
+
+validateSyllable("", "hps_ext", "meixian").valid;
+// false
+```
+
+Hard constraint violations produce `errors` and make `valid` false; dialect
+inventory mismatches and checked/open tone inconsistencies produce warnings.
+
+## Tone sandhi
+
+```js
+applySandhi("tian1 tan2", { dialect: "meixian", chars: "天壇" });
+// syllables[0].tone_value === "45"
+
+applySandhi("pag8 sied7 sied7 li3", { dialect: "wuhua", chars: "白雪雪哩" }).hps_ext;
+// "pag8 sied7 sied7 di1"
+
+applySandhi("hau3 shii3", "changting").hps_ext;
+// "hau2 shii3"
+
+applySandhi("san1 go1", "mcp:臺灣四縣腔").hps_ext;
+// "san2 go1"
+
+applySandhi("hau3 siid8 fan5", "mcp:臺灣海陸腔").hps_ext;
+// "hau6 siid7 fan5"
+```
+
+Supported profiles:
+
+| Dialect | Profiles | Rule summary |
+| --- | --- | --- |
+| `meixian` | `standard`, `traditional` | 陰平 44 → 45 before 陽平/上聲/陰入; traditional 去聲 52 → 55 |
+| `wuhua` | `standard` | Suffix 哩 progressive assimilation and 3 → 1 (55) |
+| `changting` | `standard`, `rao` | 上聲 3 + 3 → 2; optional 饒長溶 profiles |
+| `mcp:臺灣四縣腔` | `standard` | 陰平 1 → 2 before 1/2/7 |
+| `mcp:臺灣南四縣腔` | `standard` | 陰平 1 → 2 before 1/2/7 |
+| `mcp:臺灣海陸腔` | `standard` | 上聲 3 → 6 and 陽入 8 → 7 non-finally |
+| `dabu-baihou` | `standard` | Explicit no-sandhi pass-through |
+
+All other dialects, including the default `huiyang`, pass through unchanged.
+`listSandhiDialects()` returns the dialect → profiles mapping.
+
+A `SandhiResult` contains `syllables`, `changes` (each with `index`, `char`,
+`before`, `after`, and `rule`), `dialect`, `profile`, and the space-joined
+`hps_ext` transcription.
+
+## API
+
+| Export | Description |
+| --- | --- |
+| `DEFAULT_DIALECT` | `"huiyang"` |
+| `DEFAULT_SCHEME` | `"hps_ext"` |
+| `CANONICAL_SCHEMES` | Canonical scheme names |
+| `getDialect(name?)` | Resolve a dialect record |
+| `listDialects(options?)` | List/filter dialect records |
+| `parseSyllable(text, scheme?, dialect?)` | Parse one syllable |
+| `parseSyllables(text, scheme?, dialect?)` | Parse a syllable sequence |
+| `formatSyllable(syllable, scheme?, dialect?)` | Format a syllable |
+| `convert(text, src?, dst?, dialect?, sep?)` | Convert a sequence |
+| `validateSyllable(text, scheme?, dialect?)` | Validate one syllable |
+| `applySandhi(syllables, dialect?, options?)` | Apply sandhi / assimilation |
+| `listSandhiDialects()` | List supported sandhi profiles |
+
+## License
+
+MIT. Bundled dialect metadata derives from HakkaCL curated tables (CC BY 4.0)
+and MCPDict (MIT); see the metadata `license` and `reference` fields.

@@ -1,0 +1,256 @@
+"""Formatters and bidirectional converters between Hakka phonetic schemes."""
+
+from __future__ import annotations
+
+from pyhakka.dialects import DEFAULT_DIALECT, DialectInfo, get_dialect
+from pyhakka.phon.parser import parse_syllables
+from pyhakka.phon.schemes import (
+    DEFAULT_HPS_DIACRITICS,
+    DIGITS_TO_CHAO,
+    SUPERSCRIPT_DIGITS,
+    TONE_8_TO_6,
+    get_phon_profile,
+    normalize_scheme,
+)
+from pyhakka.phon.syllable import Syllable
+
+_ONSET_TO_IPA_BASE: dict[str, str] = {
+    "": "",
+    "b": "p",
+    "p": "pʰ",
+    "bb": "b",
+    "m": "m",
+    "f": "f",
+    "v": "v",
+    "d": "t",
+    "t": "tʰ",
+    "dd": "d",
+    "n": "n",
+    "l": "l",
+    "r": "ʝ",
+    "g": "k",
+    "k": "kʰ",
+    "gg": "ɡ",
+    "gh": "ɣ",
+    "ng": "ŋ",
+    "nj": "ȵ",
+    "h": "h",
+    "hh": "ɦ",
+    "z": "ts",
+    "c": "tsʰ",
+    "s": "s",
+    "zz": "z",
+    "j": "tɕ",
+    "q": "tɕʰ",
+    "jj": "ʑ",
+    "sl": "ɬ",
+    "th": "θ",
+    "'": "ʔ",
+}
+
+_CODA_TO_IPA: dict[str, str] = {
+    "": "",
+    "i": "i",
+    "u": "u",
+    "m": "m",
+    "n": "n",
+    "ng": "ŋ",
+    "b": "p",
+    "d": "t",
+    "g": "k",
+    "h": "ʔ",
+}
+
+
+def _onset_to_ipa(onset: str, dialect_slug: str) -> str:
+    profile = get_phon_profile(dialect_slug)
+    if onset in ("zh", "ch", "sh", "rh"):
+        if profile.sibilant_series == "retroflex":
+            return {"zh": "tʂ", "ch": "tʂʰ", "sh": "ʂ", "rh": "ʐ"}[onset]
+        return {"zh": "tʃ", "ch": "tʃʰ", "sh": "ʃ", "rh": "ʒ"}[onset]
+    if onset == "x":
+        return profile.x_ipa
+    return _ONSET_TO_IPA_BASE.get(onset, onset)
+
+
+def _format_ipa_segments(syl: Syllable, dialect_slug: str) -> str:
+    """Format segmental IPA (without tone) for `syl` using the dialect's profile."""
+    profile = get_phon_profile(dialect_slug)
+
+    if syl.is_syllabic_consonant:
+        base_sc = {"m": "m̩", "n": "n̩", "ng": "ŋ̍", "v": "v̩"}[syl.nucleus]
+        return base_sc
+
+    onset_ipa = _onset_to_ipa(syl.onset, dialect_slug)
+
+    # Special syllabic consonant with onset (e.g. l + v)
+    if syl.nucleus in ("m", "n", "ng", "v") and not syl.medial and not syl.coda:
+        nuc_ipa = {"m": "m̩", "n": "n̩", "ng": "ŋ̍", "v": "v̩"}[syl.nucleus]
+        return onset_ipa + nuc_ipa
+
+    # Medial
+    med_ipa = {"": "", "i": "i", "u": "u", "y": "y"}.get(syl.medial, syl.medial)
+
+    # Changting `eu` -> `əɯ` and `iu` -> `iəɯ`
+    if profile.eu_ipa == "əɯ":
+        if syl.medial == "" and syl.nucleus == "e" and syl.coda == "u":
+            return onset_ipa + "əɯ"
+        if syl.medial == "i" and syl.nucleus == "u" and syl.coda == "":
+            return onset_ipa + "iəɯ"
+
+    # Dabu Baihou `ung/ug` -> `oŋ/ok`
+    if profile.ung_as_ong and syl.nucleus == "u" and syl.coda in ("ng", "g"):
+        nuc_ipa = "o"
+    elif syl.nucleus == "ii":
+        if profile.ii_closed_as_schwa and syl.coda in ("m", "n", "b", "d"):
+            nuc_ipa = "ə"
+        elif syl.onset in ("zh", "ch", "sh", "rh"):
+            nuc_ipa = profile.ii_post_sibilant
+        else:
+            nuc_ipa = "ɿ"
+    elif syl.nucleus == "a":
+        nuc_ipa = profile.a_ipa
+    elif syl.nucleus == "e":
+        nuc_ipa = profile.e_ipa
+    elif syl.nucleus == "ee":
+        nuc_ipa = profile.ee_ipa
+    elif syl.nucleus == "ae":
+        nuc_ipa = "æ"
+    elif syl.nucleus == "o":
+        nuc_ipa = profile.o_ipa
+    elif syl.nucleus == "oo":
+        nuc_ipa = "ɔ"
+    elif syl.nucleus == "er":
+        nuc_ipa = "ə"
+    elif syl.nucleus == "y":
+        nuc_ipa = "y"
+    elif syl.nucleus == "oe":
+        nuc_ipa = "œ"
+    else:
+        nuc_ipa = syl.nucleus
+
+    if syl.nasalized:
+        nuc_ipa = nuc_ipa + "\u0303"
+
+    coda_ipa = _CODA_TO_IPA.get(syl.coda, syl.coda)
+    return f"{onset_ipa}{med_ipa}{nuc_ipa}{coda_ipa}"
+
+
+def _format_gd(syl: Syllable) -> str:
+    """Format canonical `Syllable` to Guangdong Hakka Pinyin (廣東客拼, 1-6 tones)."""
+    tone6 = TONE_8_TO_6.get(syl.tone, syl.tone)
+    if syl.is_syllabic_consonant:
+        return f"{syl.nucleus}{tone6}"
+
+    onset = syl.onset
+    medial = syl.medial
+    nucleus = syl.nucleus
+    coda = syl.coda
+
+    # 1. Zero onset with `i` medial/nucleus -> `y` onset
+    if onset == "" and (medial == "i" or nucleus == "i"):
+        onset = "y"
+        if medial == "i":
+            medial = ""
+    # 2. `z/c/s` + `i` (palatalized) -> `j/q/x`
+    elif onset in ("z", "c", "s") and (medial == "i" or nucleus == "i"):
+        onset = {"z": "j", "c": "q", "s": "x"}[onset]
+    # 3. `z/c/s` + `ii`: open `ii` -> `i`, closed `iim/iin/iib/iid` -> `em/en/eb/ed`
+    elif onset in ("z", "c", "s") and nucleus == "ii":
+        if coda in ("m", "n", "b", "d"):
+            nucleus = "e"
+        else:
+            nucleus = "i"
+    # 4. `[ɛ]` (`e` in Meixian) -> `ê`
+    elif nucleus == "e":
+        nucleus = "ê"
+
+    # Normalize HPS-Ext vowels outside GD core gracefully
+    if nucleus == "ee":
+        nucleus = "ê"
+    elif nucleus == "oo":
+        nucleus = "o"
+    elif nucleus == "er":
+        nucleus = "e"
+
+    nasal = "nn" if syl.nasalized else ""
+    return f"{onset}{medial}{nucleus}{coda}{nasal}{tone6}"
+
+
+def _format_hkilang(syl: Syllable) -> str:
+    """Format canonical `Syllable` to HKILANG romanization (1-6 tones, -p/-t/-k, `y-` for i-)."""
+    tone6 = TONE_8_TO_6.get(syl.tone, syl.tone)
+    if syl.is_syllabic_consonant:
+        return f"{syl.nucleus}{tone6}"
+    coda = {"b": "p", "d": "t", "g": "k"}.get(syl.coda, syl.coda)
+    nasal = "nn" if syl.nasalized else ""
+
+    onset = syl.onset
+    medial = syl.medial
+    nucleus = syl.nucleus
+
+    if onset == "'":
+        # Glottal zero-onset (`'iu1` 歐) -> bare `iu1` in HKILANG
+        onset = ""
+    elif onset == "" and (medial == "i" or nucleus == "i"):
+        # Palatal zero-onset (`id7 / iu1 / ia2 / iung5`) -> HKILANG `yit5 / yiu1 / ya2 / yung4`
+        onset = "y"
+        if medial == "i" and not (nucleus == "u" and coda == ""):
+            medial = ""
+
+    return f"{onset}{medial}{nucleus}{coda}{nasal}{tone6}"
+
+
+def _format_hps_diacritic(syl: Syllable, dialect_slug: str) -> str:
+    profile = get_phon_profile(dialect_slug)
+    dmap = profile.hps_diacritics or DEFAULT_HPS_DIACRITICS
+    diac = dmap.get(syl.tone, "")
+    return f"{syl.base}{diac}"
+
+
+def format_syllable(
+    syl: Syllable,
+    scheme: str = "hps_ext",
+    dialect: str = DEFAULT_DIALECT,
+) -> str:
+    """Format a `Syllable` into the requested transcription `scheme`."""
+    canon = normalize_scheme(scheme)
+    dinfo: DialectInfo | None = get_dialect(dialect) if dialect else None
+    slug = dinfo.slug if dinfo is not None else "meixian"
+
+    if canon == "hps_ext":
+        return syl.hps_ext
+    if canon == "hps_diacritic":
+        return _format_hps_diacritic(syl, slug)
+    if canon == "gd":
+        return _format_gd(syl)
+    if canon == "hkilang":
+        return _format_hkilang(syl)
+
+    seg_ipa = _format_ipa_segments(syl, slug)
+    if canon == "ipa":
+        tone_part = syl.tone or syl.tone_value
+        return f"{seg_ipa}{tone_part}{syl.reading_mark}"
+
+    # Tone value lookup (explicit tone_value takes precedence — e.g. after sandhi!)
+    tv = syl.tone_value or (dinfo.tone_value_for(syl.tone) if (dinfo and syl.tone) else "")
+    if canon == "ipa_value":
+        sup = tv.translate(SUPERSCRIPT_DIGITS) if tv else syl.tone.translate(SUPERSCRIPT_DIGITS)
+        return f"{seg_ipa}{sup}{syl.reading_mark}"
+    if canon == "ipa_chao":
+        chao = tv.translate(DIGITS_TO_CHAO) if tv else syl.tone
+        return f"{seg_ipa}{chao}{syl.reading_mark}"
+
+    raise ValueError(f"Unsupported output scheme: {scheme!r}")
+
+
+def convert(
+    text: str,
+    src: str = "hps_ext",
+    dst: str = "ipa",
+    dialect: str = DEFAULT_DIALECT,
+    sep: str = " ",
+) -> str:
+    """Convert a whitespace-separated Hakka transcription from `src` scheme to `dst` scheme."""
+    syllables = parse_syllables(text, scheme=src, dialect=dialect)
+    return sep.join(format_syllable(s, scheme=dst, dialect=dialect) for s in syllables)
