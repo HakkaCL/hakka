@@ -7,12 +7,20 @@ and multi-dialect tone sandhi.
 
 The crate is pure Rust 2021 with **zero runtime dependencies**.
 
-## Quick start
+## Installation
+
+```bash
+cargo add hakka
+```
+
+Or add it directly to `Cargo.toml`:
 
 ```toml
 [dependencies]
-hakka = { path = "path/to/hakka/rust" }
+hakka = "0.1"
 ```
+
+## Quick start
 
 ```rust
 use hakka::{convert, parse_syllable, validate_syllable};

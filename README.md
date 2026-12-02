@@ -1,16 +1,36 @@
 # Hakka
 
+[![PyPI](https://img.shields.io/pypi/v/PyHakka)](https://pypi.org/project/PyHakka/)
+[![npm](https://img.shields.io/npm/v/@hakkacl/hakka)](https://www.npmjs.com/package/@hakkacl/hakka)
+[![crates.io](https://img.shields.io/crates/v/hakka)](https://crates.io/crates/hakka)
+[![CI](https://github.com/HakkaCL/hakka/actions/workflows/ci.yml/badge.svg)](https://github.com/HakkaCL/hakka/actions/workflows/ci.yml)
+
 **客家話計算語言學工具庫｜Computational Linguistics Toolkit for Hakka Chinese**
 
 本倉庫為單一 Monorepo，面向三個語言生態提供一致的 API 與跨語言一致性測試向量（`spec/`）：
 
 | 生態 | 套件名 | 定位與內容 | 目錄 |
 |---|---|---|---|
-| **Python (PyPI)** | `PyHakka` | 音韻轉換、連讀變調、229 點音系元數據＋內置完整字詞典 SQLite 資料庫與 CLI | [`python/`](python/) |
-| **JavaScript / TypeScript (npm)** | `@hakkacl/hakka` | 零依賴輕量核心：音韻解析與多方案互轉、連讀變調、229 點音系元數據（瀏覽器／Node 通用） | [`js/`](js/) |
-| **Rust (crates.io)** | `hakka` | 零依賴純標準庫 Crate：音韻解析與多方案互轉、連讀變調、229 點音系元數據 | [`rust/`](rust/) |
+| **Python (PyPI)** | [`PyHakka`](https://pypi.org/project/PyHakka/) | 音韻轉換、連讀變調、229 點音系元數據＋內置完整字詞典 SQLite 資料庫與 CLI | [`python/`](python/) |
+| **JavaScript / TypeScript (npm)** | [`@hakkacl/hakka`](https://www.npmjs.com/package/@hakkacl/hakka) | 零依賴輕量核心：音韻解析與多方案互轉、連讀變調、229 點音系元數據（瀏覽器／Node 通用） | [`js/`](js/) |
+| **Rust (crates.io)** | [`hakka`](https://crates.io/crates/hakka) | 零依賴純標準庫 Crate：音韻解析與多方案互轉、連讀變調、229 點音系元數據 | [`rust/`](rust/) |
 
 > 若需標準惠陽腔句子級漢字轉拼音，請見姊妹倉庫 [`HakkaCL/to-hakka`](https://github.com/HakkaCL/to-hakka)。
+
+---
+
+## 快速安裝
+
+```bash
+# Python（含 229 點詞典 SQLite 與 pyhakka CLI）
+pip install PyHakka
+
+# JavaScript / TypeScript
+npm install @hakkacl/hakka
+
+# Rust
+cargo add hakka
+```
 
 ---
 
@@ -66,6 +86,15 @@ use hakka::{apply_sandhi, convert, get_dialect};
 let ipa = convert("tien1 ngin2 eu1", "hps_ext", "ipa_value", "huiyang").unwrap();
 let res = apply_sandhi("hau3 shii3", "changting", None, "standard", "hps_ext").unwrap();
 let d = get_dialect("huiyang").unwrap();
+```
+
+### CLI（`pyhakka`）
+
+```bash
+pyhakka convert "tien1 ngin2 eu1" --to ipa_value
+pyhakka lookup 日頭
+pyhakka compare 魚 --dialects huiyang,meixian,changting,sixian
+pyhakka sandhi "hau3 shii3" -d changting
 ```
 
 ---
