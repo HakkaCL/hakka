@@ -40,7 +40,6 @@ impl SandhiResult {
             .collect::<Vec<String>>()
             .join(" ")
     }
-
 }
 
 const MEIXIAN_PROFILES: &[&str] = &["standard", "traditional"];

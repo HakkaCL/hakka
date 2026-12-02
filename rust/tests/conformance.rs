@@ -742,7 +742,6 @@ fn validation_reports_clean_and_warning_cases() {
     assert!(!bad.errors.is_empty());
 }
 
-
 #[test]
 fn invalid_scheme_and_profile_are_errors() {
     assert!(parse_syllable("ngin2", "not-a-scheme", "huiyang").is_err());

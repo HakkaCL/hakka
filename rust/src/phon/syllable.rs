@@ -108,7 +108,6 @@ impl Syllable {
         format!("{}{}", self.base(), self.tone)
     }
 
-
     /// Whether this syllable ends in a stop coda (`-b/-d/-g/-h`).
     pub fn is_checked(&self) -> bool {
         is_checked_coda(&self.coda)
