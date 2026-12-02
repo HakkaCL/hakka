@@ -5,7 +5,7 @@
 [![crates.io](https://img.shields.io/crates/v/hakka)](https://crates.io/crates/hakka)
 [![CI](https://github.com/HakkaCL/hakka/actions/workflows/ci.yml/badge.svg)](https://github.com/HakkaCL/hakka/actions/workflows/ci.yml)
 
-**客家話計算語言學工具庫｜Computational Linguistics Toolkit for Hakka Chinese**
+**客家話計算語言學工具程式庫｜Hakka Computational Linguistics Library**
 
 本倉庫為單一 Monorepo，面向三個語言生態提供一致的 API 與跨語言一致性測試向量（`spec/`）：
 
