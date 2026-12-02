@@ -1,4 +1,4 @@
-# 客家語拼音擴展方案（HPS-Ext）規範
+# 客家語拼音擴展方案（HPS-Ext）
 
 **客家語拼音擴展方案**（**HPS-Ext**，Hakka Pinyin System Extended）以通用客家語拼音框架為基礎，對泛客語各方言點超出基礎音位表的音段進行最小化、無歧義的擴展，作為全庫統一的標準化記音中間層（scheme 名稱：`hps_ext`，別名 `hps`、`hakka_pinyin`）。
 
