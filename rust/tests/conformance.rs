@@ -304,12 +304,7 @@ fn phon_parse_vectors_all_match() {
             "tone_value for {}",
             case.input
         );
-        assert_eq!(
-            syllable.hpp(),
-            case.hpp,
-            "hpp for {}",
-            case.input
-        );
+        assert_eq!(syllable.hpp(), case.hpp, "hpp for {}", case.input);
     }
 }
 
@@ -631,12 +626,7 @@ fn sandhi_vectors_all_match() {
         )
         .unwrap_or_else(|error| panic!("{}: {}", case.input, error));
 
-        assert_eq!(
-            result.hpp(),
-            case.expected_hpp,
-            "hpp for {}",
-            case.input
-        );
+        assert_eq!(result.hpp(), case.expected_hpp, "hpp for {}", case.input);
 
         let tone_values: Vec<&str> = result
             .syllables
@@ -720,10 +710,7 @@ fn dialect_tone_lookups_are_exact() {
 #[test]
 fn syllable_sequence_splits_whitespace_and_hyphens() {
     let syllables = parse_syllables("id7-ha5  siid8\tfan5", "hpp", "meixian").unwrap();
-    let rendered: Vec<String> = syllables
-        .iter()
-        .map(|syllable| syllable.hpp())
-        .collect();
+    let rendered: Vec<String> = syllables.iter().map(|syllable| syllable.hpp()).collect();
     assert_eq!(rendered.join(" "), "id7 ha5 siid8 fan5");
 }
 
@@ -764,13 +751,7 @@ fn legacy_scheme_aliases_remain_accepted() {
         );
     }
     assert_eq!(
-        convert(
-            "ngaiˇ he hagˋ gaˊ nginˇ",
-            "hps_diacritic",
-            "hpp",
-            "sixian"
-        )
-        .unwrap(),
+        convert("ngaiˇ he hagˋ gaˊ nginˇ", "hps_diacritic", "hpp", "sixian").unwrap(),
         "ngai2 he5 hag7 ga1 ngin2"
     );
 }
