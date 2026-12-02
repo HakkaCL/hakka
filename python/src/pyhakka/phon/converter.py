@@ -165,7 +165,7 @@ def _format_gd(syl: Syllable) -> str:
     elif nucleus == "e":
         nucleus = "ê"
 
-    # Normalize HPS-Ext vowels outside GD core gracefully
+    # Normalize H++ vowels outside GD core gracefully
     if nucleus == "ee":
         nucleus = "ê"
     elif nucleus == "oo":

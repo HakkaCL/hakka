@@ -288,7 +288,7 @@ def search_by_pron(
         ).fetchall()
         return [_build_char_reading(r, dinfo, canon_scheme) for r in rows]
 
-    # MCPDict dialect: match normalized HPS-Ext or IPA
+    # MCPDict dialect: match normalized H++ or IPA
     target_ipa = format_syllable(syl, scheme="ipa", dialect=dinfo.slug)
     rows = conn.execute(
         """
@@ -303,7 +303,7 @@ def search_by_pron(
     if rows:
         return [_build_char_reading(r, dinfo, canon_scheme) for r in rows]
 
-    # Fallback: scan dialect's rows by parsed HPS-Ext match
+    # Fallback: scan dialect's rows by parsed H++ match
     matched: list[CharReading] = []
     for r in conn.execute(
         """

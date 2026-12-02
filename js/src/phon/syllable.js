@@ -130,7 +130,7 @@ export function baseOf(syllable) {
   return `${syllable.onset ?? ""}${finalOf(syllable)}`;
 }
 
-/** Return the canonical HPS-Ext spelling (base + tone class). */
+/** Return the canonical H++ spelling (base + tone class). */
 export function hpsExtOf(syllable) {
   return `${baseOf(syllable)}${syllable.tone ?? ""}`;
 }

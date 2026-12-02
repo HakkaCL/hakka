@@ -189,7 +189,7 @@ function stripTrailingReadingMarks(text) {
 }
 
 /**
- * Split an HPS-Ext vowel cluster into `[medial, nucleus, vowelCoda]`.
+ * Split an H++ vowel cluster into `[medial, nucleus, vowelCoda]`.
  * @param {string} vpart
  * @param {boolean} hasConsonantCoda
  * @returns {[string, string, string]}
@@ -243,7 +243,7 @@ export function splitVowelCluster(vpart, hasConsonantCoda) {
 }
 
 /**
- * Parse a tone-stripped HPS-Ext syllable.
+ * Parse a tone-stripped H++ syllable.
  * @param {string} base
  * @returns {{onset: string, medial: string, nucleus: string, coda: string, nasalized: boolean}}
  */
@@ -622,7 +622,7 @@ function parseHkilang(token, dialectInfo) {
 }
 
 /**
- * Convert a cleaned IPA vowel sequence into an HPS-Ext vowel cluster.
+ * Convert a cleaned IPA vowel sequence into an H++ vowel cluster.
  * @param {string} vseq
  * @param {string} onset
  * @param {string} coda
@@ -762,7 +762,7 @@ function parseIpa(token, dialectInfo, forceToneValue = false) {
   }
 
   // Initial glottal stop: non-phonemic before syllabic nasals, but an
-  // explicit HPS-Ext glottal onset before vowels.
+  // explicit H++ glottal onset before vowels.
   let explicitGlottal = false;
   if (work.startsWith("ʔ") && work.length > 1) {
     const afterGlottal = work.slice(1);

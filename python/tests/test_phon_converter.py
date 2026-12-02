@@ -63,7 +63,7 @@ def test_hkilang_bidirectional_roundtrip() -> None:
         convert("ngid7 teu2 ngied8 gong1 sia5", src="hps_ext", dst="hkilang", dialect="hk")
         == "ngit5 teu2 ngiet6 gong1 sia4"
     )
-    # HKILANG palatal y- / bare iu <-> HPS-Ext zero-onset i- / glottal 'iu bijection
+    # HKILANG palatal y- / bare iu <-> H++ zero-onset i- / glottal 'iu bijection
     hk_pal = "yit5 yiu1 ya2 yen1 yung4 iu1"
     hps_pal = "id7 iu1 ia2 ien1 iung5 'iu1"
     assert convert(hk_pal, src="hkilang", dst="hps_ext", dialect="hk") == hps_pal

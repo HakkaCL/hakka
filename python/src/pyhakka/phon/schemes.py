@@ -74,16 +74,16 @@ DIGITS_TO_CHAO = str.maketrans("12345", "˩˨˧˦˥")
 
 @dataclass(frozen=True)
 class DialectPhonProfile:
-    """Dialect-specific IPA realization details for lossless HPS-Ext <-> IPA conversion."""
+    """Dialect-specific IPA realization details for lossless H++ <-> IPA conversion."""
 
     slug: str
     # Realization of zh/ch/sh/rh: "postalveolar" (tʃ/tʃʰ/ʃ/ʒ) or "retroflex" (tʂ/tʂʰ/ʂ/ʐ)
     sibilant_series: str = "postalveolar"
-    # IPA for HPS-Ext `o` when not contrasting with `oo`
+    # IPA for H++ `o` when not contrasting with `oo`
     o_ipa: str = "ɔ"
-    # IPA for HPS-Ext `e`
+    # IPA for H++ `e`
     e_ipa: str = "e"
-    # IPA for HPS-Ext `ee`
+    # IPA for H++ `ee`
     ee_ipa: str = "ɛ"
     # Whether `o` and `oo` contrast phonemically (e.g. Changting, Zhao'an)
     o_oo_contrast: bool = False
@@ -99,7 +99,7 @@ class DialectPhonProfile:
     a_ipa: str = "a"
     # Whether `eu` is realized as `əɯ` (Changting)
     eu_ipa: str = "eu"
-    # HPS tone diacritic map: tone_class -> diacritic suffix
+    # H++ tone diacritic map: tone_class -> diacritic suffix
     hps_diacritics: dict[str, str] | None = None
 
 

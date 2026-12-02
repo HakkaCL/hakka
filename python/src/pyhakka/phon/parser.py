@@ -108,14 +108,14 @@ _IPA_CODA_MAP: tuple[tuple[str, str], ...] = (
 
 _IPA_VOWEL_ATOMS = frozenset("aeioɔɛæəɤʌɜɘɚɑɐᴀᴇɪɒʊɯuyʉøœɵɿʅɨʮʯ")
 
-# Valid standalone nuclei in HPS-Ext
+# Valid standalone nuclei in H++
 _VALID_NUCLEI = frozenset({"a", "e", "ee", "ae", "i", "ii", "o", "oo", "u", "y", "oe", "er"})
 # Valid medials
 _VALID_MEDIALS = ("i", "u", "y")
 
 
 def _split_vowel_cluster(vpart: str, has_consonant_coda: bool) -> tuple[str, str, str]:
-    """Split a HPS-Ext vowel cluster into `(medial, nucleus, vowel_coda)`.
+    """Split a H++ vowel cluster into `(medial, nucleus, vowel_coda)`.
 
     Raises `ValueError` if `vpart` cannot be decomposed cleanly.
     """
@@ -154,7 +154,7 @@ def _split_vowel_cluster(vpart: str, has_consonant_coda: bool) -> tuple[str, str
 
 
 def _parse_hps_ext_base(base: str) -> tuple[str, str, str, str, bool]:
-    """Parse tone-stripped HPS-Ext syllable string into `(onset, medial, nucleus, coda, nasalized)`."""
+    """Parse tone-stripped H++ syllable string into `(onset, medial, nucleus, coda, nasalized)`."""
     if not base:
         raise ValueError("Empty syllable base")
 
@@ -372,7 +372,7 @@ def _parse_gd(token: str, dialect_info: DialectInfo | None) -> Syllable:
             rest = clean[len(cand) :]
             break
 
-    # Map Guangdong onsets/finals to HPS-Ext (Meixian standard):
+    # Map Guangdong onsets/finals to H++ (Meixian standard):
     # 1. `y-` -> zero onset + `i-` (yi -> i, yiu -> iu, yan -> ian, yung -> iung)
     if onset == "y":
         onset = ""
@@ -447,7 +447,7 @@ def _parse_hkilang(token: str, dialect_info: DialectInfo | None) -> Syllable:
 
 
 def _map_ipa_vowels(vseq: str, onset: str, coda: str, dialect_slug: str) -> str:
-    """Convert a cleaned IPA vowel sequence into a HPS-Ext vowel cluster."""
+    """Convert a cleaned IPA vowel sequence into a H++ vowel cluster."""
     profile = get_phon_profile(dialect_slug)
 
     # Changting diphthong `əɯ` -> `eu` (`iəɯ` -> `iu` or `ieu`)

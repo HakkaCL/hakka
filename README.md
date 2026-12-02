@@ -36,7 +36,7 @@ cargo add hakka
 
 ## 核心能力
 
-- **多方案記音解析與無損互轉（`phon`）**：以**客家語拼音擴展方案（HPS-Ext，`hps_ext`）**為標準中間層，支援與國際音標（`ipa` / `ipa_value` / `ipa_chao`）、聲調符號版（`hps_diacritic`）、廣東客家話拼音（`gd`）、香港本土語言保育協會羅馬字（`hkilang`）之間精確互轉與聲韻調切分。規範詳見 [docs/hps-ext-spec.md](docs/hps-ext-spec.md)。
+- **多方案記音解析與無損互轉（`phon`）**：以**擴展客家語拼音方案**（簡稱**擴展客拼**，H++；scheme：`hps_ext`）為標準中間層，支援與國際音標（`ipa` / `ipa_value` / `ipa_chao`）、聲調符號版（`hps_diacritic`）、廣東客家話拼音（`gd`）、香港本土語言保育協會羅馬字（`hkilang`）之間精確互轉與聲韻調切分。規範詳見 [docs/hpp-spec.md](docs/hpp-spec.md)。
 - **229 個客家方言點覆蓋（`dialects` / `lexicon`）**：
   - **1 個標準腔調（預設）**：`huiyang`（標準惠陽腔，六調 `44/11/31/53/1/5`，11,855 字／26,348 詞）；
   - **10 個實地精校主力腔調（`tier="core"`）**：梅縣、長汀、興寧、五華、大埔百侯、惠陽淡水、惠陽 1987、惠東大嶺、深圳寶安、香港新界（源自 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) 64,855 字條 ＋ [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) 120,189 詞條）；

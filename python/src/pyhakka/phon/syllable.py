@@ -82,12 +82,12 @@ HPS_EXT_CODAS: tuple[str, ...] = (
 class Syllable:
     """Structured phonological representation of a Hakka syllable.
 
-    Fields use canonical HPS-Ext ASCII segments:
+    Fields use canonical H++ ASCII segments:
       - `onset`: initial consonant (`""` for zero onset, `"'"` for explicit glottal onset `[ʔ-]`)
       - `medial`: glide (`""`, `"i"`, `"u"`, `"y"`)
       - `nucleus`: main vowel (`a/e/ee/ae/i/ii/o/oo/u/y/oe/er`) or syllabic consonant (`m/n/ng/v`)
       - `coda`: ending (`""`, `"i"`, `"u"`, `"m"`, `"n"`, `"ng"`, `"b"`, `"d"`, `"g"`, `"h"`)
-      - `nasalized`: True if the vowel is nasalized (`-nn` in HPS-Ext, `̃` in IPA)
+      - `nasalized`: True if the vowel is nasalized (`-nn` in H++, `̃` in IPA)
       - `tone`: canonical 4-tone × yin/yang class (`"1"`..`"8"`, `"0"` neutral, or `""`)
       - `tone_value`: optional 5-level Chao tone contour (e.g. `"44"`, `"45"`, `"31"`, `"1"`)
       - `reading_mark`: optional literary/colloquial mark (`-`, `=`, `+`, `*`, `@`, `?`)
@@ -120,7 +120,7 @@ class Syllable:
 
     @property
     def hps_ext(self) -> str:
-        """Canonical HPS-Ext spelling with tone class number."""
+        """Canonical H++ spelling with tone class number."""
         return f"{self.base}{self.tone}"
 
     @property

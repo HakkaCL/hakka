@@ -11,18 +11,18 @@ pub const NASAL_CODAS: &[&str] = &["m", "n", "ng"];
 /// Syllabic consonants that may stand alone as a nucleus.
 pub const SYLLABIC_CONSONANTS: &[&str] = &["m", "n", "ng", "v"];
 
-/// Canonical HPS-Ext onsets, ordered longest-first for greedy matching.
+/// Canonical H++ onsets, ordered longest-first for greedy matching.
 pub const HPS_EXT_ONSETS: &[&str] = &[
     "zh", "ch", "sh", "rh", "ng", "nj", "bb", "dd", "gg", "gh", "zz", "jj", "hh", "sl", "th", "b",
     "p", "m", "f", "v", "d", "t", "n", "l", "r", "g", "k", "h", "z", "c", "s", "j", "q", "x", "'",
 ];
 
-/// Canonical HPS-Ext nuclei, ordered longest-first.
+/// Canonical H++ nuclei, ordered longest-first.
 pub const HPS_EXT_NUCLEI: &[&str] = &[
     "ii", "ee", "ae", "oo", "oe", "er", "a", "e", "i", "o", "u", "y",
 ];
 
-/// Canonical HPS-Ext codas.
+/// Canonical H++ codas.
 pub const HPS_EXT_CODAS: &[&str] = &["ng", "m", "n", "b", "d", "g", "h", "i", "u"];
 
 /// Whether `coda` is a checked/stop coda.
@@ -40,14 +40,14 @@ pub fn is_syllabic_consonant_nucleus(nucleus: &str) -> bool {
     SYLLABIC_CONSONANTS.contains(&nucleus)
 }
 
-/// Whether `onset` is a canonical HPS-Ext onset.
+/// Whether `onset` is a canonical H++ onset.
 pub fn is_hps_ext_onset(onset: &str) -> bool {
     HPS_EXT_ONSETS.contains(&onset)
 }
 
 /// Structured phonological representation of a Hakka syllable.
 ///
-/// All fields use canonical HPS-Ext ASCII segments:
+/// All fields use canonical H++ ASCII segments:
 /// - `onset`: initial consonant (`""` for zero onset, `"'"` for explicit `[ʔ-]`)
 /// - `medial`: glide (`""`, `"i"`, `"u"`, `"y"`)
 /// - `nucleus`: main vowel or syllabic consonant
@@ -103,7 +103,7 @@ impl Syllable {
         format!("{}{}", self.onset, self.final_form())
     }
 
-    /// Canonical HPS-Ext spelling with tone class number.
+    /// Canonical H++ spelling with tone class number.
     pub fn hps_ext(&self) -> String {
         format!("{}{}", self.base(), self.tone)
     }

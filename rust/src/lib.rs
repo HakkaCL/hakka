@@ -1,7 +1,7 @@
 //! `hakka` — computational linguistics and phonology for Hakka Chinese.
 //!
 //! The crate provides a canonical syllable representation, bidirectional
-//! conversion among HPS-Ext, HPS diacritics, IPA, IPA tone values, Chao tone
+//! conversion among H++, H++ diacritics, IPA, IPA tone values, Chao tone
 //! letters, Guangdong Hakka Pinyin, and HKILANG, plus multi-dialect tone sandhi.
 //!
 //! ```

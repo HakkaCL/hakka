@@ -3,7 +3,7 @@ name = "hakka"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-description = "Computational linguistics and phonology library for Hakka Chinese (HPS-Ext, IPA, multi-dialect tone sandhi)."
+description = "Computational linguistics and phonology library for Hakka Chinese (H++, IPA, multi-dialect tone sandhi)."
 repository = "https://github.com/HakkaCL/hakka"
 readme = "README.md"
 

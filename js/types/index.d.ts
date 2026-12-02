@@ -129,7 +129,7 @@ export interface DialectInfo {
 /**
  * Canonical phonological representation of one Hakka syllable.
  *
- * Fields use HPS-Ext ASCII segments. Computed accessors (`final`, `base`,
+ * Fields use H++ ASCII segments. Computed accessors (`final`, `base`,
  * `hps_ext`, …) and immutable update methods are non-enumerable.
  */
 export interface Syllable {
@@ -158,7 +158,7 @@ export interface Syllable {
   readonly final: string;
   /** Segmental spelling without tone. */
   readonly base: string;
-  /** Canonical HPS-Ext spelling including tone class. */
+  /** Canonical H++ spelling including tone class. */
   readonly hps_ext: string;
   /** Camel-case alias of {@link Syllable.hps_ext}. */
   readonly hpsExt: string;
@@ -267,9 +267,9 @@ export interface SandhiChange {
   readonly index: number;
   /** Aligned Chinese character, or empty when unavailable. */
   readonly char: string;
-  /** HPS-Ext spelling before the change. */
+  /** H++ spelling before the change. */
   readonly before: string;
-  /** HPS-Ext spelling after the change. */
+  /** H++ spelling after the change. */
   readonly after: string;
   /** Rule identifier (multiple joined with `+`). */
   readonly rule: string;
@@ -283,7 +283,7 @@ export interface SandhiResult {
   readonly dialect: string;
   /** Sandhi profile name actually used. */
   readonly profile: string;
-  /** Space-joined HPS-Ext transcription of the result. */
+  /** Space-joined H++ transcription of the result. */
   readonly hps_ext: string;
   /** Camel-case alias of {@link SandhiResult.hps_ext}. */
   readonly hpsExt: string;

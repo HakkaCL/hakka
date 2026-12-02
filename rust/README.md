@@ -2,7 +2,7 @@
 
 `hakka` is a computational linguistics and phonology library for Hakka Chinese.
 It provides a canonical syllable representation, bidirectional conversion between
-HPS-Ext and six other transcription schemes, a registry of 229 Hakka varieties,
+Hakka Pinyin System Extended (H++) and six other transcription schemes, a registry of 229 Hakka varieties,
 and multi-dialect tone sandhi.
 
 The crate is pure Rust 2021 with **zero runtime dependencies**.
@@ -83,7 +83,7 @@ an already-parsed `Syllable`.
 
 ## Syllable model
 
-`Syllable` stores canonical HPS-Ext segments:
+`Syllable` stores canonical H++ segments:
 
 | Field | Values |
 |---|---|
@@ -100,7 +100,7 @@ an already-parsed `Syllable`.
 Methods include `final_form()`, `base()`, `hps_ext()`, `is_checked()`,
 `is_nasal_coda()`, `is_syllabic_consonant()`, `with_tone()`,
 `with_tone_value()`, and `with_onset()`. `Display` renders the canonical
-HPS-Ext spelling.
+H++ spelling.
 
 ## Dialect registry
 
@@ -207,7 +207,7 @@ Supported dialect/profile pairs:
 Additional entry points:
 
 - `apply_sandhi_default(text, dialect)` uses the `standard` profile, no
-  characters, and HPS-Ext input.
+  characters, and H++ input.
 - `apply_sandhi_syllables(&[Syllable], dialect, &[String], profile)` applies
   rules to a pre-parsed sequence.
 - `list_sandhi_dialects()` returns a `BTreeMap` from dialect slug to supported

@@ -130,10 +130,10 @@ pub fn digits_to_chao(text: &str) -> String {
         .collect()
 }
 
-/// Ordered HPS tone-diacritic map: `(tone_class, diacritic_suffix)`.
+/// Ordered H++ tone-diacritic map: `(tone_class, diacritic_suffix)`.
 pub type DiacriticMap = &'static [(&'static str, &'static str)];
 
-/// Default HPS tone diacritics.
+/// Default H++ tone diacritics.
 pub const DEFAULT_HPS_DIACRITICS: DiacriticMap = &[
     ("1", ""),
     ("2", "ˇ"),
@@ -228,11 +228,11 @@ pub struct DialectPhonProfile {
     pub slug: &'static str,
     /// `"postalveolar"` (`tʃ/tʃʰ/ʃ/ʒ`) or `"retroflex"` (`tʂ/tʂʰ/ʂ/ʐ`).
     pub sibilant_series: &'static str,
-    /// IPA for HPS-Ext `o` when not contrasting with `oo`.
+    /// IPA for H++ `o` when not contrasting with `oo`.
     pub o_ipa: &'static str,
-    /// IPA for HPS-Ext `e`.
+    /// IPA for H++ `e`.
     pub e_ipa: &'static str,
-    /// IPA for HPS-Ext `ee`.
+    /// IPA for H++ `ee`.
     pub ee_ipa: &'static str,
     /// Whether `o` and `oo` contrast phonemically.
     pub o_oo_contrast: bool,
@@ -244,9 +244,9 @@ pub struct DialectPhonProfile {
     pub x_ipa: &'static str,
     /// Whether `ung/ug` is realised as `oŋ/ok`.
     pub ung_as_ong: bool,
-    /// IPA for HPS-Ext `a`.
+    /// IPA for H++ `a`.
     pub a_ipa: &'static str,
-    /// IPA for HPS-Ext `eu`.
+    /// IPA for H++ `eu`.
     pub eu_ipa: &'static str,
     /// Tone-class to diacritic suffix map.
     pub hps_diacritics: Option<DiacriticMap>,

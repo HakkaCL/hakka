@@ -85,8 +85,8 @@ Tone values are available through `toneValueFor(toneClass)` and
 
 | Canonical name | Aliases | Description |
 | --- | --- | --- |
-| `hps_ext` | `hps`, `hps-ext`, `hakka_pinyin`, `pinyin` | Canonical HPS-Ext with tone classes 1–8 |
-| `hps_diacritic` | `hps_mark`, `hps-diacritic`, `diacritic` | HPS-Ext with tone diacritics |
+| `hps_ext` | `hps`, `hps-ext`, `hakka_pinyin`, `pinyin` | Canonical Hakka Pinyin System Extended (H++) with tone classes 1–8 |
+| `hps_diacritic` | `hps_mark`, `hps-diacritic`, `diacritic` | H++ with tone diacritics |
 | `ipa` | — | IPA segments with tone class |
 | `ipa_value` | `ipa-value`, `ipa_numeric` | IPA with superscript Chao tone values |
 | `ipa_chao` | `ipa-chao`, `chao` | IPA with Chao tone letters |

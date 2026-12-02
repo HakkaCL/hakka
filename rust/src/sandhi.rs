@@ -14,9 +14,9 @@ pub struct SandhiChange {
     pub index: usize,
     /// Aligned Chinese character, or `""` when unavailable.
     pub char: String,
-    /// HPS-Ext form before the change, including any bracketed tone value.
+    /// H++ form before the change, including any bracketed tone value.
     pub before: String,
-    /// HPS-Ext form after the change, including any bracketed tone value.
+    /// H++ form after the change, including any bracketed tone value.
     pub after: String,
     /// Identifier(s) of the applied rule(s).
     pub rule: String,
@@ -32,7 +32,7 @@ pub struct SandhiResult {
 }
 
 impl SandhiResult {
-    /// Space-separated HPS-Ext rendering of the resulting syllables.
+    /// Space-separated H++ rendering of the resulting syllables.
     pub fn hps_ext(&self) -> String {
         self.syllables
             .iter()
@@ -443,7 +443,7 @@ pub fn apply_sandhi_syllables(
 }
 
 /// Apply sandhi with the default `"standard"` profile, no characters, and
-/// HPS-Ext input.
+/// H++ input.
 pub fn apply_sandhi_default(text: &str, dialect: &str) -> Result<SandhiResult, HakkaError> {
     apply_sandhi(text, dialect, None, "standard", "hps_ext")
 }

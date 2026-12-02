@@ -215,7 +215,7 @@ fn split_vowel_cluster(
     Ok((String::new(), vpart.to_string(), String::new()))
 }
 
-/// Parse a tone-stripped HPS-Ext base into `(onset, medial, nucleus, coda, nasalized)`.
+/// Parse a tone-stripped H++ base into `(onset, medial, nucleus, coda, nasalized)`.
 fn parse_hps_ext_base(base: &str) -> Result<(String, String, String, String, bool), HakkaError> {
     if base.is_empty() {
         return Err(HakkaError::InvalidSyllable(

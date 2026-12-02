@@ -64,7 +64,7 @@ def test_lookup_char_traditional_and_simplified() -> None:
     assert len(fe_sx) >= 1
     assert any(r.char == "飛" for r in fe_sx)
 
-    # Historical 1860 variety (preserves palatal nasal ȵ -> nj in HPS-Ext) & Taiwan Sixian
+    # Historical 1860 variety (preserves palatal nasal ȵ -> nj in H++) & Taiwan Sixian
     r1860 = pyhakka.lookup_char("人", dialect="1860新安")
     assert len(r1860) >= 1
     assert any(r.hps_ext == "njin2" and r.ipa == "ȵin2" for r in r1860)

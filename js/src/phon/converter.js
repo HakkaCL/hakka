@@ -213,7 +213,7 @@ function formatGd(syllable) {
     nucleus = "ê";
   }
 
-  // Normalize HPS-Ext vowels outside the GD core gracefully.
+  // Normalize H++ vowels outside the GD core gracefully.
   if (nucleus === "ee") {
     nucleus = "ê";
   } else if (nucleus === "oo") {

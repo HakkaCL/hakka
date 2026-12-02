@@ -37,7 +37,7 @@ def test_parse_syllabic_consonants_and_extensions() -> None:
         assert s.tone == tone
         assert s.hps_ext == raw
 
-    # Extended HPS-Ext segments: nasalization -nn / -nnh, glottal -h, sl, r=[ʝ], y=[y], glottal onset ', ae/oe
+    # Extended H++ segments: nasalization -nn / -nnh, glottal -h, sl, r=[ʝ], y=[y], glottal onset ', ae/oe
     sn = parse_syllable("tiann1")
     assert sn.nasalized is True
     assert sn.hps_ext == "tiann1"
