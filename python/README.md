@@ -1,6 +1,6 @@
 # PyHakka
 
-客家話計算語言學與方言學 Python 工具庫（[`HakkaCL/hakka`](https://github.com/HakkaCL/hakka) Monorepo 之 Python 套件）。
+客家話計算語言學 Python 工具庫（[`HakkaCL/hakka`](https://github.com/HakkaCL/hakka) Monorepo 之 Python 套件）。
 
 - **預設腔調**：標準惠陽腔（`huiyang`，六調 `44/11/31/53/1/5`）
 - **預設記音**：客家語拼音擴展方案（`hps_ext`，HPS-Ext）
