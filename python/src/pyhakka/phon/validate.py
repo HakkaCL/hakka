@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from pyhakka.dialects import DEFAULT_DIALECT, get_dialect
 from pyhakka.phon.parser import parse_syllable
-from pyhakka.phon.syllable import HPS_EXT_ONSET_SET, SYLLABIC_CONSONANTS, Syllable
+from pyhakka.phon.syllable import HPP_ONSET_SET, SYLLABIC_CONSONANTS, Syllable
 
 
 @dataclass(frozen=True)
@@ -30,7 +30,7 @@ def validate_syllable(
     except ValueError as exc:
         return ValidationResult(valid=False, syllable=None, errors=(str(exc),))
 
-    if syl.onset and syl.onset not in HPS_EXT_ONSET_SET:
+    if syl.onset and syl.onset not in HPP_ONSET_SET:
         errors.append(f"Unknown onset {syl.onset!r}")
 
     if not syl.nucleus:

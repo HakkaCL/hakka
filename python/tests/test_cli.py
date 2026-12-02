@@ -26,21 +26,21 @@ def test_cli_info_and_dialects(capsys: pytest.CaptureFixture[str]) -> None:
 
 
 def test_cli_convert_lookup_compare_sandhi_search(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(["convert", "tien1 ngin2", "--from", "hps_ext", "--to", "ipa"]) == 0
+    assert main(["convert", "tien1 ngin2", "--from", "hpp", "--to", "ipa"]) == 0
     assert capsys.readouterr().out.strip() == "tʰien1 ŋin2"
 
-    assert main(["convert", "ziim1 ngin2", "-d", "meixian", "--from", "hps_ext", "--to", "ipa"]) == 0
+    assert main(["convert", "ziim1 ngin2", "-d", "meixian", "--from", "hpp", "--to", "ipa"]) == 0
     assert capsys.readouterr().out.strip() == "tsəm1 ŋin2"
 
     assert main(["lookup", "人", "--json"]) == 0
     rows = json.loads(capsys.readouterr().out)
-    assert any(r["hps_ext"] == "ngin2" for r in rows)
+    assert any(r["hpp"] == "ngin2" for r in rows)
 
     assert main(["compare", "魚", "--dialects", "huiyang,meixian,changting", "--json"]) == 0
     cmp_data = json.loads(capsys.readouterr().out)
     assert "huiyang" in cmp_data and "meixian" in cmp_data and "changting" in cmp_data
 
-    assert main(["sandhi", "pag8 sied7 sied7 li3", "-d", "wuhua", "--chars", "白雪雪哩", "-s", "hps_ext"]) == 0
+    assert main(["sandhi", "pag8 sied7 sied7 li3", "-d", "wuhua", "--chars", "白雪雪哩", "-s", "hpp"]) == 0
     assert capsys.readouterr().out.strip() == "pag8 sied7 sied7 di1"
 
     assert main(["search", "ngin2", "-d", "huiyang", "--json"]) == 0

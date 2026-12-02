@@ -7,7 +7,7 @@ from pyhakka.lexicon.db import get_connection
 from pyhakka.phon import parse_syllable, parse_syllables, validate_syllable
 
 
-def test_parse_hps_ext_basic_components() -> None:
+def test_parse_hpp_basic_components() -> None:
     s = parse_syllable("ziim1", dialect="meixian")
     assert s.onset == "z"
     assert s.medial == ""
@@ -17,7 +17,7 @@ def test_parse_hps_ext_basic_components() -> None:
     assert s.tone_value == "44"
     assert s.is_nasal_coda
     assert not s.is_checked
-    assert s.hps_ext == "ziim1"
+    assert s.hpp == "ziim1"
 
     s2 = parse_syllable("ngied8", dialect="hk")
     assert (s2.onset, s2.medial, s2.nucleus, s2.coda, s2.tone) == ("ng", "i", "e", "d", "8")
@@ -35,12 +35,12 @@ def test_parse_syllabic_consonants_and_extensions() -> None:
         assert s.onset == ""
         assert s.nucleus == nuc
         assert s.tone == tone
-        assert s.hps_ext == raw
+        assert s.hpp == raw
 
     # Extended H++ segments: nasalization -nn / -nnh, glottal -h, sl, r=[ʝ], y=[y], glottal onset ', ae/oe
     sn = parse_syllable("tiann1")
     assert sn.nasalized is True
-    assert sn.hps_ext == "tiann1"
+    assert sn.hpp == "tiann1"
 
     snh = parse_syllable("hiunnh7")
     assert (snh.onset, snh.medial, snh.nucleus, snh.coda, snh.nasalized, snh.tone) == (
@@ -52,7 +52,7 @@ def test_parse_syllabic_consonants_and_extensions() -> None:
         "7",
     )
     assert snh.is_checked
-    assert snh.hps_ext == "hiunnh7"
+    assert snh.hpp == "hiunnh7"
 
     sh = parse_syllable("jih7")
     assert (sh.onset, sh.nucleus, sh.coda, sh.tone) == ("j", "i", "h", "7")
@@ -66,14 +66,14 @@ def test_parse_syllabic_consonants_and_extensions() -> None:
 
     sgl = parse_syllable("'iu1")
     assert (sgl.onset, sgl.medial, sgl.nucleus, sgl.tone) == ("'", "i", "u", "1")
-    assert sgl.hps_ext == "'iu1"
+    assert sgl.hpp == "'iu1"
 
     sr = parse_syllable("ʝa2", scheme="ipa")
-    assert sr.onset == "r" and sr.hps_ext == "ra2"
+    assert sr.onset == "r" and sr.hpp == "ra2"
 
     # IPA palatal glide j -> zero-onset i- (y is now strictly vowel /y/)
     sj = parse_syllable("ja2", scheme="ipa")
-    assert sj.onset == "" and sj.medial == "i" and sj.nucleus == "a" and sj.hps_ext == "ia2"
+    assert sj.onset == "" and sj.medial == "i" and sj.nucleus == "a" and sj.hpp == "ia2"
 
     # Front rounded vowel /y/ as both nucleus and medial
     sy_nuc = parse_syllable("jy1")
@@ -106,7 +106,7 @@ def test_parse_tone_values_and_chao_letters() -> None:
     assert s_val.tone_value == "11"
 
     s_chao = parse_syllable("tsəm˦˦", scheme="ipa_chao", dialect="meixian")
-    assert s_chao.hps_ext == "ziim1"
+    assert s_chao.hpp == "ziim1"
     assert s_chao.tone_value == "44"
 
     # Checked tone disambiguation (Meixian tone 7 = '1', tone 8 = '5')
@@ -117,7 +117,7 @@ def test_parse_tone_values_and_chao_letters() -> None:
 
 def test_parse_syllables_sequence() -> None:
     syls = parse_syllables("id7 ha5 siid8 fan5", dialect="meixian")
-    assert [s.hps_ext for s in syls] == ["id7", "ha5", "siid8", "fan5"]
+    assert [s.hpp for s in syls] == ["id7", "ha5", "siid8", "fan5"]
 
 
 def test_validate_syllable() -> None:
@@ -138,7 +138,7 @@ def test_validate_syllable() -> None:
     assert not bad.valid
 
 
-def test_full_core_char_table_hps_ext_and_ipa_roundtrip() -> None:
+def test_full_core_char_table_hpp_and_ipa_roundtrip() -> None:
     """Every single standard + curated core char row (77,383 rows) must parse losslessly."""
     conn = get_connection()
     id2slug = {
@@ -146,13 +146,13 @@ def test_full_core_char_table_hps_ext_and_ipa_roundtrip() -> None:
         for r in conn.execute("SELECT id, slug FROM dialects WHERE tier IN ('standard', 'core')")
     }
     rows = conn.execute(
-        "SELECT dialect_id, hps_ext, ipa FROM char_readings WHERE hps_ext IS NOT NULL"
+        "SELECT dialect_id, hpp, ipa FROM char_readings WHERE hpp IS NOT NULL"
     ).fetchall()
     assert len(rows) >= 77000
     for r in rows:
         slug = id2slug[r["dialect_id"]]
-        s = parse_syllable(r["hps_ext"], scheme="hpp", dialect=slug)
-        assert s.hps_ext == r["hps_ext"]
+        s = parse_syllable(r["hpp"], scheme="hpp", dialect=slug)
+        assert s.hpp == r["hpp"]
         si = parse_syllable(r["ipa"], scheme="ipa", dialect=slug)
         assert si.nucleus != ""
 
@@ -164,18 +164,14 @@ def test_core_word_tables_all_tokens_parse() -> None:
         r["id"]: r["slug"]
         for r in conn.execute("SELECT id, slug FROM dialects WHERE tier IN ('standard', 'core')")
     }
-    rows = conn.execute("SELECT dialect_id, hps_ext FROM word_readings").fetchall()
+    rows = conn.execute("SELECT dialect_id, hpp FROM word_readings").fetchall()
     assert len(rows) >= 146000
     for r in rows:
         slug = id2slug[r["dialect_id"]]
-        for tok in r["hps_ext"].split():
+        for tok in r["hpp"].split():
             s = parse_syllable(tok, scheme="hpp", dialect=slug)
-            assert s.hps_ext == tok
+            assert s.hpp == tok
 
-
-def test_hpp_scheme_and_legacy_aliases() -> None:
-    for scheme in ("hpp", "hps_ext", "hps-ext", "hps"):
-        assert parse_syllable("ngin2", scheme=scheme).hpp == "ngin2"
 
 
 def test_invalid_scheme_raises() -> None:

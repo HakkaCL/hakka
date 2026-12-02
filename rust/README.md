@@ -55,7 +55,7 @@ fn main() -> Result<(), hakka::HakkaError> {
 | Canonical | Common aliases | Example |
 |---|---|---|
 | `hpp` | `hakka_pinyin`, `pinyin` | `ngin2` |
-| `hpp_diacritic` | `hps-diacritic`, `hps_mark`, `diacritic` | `nginˇ` |
+| `hpp_diacritic` | `diacritic` | `nginˇ` |
 | `ipa` | `ipa` | `ŋin2` |
 | `ipa_value` | `ipa-value`, `ipa_numeric` | `ŋin¹¹` |
 | `ipa_chao` | `ipa-chao`, `chao` | `ŋin˩˩` |

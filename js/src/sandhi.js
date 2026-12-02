@@ -16,7 +16,7 @@ import {
   baseOf,
   createSyllable,
   finalOf,
-  hpsExtOf,
+  hppOf,
   isSyllabicConsonant,
   syllableFields,
 } from "./phon/syllable.js";
@@ -86,15 +86,7 @@ function createResult(syllables, changes, dialect, profileName) {
   Object.defineProperties(result, {
     hpp: {
       enumerable: false,
-      get: () => result.syllables.map((syllable) => hpsExtOf(syllable)).join(" "),
-    },
-    hps_ext: {
-      enumerable: false,
-      get: () => result.syllables.map((syllable) => hpsExtOf(syllable)).join(" "),
-    },
-    hpsExt: {
-      enumerable: false,
-      get: () => result.syllables.map((syllable) => hpsExtOf(syllable)).join(" "),
+      get: () => result.syllables.map((syllable) => hppOf(syllable)).join(" "),
     },
   });
   return Object.freeze(result);
@@ -117,8 +109,8 @@ function applyMeixian(syllables, chars, profileName) {
         createChange(
           i,
           i < chars.length ? chars[i] : "",
-          `${hpsExtOf(cur)}[${cur.tone_value || "44"}]`,
-          `${hpsExtOf(updated)}[45]`,
+          `${hppOf(cur)}[${cur.tone_value || "44"}]`,
+          `${hppOf(updated)}[45]`,
           "meixian:yinping_44_to_45_before_low_onset",
         ),
       );
@@ -134,8 +126,8 @@ function applyMeixian(syllables, chars, profileName) {
         createChange(
           i,
           i < chars.length ? chars[i] : "",
-          `${hpsExtOf(cur)}[${cur.tone_value || "52"}]`,
-          `${hpsExtOf(updated)}[55]`,
+          `${hppOf(cur)}[${cur.tone_value || "52"}]`,
+          `${hppOf(updated)}[55]`,
           "meixian:qusheng_52_to_55_before_high_onset",
         ),
       );
@@ -205,7 +197,7 @@ function applyWuhua(syllables, chars, _profileName) {
 
     if (applied.length > 0) {
       out[i] = updated;
-      changes.push(createChange(i, char, hpsExtOf(cur), hpsExtOf(updated), applied.join("+")));
+      changes.push(createChange(i, char, hppOf(cur), hppOf(updated), applied.join("+")));
     }
   }
   return [out, changes];
@@ -227,8 +219,8 @@ function applyChangting(syllables, chars, profileName) {
         createChange(
           i,
           i < chars.length ? chars[i] : "",
-          hpsExtOf(cur),
-          hpsExtOf(updated),
+          hppOf(cur),
+          hppOf(updated),
           "changting:shang_3_to_2_before_shang",
         ),
       );
@@ -240,8 +232,8 @@ function applyChangting(syllables, chars, profileName) {
           createChange(
             i,
             i < chars.length ? chars[i] : "",
-            `${hpsExtOf(cur)}[${cur.tone_value}]`,
-            `${hpsExtOf(updated)}[11]`,
+            `${hppOf(cur)}[${cur.tone_value}]`,
+            `${hppOf(updated)}[11]`,
             "changting:ping_to_11_before_shang",
           ),
         );
@@ -252,8 +244,8 @@ function applyChangting(syllables, chars, profileName) {
           createChange(
             i,
             i < chars.length ? chars[i] : "",
-            hpsExtOf(cur),
-            hpsExtOf(updated),
+            hppOf(cur),
+            hppOf(updated),
             "changting:yangqu_6_to_2_before_yinqu",
           ),
         );
@@ -264,8 +256,8 @@ function applyChangting(syllables, chars, profileName) {
           createChange(
             i,
             i < chars.length ? chars[i] : "",
-            `${hpsExtOf(cur)}[${cur.tone_value || "54"}]`,
-            `${hpsExtOf(updated)}[55]`,
+            `${hppOf(cur)}[${cur.tone_value || "54"}]`,
+            `${hppOf(updated)}[55]`,
             "changting:yinqu_54_to_55",
           ),
         );
@@ -289,8 +281,8 @@ function applySixian(syllables, chars, _profileName) {
         createChange(
           i,
           i < chars.length ? chars[i] : "",
-          hpsExtOf(cur),
-          hpsExtOf(updated),
+          hppOf(cur),
+          hppOf(updated),
           "sixian:yinping_1_to_2_before_1_2_7",
         ),
       );
@@ -312,8 +304,8 @@ function applyHailu(syllables, chars, _profileName) {
         createChange(
           i,
           i < chars.length ? chars[i] : "",
-          hpsExtOf(cur),
-          hpsExtOf(updated),
+          hppOf(cur),
+          hppOf(updated),
           "hailu:shang_3_to_6_nonfinal",
         ),
       );
@@ -324,8 +316,8 @@ function applyHailu(syllables, chars, _profileName) {
         createChange(
           i,
           i < chars.length ? chars[i] : "",
-          hpsExtOf(cur),
-          hpsExtOf(updated),
+          hppOf(cur),
+          hppOf(updated),
           "hailu:yangru_8_to_7_nonfinal",
         ),
       );

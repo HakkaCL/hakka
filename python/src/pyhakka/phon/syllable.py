@@ -9,7 +9,7 @@ NASAL_CODAS = frozenset({"m", "n", "ng"})
 SYLLABIC_CONSONANTS = frozenset({"m", "n", "ng", "v"})
 
 # Canonical ordered onsets (longest first for greedy matching)
-HPS_EXT_ONSETS: tuple[str, ...] = (
+HPP_ONSETS: tuple[str, ...] = (
     "zh",
     "ch",
     "sh",
@@ -47,10 +47,10 @@ HPS_EXT_ONSETS: tuple[str, ...] = (
     "'",
 )
 
-HPS_EXT_ONSET_SET = frozenset(HPS_EXT_ONSETS)
+HPP_ONSET_SET = frozenset(HPP_ONSETS)
 
 # Canonical ordered nuclei (longest first)
-HPS_EXT_NUCLEI: tuple[str, ...] = (
+HPP_NUCLEI: tuple[str, ...] = (
     "ii",
     "ee",
     "ae",
@@ -65,7 +65,7 @@ HPS_EXT_NUCLEI: tuple[str, ...] = (
     "y",
 )
 
-HPS_EXT_CODAS: tuple[str, ...] = (
+HPP_CODAS: tuple[str, ...] = (
     "ng",
     "m",
     "n",
@@ -123,10 +123,6 @@ class Syllable:
         """Canonical H++ spelling with tone class number."""
         return f"{self.base}{self.tone}"
 
-    @property
-    def hps_ext(self) -> str:
-        """Backward-compatible alias for `hpp`."""
-        return self.hpp
 
     @property
     def is_checked(self) -> bool:

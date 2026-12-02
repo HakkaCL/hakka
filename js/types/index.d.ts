@@ -16,18 +16,12 @@ export type CanonicalScheme =
   | "hkilang";
 
 /**
- * A scheme name or one of the accepted aliases (`hps`, `pinyin`, `sixian`-style
+ * A scheme name or one of the accepted aliases (`hpp`, `pinyin`, `sixian`-style
  * dialect names are not schemes; see {@link SchemeAlias}).
  */
 export type SchemeAlias =
-  | "hps_ext"
-  | "hps-ext"
-  | "hps"
   | "hakka_pinyin"
   | "pinyin"
-  | "hps_diacritic"
-  | "hps-diacritic"
-  | "hps_mark"
   | "diacritic"
   | "ipa-value"
   | "ipa_numeric"
@@ -162,10 +156,6 @@ export interface Syllable {
   readonly base: string;
   /** Canonical H++ spelling including tone class. */
   readonly hpp: string;
-  /** Backward-compatible alias of {@link Syllable.hpp}. */
-  readonly hps_ext: string;
-  /** Backward-compatible camel-case alias of {@link Syllable.hpp}. */
-  readonly hpsExt: string;
   /** True for stop-coda syllables (`-b/-d/-g/-h`). */
   readonly is_checked: boolean;
   readonly isChecked: boolean;
@@ -204,7 +194,6 @@ export interface SyllableJSON {
   reading_mark: string;
   raw: string;
   hpp: string;
-  hps_ext: string;
 }
 
 /** Options for parsing a syllable or syllable sequence. */
@@ -290,10 +279,6 @@ export interface SandhiResult {
   readonly profile: string;
   /** Space-joined H++ transcription of the result. */
   readonly hpp: string;
-  /** Backward-compatible alias of {@link SandhiResult.hpp}. */
-  readonly hps_ext: string;
-  /** Backward-compatible camel-case alias of {@link SandhiResult.hpp}. */
-  readonly hpsExt: string;
 }
 
 /** Options for {@link applySandhi}. */

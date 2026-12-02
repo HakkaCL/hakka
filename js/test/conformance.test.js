@@ -43,8 +43,8 @@ test("parse conformance: every phon_vectors.json parse vector", async (t) => {
       }
       assert.equal(syllable.raw, vector.input);
       assert.equal(syllable.toneValue, syllable.tone_value);
-      assert.equal(syllable.hpp, syllable.hps_ext);
-      assert.equal(syllable.hpsExt, syllable.hps_ext);
+      assert.equal(syllable.hpp, syllable.hpp);
+      assert.equal(syllable.hpp, syllable.hpp);
     });
   }
 });
@@ -68,7 +68,7 @@ test("sandhi conformance: every sandhi_vectors.json case", async (t) => {
         chars: vector.chars,
         profile: vector.profile,
       });
-      assert.equal(result.hps_ext, vector.expected_hpp);
+      assert.equal(result.hpp, vector.expected_hpp);
       assert.deepEqual(
         result.syllables.map((syllable) => syllable.tone_value),
         vector.expected_tone_values,
@@ -79,7 +79,7 @@ test("sandhi conformance: every sandhi_vectors.json case", async (t) => {
       );
       assert.equal(result.dialect, getDialect(vector.dialect).slug);
       assert.equal(result.hpp, vector.expected_hpp);
-      assert.equal(result.hpsExt, vector.expected_hpp);
+      assert.equal(result.hpp, vector.expected_hpp);
     });
   }
 });
@@ -159,7 +159,7 @@ test("dialect data is bundled byte-for-byte from the specification", () => {
 test("validateSyllable: valid syllable, warnings, and invalid input", () => {
   const good = validateSyllable("ngin2", "hpp", "meixian");
   assert.equal(good.valid, true);
-  assert.equal(good.syllable.hps_ext, "ngin2");
+  assert.equal(good.syllable.hpp, "ngin2");
   assert.deepEqual(good.errors, []);
   assert.deepEqual(good.warnings, []);
 
@@ -178,19 +178,19 @@ test("validateSyllable: valid syllable, warnings, and invalid input", () => {
 
   const ipa = validateSyllable("ŋin¹¹", "ipa", "meixian");
   assert.equal(ipa.valid, true);
-  assert.equal(ipa.syllable.hps_ext, "ngin2");
+  assert.equal(ipa.syllable.hpp, "ngin2");
 });
 
 test("options-object API, formatting, round-trips, and immutability", () => {
   const syllable = parseSyllable("ziim1", { scheme: "hpp", dialect: "meixian" });
-  assert.equal(syllable.hps_ext, "ziim1");
+  assert.equal(syllable.hpp, "ziim1");
   assert.equal(syllable.base, "ziim");
   assert.equal(syllable.final, "iim");
   assert.equal(syllable.is_nasal_coda, true);
   assert.equal(syllable.is_checked, false);
 
   const toneChanged = syllable.withTone("2", "11");
-  assert.equal(toneChanged.hps_ext, "ziim2");
+  assert.equal(toneChanged.hpp, "ziim2");
   assert.equal(toneChanged.tone_value, "11");
   assert.equal(syllable.tone, "1");
   assert.equal(syllable.toString(), "ziim1");
@@ -213,11 +213,11 @@ test("options-object API, formatting, round-trips, and immutability", () => {
     chars: "天壇",
     profile: "standard",
   });
-  assert.equal(sandhi.hps_ext, "tian1 tan2");
+  assert.equal(sandhi.hpp, "tian1 tan2");
   assert.equal(sandhi.syllables[0].tone_value, "45");
 
   const sandhiPositional = applySandhi("tian1 tan2", "meixian", { chars: "天壇" });
-  assert.equal(sandhiPositional.hps_ext, sandhi.hps_ext);
+  assert.equal(sandhiPositional.hpp, sandhi.hpp);
 
   assert.equal(parseSyllables("id7 ha5 siid8 fan5", "hpp", "meixian").length, 4);
   assert.equal(parseSyllables("id7-ha5", { dialect: "meixian" }).length, 2);
@@ -235,23 +235,14 @@ test("sandhi registry and profiles", () => {
   assert.ok(!("huiyang" in supported));
 
   const huiyang = applySandhi("gim1 ngid7", "huiyang");
-  assert.equal(huiyang.hps_ext, "gim1 ngid7");
+  assert.equal(huiyang.hpp, "gim1 ngid7");
   assert.deepEqual(huiyang.changes, []);
 
   const dabu = applySandhi("rhid7 ha5", "dabu-baihou");
-  assert.equal(dabu.hps_ext, "rhid7 ha5");
+  assert.equal(dabu.hpp, "rhid7 ha5");
   assert.deepEqual(dabu.changes, []);
 });
 
-test("legacy scheme aliases remain accepted", () => {
-  for (const scheme of ["hps_ext", "hps-ext", "hps"]) {
-    assert.equal(parseSyllable("ngin2", scheme).hpp, "ngin2");
-  }
-  assert.equal(
-    convert("ngaiˇ he hagˋ gaˊ nginˇ", "hps_diacritic", "hpp", "sixian"),
-    "ngai2 he5 hag7 ga1 ngin2",
-  );
-});
 
 test("error handling: unknown schemes, dialects, profiles, and empty tokens", () => {
   assert.throws(

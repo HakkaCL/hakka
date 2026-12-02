@@ -34,7 +34,7 @@ pub use error::{HakkaError, HakkaResult};
 pub use phon::{
     convert, convert_with_sep, format_syllable, get_phon_profile, normalize_scheme, parse_syllable,
     parse_syllables, validate_syllable, DialectPhonProfile, Syllable, ValidationResult,
-    CANONICAL_SCHEMES, HPS_EXT_ONSETS,
+    CANONICAL_SCHEMES, HPP_ONSETS,
 };
 pub use sandhi::{
     apply_sandhi, apply_sandhi_default, apply_sandhi_syllables, list_sandhi_dialects, SandhiChange,

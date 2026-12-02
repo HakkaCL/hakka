@@ -742,19 +742,6 @@ fn validation_reports_clean_and_warning_cases() {
     assert!(!bad.errors.is_empty());
 }
 
-#[test]
-fn legacy_scheme_aliases_remain_accepted() {
-    for scheme in ["hps_ext", "hps-ext", "hps"] {
-        assert_eq!(
-            parse_syllable("ngin2", scheme, "huiyang").unwrap().hpp(),
-            "ngin2"
-        );
-    }
-    assert_eq!(
-        convert("ngaiˇ he hagˋ gaˊ nginˇ", "hps_diacritic", "hpp", "sixian").unwrap(),
-        "ngai2 he5 hag7 ga1 ngin2"
-    );
-}
 
 #[test]
 fn invalid_scheme_and_profile_are_errors() {

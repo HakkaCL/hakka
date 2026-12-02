@@ -41,10 +41,6 @@ impl SandhiResult {
             .join(" ")
     }
 
-    /// Backward-compatible alias for [`SandhiResult::hpp`].
-    pub fn hps_ext(&self) -> String {
-        self.hpp()
-    }
 }
 
 const MEIXIAN_PROFILES: &[&str] = &["standard", "traditional"];
@@ -122,8 +118,8 @@ fn apply_meixian(
             changes.push(SandhiChange {
                 index,
                 char: character,
-                before: format!("{}[{}]", current.hps_ext(), before_value),
-                after: format!("{}[45]", updated.hps_ext()),
+                before: format!("{}[{}]", current.hpp(), before_value),
+                after: format!("{}[45]", updated.hpp()),
                 rule: "meixian:yinping_44_to_45_before_low_onset".to_string(),
             });
         } else if profile == "traditional"
@@ -140,8 +136,8 @@ fn apply_meixian(
             changes.push(SandhiChange {
                 index,
                 char: character,
-                before: format!("{}[{}]", current.hps_ext(), before_value),
-                after: format!("{}[55]", updated.hps_ext()),
+                before: format!("{}[{}]", current.hpp(), before_value),
+                after: format!("{}[55]", updated.hpp()),
                 rule: "meixian:qusheng_52_to_55_before_high_onset".to_string(),
             });
         }
@@ -234,8 +230,8 @@ fn apply_wuhua(
             changes.push(SandhiChange {
                 index,
                 char: character,
-                before: current.hps_ext(),
-                after: updated.hps_ext(),
+                before: current.hpp(),
+                after: updated.hpp(),
                 rule: applied.join("+"),
             });
         }
@@ -264,8 +260,8 @@ fn apply_changting(
             changes.push(SandhiChange {
                 index,
                 char: character,
-                before: current.hps_ext(),
-                after: updated.hps_ext(),
+                before: current.hpp(),
+                after: updated.hpp(),
                 rule: "changting:shang_3_to_2_before_shang".to_string(),
             });
         } else if profile == "rao" {
@@ -275,8 +271,8 @@ fn apply_changting(
                 changes.push(SandhiChange {
                     index,
                     char: character,
-                    before: format!("{}[{}]", current.hps_ext(), current.tone_value),
-                    after: format!("{}[11]", updated.hps_ext()),
+                    before: format!("{}[{}]", current.hpp(), current.tone_value),
+                    after: format!("{}[11]", updated.hpp()),
                     rule: "changting:ping_to_11_before_shang".to_string(),
                 });
             } else if current.tone == "6" && next.tone == "5" {
@@ -285,8 +281,8 @@ fn apply_changting(
                 changes.push(SandhiChange {
                     index,
                     char: character,
-                    before: current.hps_ext(),
-                    after: updated.hps_ext(),
+                    before: current.hpp(),
+                    after: updated.hpp(),
                     rule: "changting:yangqu_6_to_2_before_yinqu".to_string(),
                 });
             } else if current.tone == "5" && matches!(next.tone.as_str(), "1" | "2" | "5") {
@@ -300,8 +296,8 @@ fn apply_changting(
                 changes.push(SandhiChange {
                     index,
                     char: character,
-                    before: format!("{}[{}]", current.hps_ext(), before_value),
-                    after: format!("{}[55]", updated.hps_ext()),
+                    before: format!("{}[{}]", current.hpp(), before_value),
+                    after: format!("{}[55]", updated.hpp()),
                     rule: "changting:yinqu_54_to_55".to_string(),
                 });
             }
@@ -330,8 +326,8 @@ fn apply_sixian(
             changes.push(SandhiChange {
                 index,
                 char: chars.get(index).cloned().unwrap_or_default(),
-                before: current.hps_ext(),
-                after: updated.hps_ext(),
+                before: current.hpp(),
+                after: updated.hpp(),
                 rule: "sixian:yinping_1_to_2_before_1_2_7".to_string(),
             });
         }
@@ -360,8 +356,8 @@ fn apply_hailu(
             changes.push(SandhiChange {
                 index,
                 char: character,
-                before: current.hps_ext(),
-                after: updated.hps_ext(),
+                before: current.hpp(),
+                after: updated.hpp(),
                 rule: "hailu:shang_3_to_6_nonfinal".to_string(),
             });
         } else if current.tone == "8" {
@@ -370,8 +366,8 @@ fn apply_hailu(
             changes.push(SandhiChange {
                 index,
                 char: character,
-                before: current.hps_ext(),
-                after: updated.hps_ext(),
+                before: current.hpp(),
+                after: updated.hpp(),
                 rule: "hailu:yangru_8_to_7_nonfinal".to_string(),
             });
         }

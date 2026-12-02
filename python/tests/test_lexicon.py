@@ -42,18 +42,18 @@ def test_dialect_registry_and_aliases() -> None:
 def test_lookup_char_traditional_and_simplified() -> None:
     # Default dialect: Standard Huiyang
     hy = pyhakka.lookup_char("人")
-    assert any(r.hps_ext == "ngin2" for r in hy)
+    assert any(r.hpp == "ngin2" for r in hy)
     assert hy[0].tone_value == "11"
 
     hy_eat = pyhakka.lookup_char("食")
-    assert hy_eat[0].hps_ext == "sid8" and hy_eat[0].tone_value == "5"
-    assert pyhakka.lookup_char("歐")[0].hps_ext == "eu1"
-    assert pyhakka.lookup_char("天")[0].hps_ext == "tien1"
-    assert pyhakka.lookup_char("腦")[0].hps_ext == "nau3"
-    assert pyhakka.lookup_char("老")[0].hps_ext == "lau3"
-    assert pyhakka.lookup_char("男")[0].hps_ext == "nam2"
-    assert pyhakka.lookup_char("藍")[0].hps_ext == "lam2"
-    assert pyhakka.lookup_char("𠊎")[0].hps_ext == "ngai2"
+    assert hy_eat[0].hpp == "sid8" and hy_eat[0].tone_value == "5"
+    assert pyhakka.lookup_char("歐")[0].hpp == "eu1"
+    assert pyhakka.lookup_char("天")[0].hpp == "tien1"
+    assert pyhakka.lookup_char("腦")[0].hpp == "nau3"
+    assert pyhakka.lookup_char("老")[0].hpp == "lau3"
+    assert pyhakka.lookup_char("男")[0].hpp == "nam2"
+    assert pyhakka.lookup_char("藍")[0].hpp == "lam2"
+    assert pyhakka.lookup_char("𠊎")[0].hpp == "ngai2"
 
     # Simplified char works seamlessly on standard, core, and MCPDict tables
     fe_hy = pyhakka.lookup_char("飞")
@@ -67,40 +67,40 @@ def test_lookup_char_traditional_and_simplified() -> None:
     # Historical 1860 variety (preserves palatal nasal ȵ -> nj in H++) & Taiwan Sixian
     r1860 = pyhakka.lookup_char("人", dialect="1860新安")
     assert len(r1860) >= 1
-    assert any(r.hps_ext == "njin2" and r.ipa == "ȵin2" for r in r1860)
+    assert any(r.hpp == "njin2" and r.ipa == "ȵin2" for r in r1860)
 
     sx_info = pyhakka.get_dialect("sixian")
     assert sx_info.tone_value_for("1") == "24"
     assert sx_info.tone_value_for("2") == "11"
     sx_fish = pyhakka.lookup_char("魚", dialect="sixian")
-    assert any(r.hps_ext == "ng2" and r.tone_value == "11" for r in sx_fish)
+    assert any(r.hpp == "ng2" and r.tone_value == "11" for r in sx_fish)
 
     # Bao'an and HK empirical core tables keep zero-onset i- + glottal 'iu
-    assert any(r.hps_ext == "id7" for r in pyhakka.lookup_char("一", dialect="baoan"))
-    assert any(r.hps_ext == "iu1" for r in pyhakka.lookup_char("有", dialect="baoan"))
-    assert any(r.hps_ext == "'iu1" for r in pyhakka.lookup_char("歐", dialect="baoan"))
-    assert any(r.hps_ext == "id7" for r in pyhakka.lookup_char("一", dialect="hk"))
-    assert any(r.hps_ext == "'iu1" for r in pyhakka.lookup_char("歐", dialect="hk"))
+    assert any(r.hpp == "id7" for r in pyhakka.lookup_char("一", dialect="baoan"))
+    assert any(r.hpp == "iu1" for r in pyhakka.lookup_char("有", dialect="baoan"))
+    assert any(r.hpp == "'iu1" for r in pyhakka.lookup_char("歐", dialect="baoan"))
+    assert any(r.hpp == "id7" for r in pyhakka.lookup_char("一", dialect="hk"))
+    assert any(r.hpp == "'iu1" for r in pyhakka.lookup_char("歐", dialect="hk"))
 
 
 def test_lookup_word_traditional_and_simplified() -> None:
     # Default Standard Huiyang word table (26,348 words)
     w_hy = pyhakka.lookup_word("日头")
     assert w_hy and w_hy[0].word == "日頭"
-    assert w_hy[0].hps_ext == "ngid7 teu2"
+    assert w_hy[0].hpp == "ngid7 teu2"
 
     w_trad = pyhakka.lookup_word("一下", dialect="meixian")
-    assert w_trad and w_trad[0].hps_ext == "id7 ha5"
+    assert w_trad and w_trad[0].hpp == "id7 ha5"
 
     # Simplified query hits Traditional word table transparently
     w_simp = pyhakka.lookup_word("门楼", dialect="changting")
     assert w_simp and w_simp[0].word == "門樓"
-    assert w_simp[0].hps_ext == "meng2 leu2"
+    assert w_simp[0].hpp == "meng2 leu2"
 
 
 def test_search_by_pron_across_schemes() -> None:
-    chars_hps = pyhakka.search_by_pron("ngin2", scope="char")
-    assert any(r.char == "人" for r in chars_hps)
+    chars_hpp = pyhakka.search_by_pron("ngin2", scope="char")
+    assert any(r.char == "人" for r in chars_hpp)
 
     chars_ipa = pyhakka.search_by_pron("ŋin2", dialect="meixian", scheme="ipa", scope="char")
     assert any(r.char == "人" for r in chars_ipa)
@@ -112,13 +112,13 @@ def test_search_by_pron_across_schemes() -> None:
 def test_compare_dialects() -> None:
     core_cmp = pyhakka.compare_dialects("人", tier="core")
     assert len(core_cmp) == 10
-    assert any(r.hps_ext == "ngin2" for r in core_cmp["meixian"])
+    assert any(r.hpp == "ngin2" for r in core_cmp["meixian"])
 
     fish_cmp = pyhakka.compare_dialects("魚", tier="core")
     assert len(fish_cmp) >= 8
-    assert any(r.hps_ext == "n2" for r in fish_cmp["meixian"])
-    assert any(r.hps_ext == "ng2" for r in fish_cmp["wuhua"])
-    assert any(r.hps_ext == "nge2" for r in fish_cmp["changting"])
+    assert any(r.hpp == "n2" for r in fish_cmp["meixian"])
+    assert any(r.hpp == "ng2" for r in fish_cmp["wuhua"])
+    assert any(r.hpp == "nge2" for r in fish_cmp["changting"])
 
     custom = pyhakka.compare_dialects(
         "鱼", dialects=["huiyang", "meixian", "changting", "hk", "sixian", "1860新安"]

@@ -2,7 +2,7 @@
 
 use crate::dialects::{get_dialect, DEFAULT_DIALECT};
 use crate::phon::parser::parse_syllable;
-use crate::phon::syllable::{is_hps_ext_onset, is_syllabic_consonant_nucleus, Syllable};
+use crate::phon::syllable::{is_hpp_onset, is_syllabic_consonant_nucleus, Syllable};
 
 /// Result of validating a single syllable.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -53,7 +53,7 @@ pub fn validate_syllable(text: &str, scheme: &str, dialect: Option<&str>) -> Val
     let mut errors: Vec<String> = Vec::new();
     let mut warnings: Vec<String> = Vec::new();
 
-    if !syllable.onset.is_empty() && !is_hps_ext_onset(&syllable.onset) {
+    if !syllable.onset.is_empty() && !is_hpp_onset(&syllable.onset) {
         errors.push(format!("Unknown onset '{}'", syllable.onset));
     }
 

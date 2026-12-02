@@ -17,7 +17,7 @@ export const NASAL_CODAS = new Set(["m", "n", "ng"]);
 export const SYLLABIC_CONSONANTS = new Set(["m", "n", "ng", "v"]);
 
 /** Canonical ordered onsets (longest first for greedy matching). */
-export const HPS_EXT_ONSETS = Object.freeze([
+export const HPP_ONSETS = Object.freeze([
   "zh",
   "ch",
   "sh",
@@ -55,11 +55,11 @@ export const HPS_EXT_ONSETS = Object.freeze([
   "'",
 ]);
 
-/** Set form of {@link HPS_EXT_ONSETS}. */
-export const HPS_EXT_ONSET_SET = new Set(HPS_EXT_ONSETS);
+/** Set form of {@link HPP_ONSETS}. */
+export const HPP_ONSET_SET = new Set(HPP_ONSETS);
 
 /** Canonical ordered nuclei (longest first). */
-export const HPS_EXT_NUCLEI = Object.freeze([
+export const HPP_NUCLEI = Object.freeze([
   "ii",
   "ee",
   "ae",
@@ -75,7 +75,7 @@ export const HPS_EXT_NUCLEI = Object.freeze([
 ]);
 
 /** Canonical codas, ordered longest first. */
-export const HPS_EXT_CODAS = Object.freeze([
+export const HPP_CODAS = Object.freeze([
   "ng",
   "m",
   "n",
@@ -135,10 +135,6 @@ export function hppOf(syllable) {
   return `${baseOf(syllable)}${syllable.tone ?? ""}`;
 }
 
-/** Backward-compatible alias for {@link hppOf}. */
-export function hpsExtOf(syllable) {
-  return hppOf(syllable);
-}
 
 /** True if the syllable ends in a stop coda (-b/-d/-g/-h). */
 export function isChecked(syllable) {
@@ -215,8 +211,6 @@ export function createSyllable(fields = {}) {
   define("final", { get: () => finalOf(syllable) });
   define("base", { get: () => baseOf(syllable) });
   define("hpp", { get: () => hppOf(syllable) });
-  define("hps_ext", { get: () => hppOf(syllable) });
-  define("hpsExt", { get: () => hppOf(syllable) });
   define("is_checked", { get: () => isChecked(syllable) });
   define("isChecked", { get: () => isChecked(syllable) });
   define("is_nasal_coda", { get: () => isNasalCoda(syllable) });
@@ -257,7 +251,7 @@ export function createSyllable(fields = {}) {
 
   define("toString", { value: () => hppOf(syllable) });
   define("toJSON", {
-    value: () => ({ ...syllableFields(syllable), hpp: hppOf(syllable), hps_ext: hppOf(syllable) }),
+    value: () => ({ ...syllableFields(syllable), hpp: hppOf(syllable) }),
   });
 
   return Object.freeze(syllable);

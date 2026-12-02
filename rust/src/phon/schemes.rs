@@ -17,10 +17,8 @@ pub const CANONICAL_SCHEMES: &[&str] = &[
 pub fn normalize_scheme(scheme: &str) -> Result<&'static str, HakkaError> {
     let key = scheme.trim().to_lowercase();
     let canonical = match key.as_str() {
-        "hpp" | "hps_ext" | "hps-ext" | "hps" | "hakka_pinyin" | "pinyin" => "hpp",
-        "hpp_diacritic" | "hps_diacritic" | "hps-diacritic" | "hps_mark" | "diacritic" => {
-            "hpp_diacritic"
-        }
+        "hpp" | "hakka_pinyin" | "pinyin" => "hpp",
+        "hpp_diacritic" | "diacritic" => "hpp_diacritic",
         "ipa" => "ipa",
         "ipa_value" | "ipa-value" | "ipa_numeric" => "ipa_value",
         "ipa_chao" | "ipa-chao" | "chao" => "ipa_chao",
@@ -136,7 +134,7 @@ pub fn digits_to_chao(text: &str) -> String {
 pub type DiacriticMap = &'static [(&'static str, &'static str)];
 
 /// Default H++ tone diacritics.
-pub const DEFAULT_HPS_DIACRITICS: DiacriticMap = &[
+pub const DEFAULT_HPP_DIACRITICS: DiacriticMap = &[
     ("1", ""),
     ("2", "ˇ"),
     ("3", "ˋ"),
@@ -251,13 +249,13 @@ pub struct DialectPhonProfile {
     /// IPA for H++ `eu`.
     pub eu_ipa: &'static str,
     /// Tone-class to diacritic suffix map.
-    pub hps_diacritics: Option<DiacriticMap>,
+    pub hpp_diacritics: Option<DiacriticMap>,
 }
 
 impl DialectPhonProfile {
     /// Look up a tone diacritic, returning `""` when the class is absent.
     pub fn diacritic(&self, tone_class: &str) -> &'static str {
-        if let Some(map) = self.hps_diacritics {
+        if let Some(map) = self.hpp_diacritics {
             for &(class, mark) in map {
                 if class == tone_class {
                     return mark;
@@ -282,7 +280,7 @@ pub static DEFAULT_PHON_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: None,
+    hpp_diacritics: None,
 };
 
 static HUIYANG_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -298,7 +296,7 @@ static HUIYANG_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(DEFAULT_HPS_DIACRITICS),
+    hpp_diacritics: Some(DEFAULT_HPP_DIACRITICS),
 };
 
 static MEIXIAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -314,7 +312,7 @@ static MEIXIAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(DEFAULT_HPS_DIACRITICS),
+    hpp_diacritics: Some(DEFAULT_HPP_DIACRITICS),
 };
 
 static CHANGTING_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -330,7 +328,7 @@ static CHANGTING_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "ɑ",
     eu_ipa: "əɯ",
-    hps_diacritics: Some(CHANGTING_DIACRITICS),
+    hpp_diacritics: Some(CHANGTING_DIACRITICS),
 };
 
 static XINGNING_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -346,7 +344,7 @@ static XINGNING_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(DEFAULT_HPS_DIACRITICS),
+    hpp_diacritics: Some(DEFAULT_HPP_DIACRITICS),
 };
 
 static WUHUA_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -362,7 +360,7 @@ static WUHUA_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(WUHUA_DIACRITICS),
+    hpp_diacritics: Some(WUHUA_DIACRITICS),
 };
 
 static DABU_BAIHOU_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -378,7 +376,7 @@ static DABU_BAIHOU_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: true,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(DABU_BAIHOU_DIACRITICS),
+    hpp_diacritics: Some(DABU_BAIHOU_DIACRITICS),
 };
 
 static HUIYANG_DANSHUI_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -394,7 +392,7 @@ static HUIYANG_DANSHUI_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(DEFAULT_HPS_DIACRITICS),
+    hpp_diacritics: Some(DEFAULT_HPP_DIACRITICS),
 };
 
 static HUIYANG_1987_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -410,7 +408,7 @@ static HUIYANG_1987_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(DEFAULT_HPS_DIACRITICS),
+    hpp_diacritics: Some(DEFAULT_HPP_DIACRITICS),
 };
 
 static HUIDONG_DALING_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -426,7 +424,7 @@ static HUIDONG_DALING_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(DEFAULT_HPS_DIACRITICS),
+    hpp_diacritics: Some(DEFAULT_HPP_DIACRITICS),
 };
 
 static SHENZHEN_BAOAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -442,7 +440,7 @@ static SHENZHEN_BAOAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(DEFAULT_HPS_DIACRITICS),
+    hpp_diacritics: Some(DEFAULT_HPP_DIACRITICS),
 };
 
 static HONGKONG_NEWTERRITORIES_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -458,7 +456,7 @@ static HONGKONG_NEWTERRITORIES_PROFILE: DialectPhonProfile = DialectPhonProfile 
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(DEFAULT_HPS_DIACRITICS),
+    hpp_diacritics: Some(DEFAULT_HPP_DIACRITICS),
 };
 
 static SIXIAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -474,7 +472,7 @@ static SIXIAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(SIXIAN_DIACRITICS),
+    hpp_diacritics: Some(SIXIAN_DIACRITICS),
 };
 
 static NANSIXIAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -490,7 +488,7 @@ static NANSIXIAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(SIXIAN_DIACRITICS),
+    hpp_diacritics: Some(SIXIAN_DIACRITICS),
 };
 
 static HAILU_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -506,7 +504,7 @@ static HAILU_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(HAILU_DIACRITICS),
+    hpp_diacritics: Some(HAILU_DIACRITICS),
 };
 
 static RAOPING_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -522,7 +520,7 @@ static RAOPING_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(RAOPING_DIACRITICS),
+    hpp_diacritics: Some(RAOPING_DIACRITICS),
 };
 
 static ZHAOAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
@@ -538,7 +536,7 @@ static ZHAOAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
     ung_as_ong: false,
     a_ipa: "a",
     eu_ipa: "eu",
-    hps_diacritics: Some(ZHAOAN_DIACRITICS),
+    hpp_diacritics: Some(ZHAOAN_DIACRITICS),
 };
 
 /// Return the IPA profile for a dialect slug, falling back to

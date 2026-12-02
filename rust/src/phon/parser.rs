@@ -5,9 +5,9 @@ use crate::dialects::{get_dialect, DialectInfo};
 use crate::error::HakkaError;
 use crate::phon::schemes::{
     chao_to_digits, from_superscript_digits, get_phon_profile, normalize_scheme, tone_6_to_8,
-    DEFAULT_HPS_DIACRITICS,
+    DEFAULT_HPP_DIACRITICS,
 };
-use crate::phon::syllable::{is_checked_coda, Syllable, HPS_EXT_ONSETS, SYLLABIC_CONSONANTS};
+use crate::phon::syllable::{is_checked_coda, Syllable, HPP_ONSETS, SYLLABIC_CONSONANTS};
 
 /// Marks that may trail a syllable to indicate literary/colloquial reading.
 pub const READING_MARKS: &str = "-=+*@?";
@@ -216,7 +216,7 @@ fn split_vowel_cluster(
 }
 
 /// Parse a tone-stripped H++ base into `(onset, medial, nucleus, coda, nasalized)`.
-fn parse_hps_ext_base(base: &str) -> Result<(String, String, String, String, bool), HakkaError> {
+fn parse_hpp_base(base: &str) -> Result<(String, String, String, String, bool), HakkaError> {
     if base.is_empty() {
         return Err(HakkaError::InvalidSyllable(
             "Empty syllable base".to_string(),
@@ -247,7 +247,7 @@ fn parse_hps_ext_base(base: &str) -> Result<(String, String, String, String, boo
     let mut work = base;
     let mut onset = "";
 
-    for &candidate in HPS_EXT_ONSETS {
+    for &candidate in HPP_ONSETS {
         if let Some(remaining) = work.strip_prefix(candidate) {
             if !remaining.is_empty() && remaining != "h" {
                 onset = candidate;
@@ -360,7 +360,7 @@ fn resolve_tone_pair(
     (tone_class, tone_value)
 }
 
-fn parse_hps_ext(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable, HakkaError> {
+fn parse_hpp(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable, HakkaError> {
     let raw = token.trim();
     if raw.is_empty() {
         return Err(HakkaError::InvalidSyllable(
@@ -380,7 +380,7 @@ fn parse_hps_ext(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable,
     }
 
     let base = body.to_lowercase();
-    let (onset, medial, nucleus, coda, nasalized) = parse_hps_ext_base(&base)?;
+    let (onset, medial, nucleus, coda, nasalized) = parse_hpp_base(&base)?;
     let (tone, tone_value) =
         resolve_tone_pair(&tone_str, is_checked_coda(&coda), dialect, force_value);
 
@@ -397,7 +397,7 @@ fn parse_hps_ext(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable,
     })
 }
 
-fn parse_hps_diacritic(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable, HakkaError> {
+fn parse_hpp_diacritic(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable, HakkaError> {
     let raw = token.trim();
     if raw.is_empty() {
         return Err(HakkaError::InvalidSyllable(
@@ -407,12 +407,12 @@ fn parse_hps_diacritic(token: &str, dialect: Option<&DialectInfo>) -> Result<Syl
 
     let (body, diacritic) = split_last_diacritic(raw);
     let base = body.to_lowercase();
-    let (onset, medial, nucleus, coda, nasalized) = parse_hps_ext_base(&base)?;
+    let (onset, medial, nucleus, coda, nasalized) = parse_hpp_base(&base)?;
     let checked = is_checked_coda(&coda);
 
     let slug = dialect.map(|info| info.slug.as_str()).unwrap_or("meixian");
     let profile = get_phon_profile(slug);
-    let diacritics = profile.hps_diacritics.unwrap_or(DEFAULT_HPS_DIACRITICS);
+    let diacritics = profile.hpp_diacritics.unwrap_or(DEFAULT_HPP_DIACRITICS);
 
     let candidates: Vec<&str> = diacritics
         .iter()
@@ -554,7 +554,7 @@ fn parse_gd(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable, Hakk
     }
 
     let combined = format!("{}{}", onset, rest);
-    let (full_onset, medial, nucleus, coda, nasalized) = parse_hps_ext_base(&combined)?;
+    let (full_onset, medial, nucleus, coda, nasalized) = parse_hpp_base(&combined)?;
     let tone = tone_6_to_8(&tone6).to_string();
     let tone_value = dialect
         .map(|info| info.tone_value_for(&tone).to_string())
@@ -614,7 +614,7 @@ fn parse_hkilang(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable,
         };
     }
 
-    let (onset, medial, nucleus, coda, nasalized) = parse_hps_ext_base(&base)?;
+    let (onset, medial, nucleus, coda, nasalized) = parse_hpp_base(&base)?;
     let tone = tone_6_to_8(&tone6).to_string();
     let tone_value = dialect
         .map(|info| info.tone_value_for(&tone).to_string())
@@ -796,7 +796,7 @@ fn parse_ipa(
         let cut = core.len() - "ɡʔ".len();
         core.truncate(cut);
     } else {
-        for &(ipa_coda, hps_coda) in IPA_CODAS {
+        for &(ipa_coda, hpp_coda) in IPA_CODAS {
             let matched = if let Some(remaining) = core.strip_suffix(ipa_coda) {
                 let has_vowel = remaining.chars().any(is_ipa_vowel_atom);
                 let is_sc = sc_nucleus(remaining).is_some();
@@ -814,7 +814,7 @@ fn parse_ipa(
                 None
             };
             if let Some(remaining) = matched {
-                coda = hps_coda.to_string();
+                coda = hpp_coda.to_string();
                 core = remaining;
                 break;
             }
@@ -846,7 +846,7 @@ fn parse_ipa(
     };
     let mut rest = core.clone();
     if !explicit_glottal {
-        for &(ipa_prefix, hps_onset) in IPA_ONSETS {
+        for &(ipa_prefix, hpp_onset) in IPA_ONSETS {
             let matched = if let Some(remaining) = core.strip_prefix(ipa_prefix) {
                 let has_vowel = remaining.chars().any(is_ipa_vowel_atom);
                 let is_sc = matches!(remaining, "m" | "n" | "ŋ" | "v" | "ʋ");
@@ -859,7 +859,7 @@ fn parse_ipa(
                 None
             };
             if let Some(remaining) = matched {
-                onset = hps_onset.to_string();
+                onset = hpp_onset.to_string();
                 rest = remaining;
                 break;
             }
@@ -944,8 +944,8 @@ pub fn parse_syllable(text: &str, scheme: &str, dialect: &str) -> Result<Syllabl
     };
 
     match canonical {
-        "hpp" => parse_hps_ext(text, dialect_info),
-        "hpp_diacritic" => parse_hps_diacritic(text, dialect_info),
+        "hpp" => parse_hpp(text, dialect_info),
+        "hpp_diacritic" => parse_hpp_diacritic(text, dialect_info),
         "ipa" => parse_ipa(text, dialect_info, false),
         "ipa_value" | "ipa_chao" => parse_ipa(text, dialect_info, true),
         "gd" => parse_gd(text, dialect_info),

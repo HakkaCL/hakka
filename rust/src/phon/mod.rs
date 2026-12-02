@@ -11,10 +11,10 @@ pub use converter::{convert, convert_with_sep, format_syllable};
 pub use parser::{parse_syllable, parse_syllables, READING_MARKS};
 pub use schemes::{
     get_phon_profile, normalize_scheme, DialectPhonProfile, CANONICAL_SCHEMES,
-    DEFAULT_HPS_DIACRITICS,
+    DEFAULT_HPP_DIACRITICS,
 };
 pub use syllable::{
-    is_checked_coda, is_hps_ext_onset, is_nasal_coda, is_syllabic_consonant_nucleus, Syllable,
-    CHECKED_CODAS, HPS_EXT_CODAS, HPS_EXT_NUCLEI, HPS_EXT_ONSETS, NASAL_CODAS, SYLLABIC_CONSONANTS,
+    is_checked_coda, is_hpp_onset, is_nasal_coda, is_syllabic_consonant_nucleus, Syllable,
+    CHECKED_CODAS, HPP_CODAS, HPP_NUCLEI, HPP_ONSETS, NASAL_CODAS, SYLLABIC_CONSONANTS,
 };
 pub use validate::{validate_syllable, ValidationResult};

@@ -38,9 +38,6 @@ class SandhiResult:
     def hpp(self) -> str:
         return " ".join(s.hpp for s in self.syllables)
 
-    @property
-    def hps_ext(self) -> str:
-        return self.hpp
 
 
 # Progressive coda-to-onset assimilation map for Wuhua suffix 哩 (朱炳玉 2010:35-36)
@@ -90,8 +87,8 @@ def _apply_meixian(
                 SandhiChange(
                     index=i,
                     char=chars[i] if i < len(chars) else "",
-                    before=f"{cur.hps_ext}[{cur.tone_value or '44'}]",
-                    after=f"{updated.hps_ext}[45]",
+                    before=f"{cur.hpp}[{cur.tone_value or '44'}]",
+                    after=f"{updated.hpp}[45]",
                     rule="meixian:yinping_44_to_45_before_low_onset",
                 )
             )
@@ -103,8 +100,8 @@ def _apply_meixian(
                 SandhiChange(
                     index=i,
                     char=chars[i] if i < len(chars) else "",
-                    before=f"{cur.hps_ext}[{cur.tone_value or '52'}]",
-                    after=f"{updated.hps_ext}[55]",
+                    before=f"{cur.hpp}[{cur.tone_value or '52'}]",
+                    after=f"{updated.hpp}[55]",
                     rule="meixian:qusheng_52_to_55_before_high_onset",
                 )
             )
@@ -181,8 +178,8 @@ def _apply_wuhua(
                 SandhiChange(
                     index=i,
                     char=ch,
-                    before=cur.hps_ext,
-                    after=updated.hps_ext,
+                    before=cur.hpp,
+                    after=updated.hpp,
                     rule="+".join(applied),
                 )
             )
@@ -208,8 +205,8 @@ def _apply_changting(
                 SandhiChange(
                     index=i,
                     char=chars[i] if i < len(chars) else "",
-                    before=cur.hps_ext,
-                    after=updated.hps_ext,
+                    before=cur.hpp,
+                    after=updated.hpp,
                     rule="changting:shang_3_to_2_before_shang",
                 )
             )
@@ -221,8 +218,8 @@ def _apply_changting(
                     SandhiChange(
                         index=i,
                         char=chars[i] if i < len(chars) else "",
-                        before=f"{cur.hps_ext}[{cur.tone_value}]",
-                        after=f"{updated.hps_ext}[11]",
+                        before=f"{cur.hpp}[{cur.tone_value}]",
+                        after=f"{updated.hpp}[11]",
                         rule="changting:ping_to_11_before_shang",
                     )
                 )
@@ -233,8 +230,8 @@ def _apply_changting(
                     SandhiChange(
                         index=i,
                         char=chars[i] if i < len(chars) else "",
-                        before=cur.hps_ext,
-                        after=updated.hps_ext,
+                        before=cur.hpp,
+                        after=updated.hpp,
                         rule="changting:yangqu_6_to_2_before_yinqu",
                     )
                 )
@@ -245,8 +242,8 @@ def _apply_changting(
                     SandhiChange(
                         index=i,
                         char=chars[i] if i < len(chars) else "",
-                        before=f"{cur.hps_ext}[{cur.tone_value or '54'}]",
-                        after=f"{updated.hps_ext}[55]",
+                        before=f"{cur.hpp}[{cur.tone_value or '54'}]",
+                        after=f"{updated.hpp}[55]",
                         rule="changting:yinqu_54_to_55",
                     )
                 )
@@ -272,8 +269,8 @@ def _apply_sixian(
                 SandhiChange(
                     index=i,
                     char=chars[i] if i < len(chars) else "",
-                    before=cur.hps_ext,
-                    after=updated.hps_ext,
+                    before=cur.hpp,
+                    after=updated.hpp,
                     rule="sixian:yinping_1_to_2_before_1_2_7",
                 )
             )
@@ -298,8 +295,8 @@ def _apply_hailu(
                 SandhiChange(
                     index=i,
                     char=chars[i] if i < len(chars) else "",
-                    before=cur.hps_ext,
-                    after=updated.hps_ext,
+                    before=cur.hpp,
+                    after=updated.hpp,
                     rule="hailu:shang_3_to_6_nonfinal",
                 )
             )
@@ -310,8 +307,8 @@ def _apply_hailu(
                 SandhiChange(
                     index=i,
                     char=chars[i] if i < len(chars) else "",
-                    before=cur.hps_ext,
-                    after=updated.hps_ext,
+                    before=cur.hpp,
+                    after=updated.hpp,
                     rule="hailu:yangru_8_to_7_nonfinal",
                 )
             )

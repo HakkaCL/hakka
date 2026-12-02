@@ -5,7 +5,7 @@ from __future__ import annotations
 from pyhakka.dialects import DEFAULT_DIALECT, DialectInfo, get_dialect
 from pyhakka.phon.parser import parse_syllables
 from pyhakka.phon.schemes import (
-    DEFAULT_HPS_DIACRITICS,
+    DEFAULT_HPP_DIACRITICS,
     DIGITS_TO_CHAO,
     SUPERSCRIPT_DIGITS,
     TONE_8_TO_6,
@@ -201,9 +201,9 @@ def _format_hkilang(syl: Syllable) -> str:
     return f"{onset}{medial}{nucleus}{coda}{nasal}{tone6}"
 
 
-def _format_hps_diacritic(syl: Syllable, dialect_slug: str) -> str:
+def _format_hpp_diacritic(syl: Syllable, dialect_slug: str) -> str:
     profile = get_phon_profile(dialect_slug)
-    dmap = profile.hps_diacritics or DEFAULT_HPS_DIACRITICS
+    dmap = profile.hpp_diacritics or DEFAULT_HPP_DIACRITICS
     diac = dmap.get(syl.tone, "")
     return f"{syl.base}{diac}"
 
@@ -219,9 +219,9 @@ def format_syllable(
     slug = dinfo.slug if dinfo is not None else "meixian"
 
     if canon == "hpp":
-        return syl.hps_ext
+        return syl.hpp
     if canon == "hpp_diacritic":
-        return _format_hps_diacritic(syl, slug)
+        return _format_hpp_diacritic(syl, slug)
     if canon == "gd":
         return _format_gd(syl)
     if canon == "hkilang":

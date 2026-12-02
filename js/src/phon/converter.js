@@ -5,7 +5,7 @@
 import { DEFAULT_DIALECT, getDialect } from "../dialects.js";
 import { parseSyllables } from "./parser.js";
 import {
-  DEFAULT_HPS_DIACRITICS,
+  DEFAULT_HPP_DIACRITICS,
   DIGITS_TO_CHAO,
   SUPERSCRIPT_DIGITS,
   TONE_8_TO_6,
@@ -15,7 +15,7 @@ import {
 import {
   baseOf,
   createSyllable,
-  hpsExtOf,
+  hppOf,
   isSyllabicConsonant,
   syllableFields,
 } from "./syllable.js";
@@ -253,7 +253,7 @@ function formatHkilang(syllable) {
 
 function formatHpsDiacritic(syllable, dialectSlug) {
   const phonProfile = getPhonProfile(dialectSlug);
-  const diacriticMap = phonProfile.hps_diacritics ?? DEFAULT_HPS_DIACRITICS;
+  const diacriticMap = phonProfile.hpp_diacritics ?? DEFAULT_HPP_DIACRITICS;
   const diacritic = hasOwn(diacriticMap, syllable.tone) ? diacriticMap[syllable.tone] : "";
   return `${baseOf(syllable)}${diacritic}`;
 }
@@ -289,7 +289,7 @@ export function formatSyllable(syllable, scheme = "hpp", dialect = DEFAULT_DIALE
   const normalized = createSyllable(syllableFields(syllable));
 
   if (canonicalScheme === "hpp") {
-    return hpsExtOf(normalized);
+    return hppOf(normalized);
   }
   if (canonicalScheme === "hpp_diacritic") {
     return formatHpsDiacritic(normalized, slug);

@@ -5,7 +5,7 @@ use crate::error::HakkaError;
 use crate::phon::parser::parse_syllables;
 use crate::phon::schemes::{
     digits_to_chao, get_phon_profile, normalize_scheme, to_superscript_digits, tone_8_to_6,
-    DEFAULT_HPS_DIACRITICS,
+    DEFAULT_HPP_DIACRITICS,
 };
 use crate::phon::syllable::Syllable;
 
@@ -232,9 +232,9 @@ fn format_hkilang(syl: &Syllable) -> String {
     format!("{}{}{}{}{}{}", onset, medial, nucleus, coda, nasal, tone6)
 }
 
-fn format_hps_diacritic(syl: &Syllable, dialect_slug: &str) -> String {
+fn format_hpp_diacritic(syl: &Syllable, dialect_slug: &str) -> String {
     let profile = get_phon_profile(dialect_slug);
-    let diacritics = profile.hps_diacritics.unwrap_or(DEFAULT_HPS_DIACRITICS);
+    let diacritics = profile.hpp_diacritics.unwrap_or(DEFAULT_HPP_DIACRITICS);
     let diacritic = diacritics
         .iter()
         .find(|entry| entry.0 == syl.tone.as_str())
@@ -256,8 +256,8 @@ pub fn format_syllable(syl: &Syllable, scheme: &str, dialect: &str) -> Result<St
         .unwrap_or("meixian");
 
     match canonical {
-        "hpp" => Ok(syl.hps_ext()),
-        "hpp_diacritic" => Ok(format_hps_diacritic(syl, slug)),
+        "hpp" => Ok(syl.hpp()),
+        "hpp_diacritic" => Ok(format_hpp_diacritic(syl, slug)),
         "gd" => Ok(format_gd(syl)),
         "hkilang" => Ok(format_hkilang(syl)),
         "ipa" => {

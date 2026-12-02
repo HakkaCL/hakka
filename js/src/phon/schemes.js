@@ -17,15 +17,9 @@ export const CANONICAL_SCHEMES = Object.freeze([
 /** Accepted aliases -> canonical scheme name. */
 export const SCHEME_ALIASES = Object.freeze({
   hpp: "hpp",
-  hps_ext: "hpp",
-  "hps-ext": "hpp",
-  hps: "hpp",
   hakka_pinyin: "hpp",
   pinyin: "hpp",
   hpp_diacritic: "hpp_diacritic",
-  hps_diacritic: "hpp_diacritic",
-  "hps-diacritic": "hpp_diacritic",
-  hps_mark: "hpp_diacritic",
   diacritic: "hpp_diacritic",
   ipa: "ipa",
   ipa_value: "ipa_value",
@@ -112,7 +106,7 @@ export const DIGITS_TO_CHAO = Object.freeze({
   5: "˥",
 });
 
-export const DEFAULT_HPS_DIACRITICS = Object.freeze({
+export const DEFAULT_HPP_DIACRITICS = Object.freeze({
   1: "",
   2: "ˇ",
   3: "ˋ",
@@ -193,7 +187,7 @@ export const CHANGTING_DIACRITICS = Object.freeze({
  * @property {boolean} ung_as_ong
  * @property {string} a_ipa
  * @property {string} eu_ipa
- * @property {Readonly<Record<string, string>> | null} hps_diacritics
+ * @property {Readonly<Record<string, string>> | null} hpp_diacritics
  */
 
 const PROFILE_DEFAULTS = Object.freeze({
@@ -208,7 +202,7 @@ const PROFILE_DEFAULTS = Object.freeze({
   ung_as_ong: false,
   a_ipa: "a",
   eu_ipa: "eu",
-  hps_diacritics: null,
+  hpp_diacritics: null,
 });
 
 function profile(slug, overrides = {}) {
@@ -220,13 +214,13 @@ export const DIALECT_PHON_PROFILES = Object.freeze({
   huiyang: profile("huiyang", {
     o_ipa: "o",
     e_ipa: "e",
-    hps_diacritics: DEFAULT_HPS_DIACRITICS,
+    hpp_diacritics: DEFAULT_HPP_DIACRITICS,
   }),
   meixian: profile("meixian", {
     o_ipa: "ɔ",
     e_ipa: "e",
     ii_closed_as_schwa: true,
-    hps_diacritics: DEFAULT_HPS_DIACRITICS,
+    hpp_diacritics: DEFAULT_HPP_DIACRITICS,
   }),
   changting: profile("changting", {
     sibilant_series: "postalveolar",
@@ -236,21 +230,21 @@ export const DIALECT_PHON_PROFILES = Object.freeze({
     ii_post_sibilant: "ɨ",
     a_ipa: "ɑ",
     eu_ipa: "əɯ",
-    hps_diacritics: CHANGTING_DIACRITICS,
+    hpp_diacritics: CHANGTING_DIACRITICS,
   }),
   xingning: profile("xingning", {
     sibilant_series: "retroflex",
     o_ipa: "ɔ",
     e_ipa: "e",
     ii_post_sibilant: "ʅ",
-    hps_diacritics: DEFAULT_HPS_DIACRITICS,
+    hpp_diacritics: DEFAULT_HPP_DIACRITICS,
   }),
   wuhua: profile("wuhua", {
     sibilant_series: "postalveolar",
     o_ipa: "o",
     e_ipa: "e",
     ii_post_sibilant: "ʅ",
-    hps_diacritics: {
+    hpp_diacritics: {
       1: "",
       2: "ˊ",
       3: "ˋ",
@@ -267,7 +261,7 @@ export const DIALECT_PHON_PROFILES = Object.freeze({
     x_ipa: "ç",
     ung_as_ong: true,
     ii_post_sibilant: "ʅ",
-    hps_diacritics: {
+    hpp_diacritics: {
       1: "ˊ",
       2: "ˇ",
       3: "ˋ",
@@ -279,57 +273,57 @@ export const DIALECT_PHON_PROFILES = Object.freeze({
   "huiyang-danshui": profile("huiyang-danshui", {
     o_ipa: "o",
     e_ipa: "e",
-    hps_diacritics: DEFAULT_HPS_DIACRITICS,
+    hpp_diacritics: DEFAULT_HPP_DIACRITICS,
   }),
   "huiyang-1987": profile("huiyang-1987", {
     o_ipa: "o",
     e_ipa: "e",
-    hps_diacritics: DEFAULT_HPS_DIACRITICS,
+    hpp_diacritics: DEFAULT_HPP_DIACRITICS,
   }),
   "huidong-daling": profile("huidong-daling", {
     o_ipa: "o",
     e_ipa: "e",
-    hps_diacritics: DEFAULT_HPS_DIACRITICS,
+    hpp_diacritics: DEFAULT_HPP_DIACRITICS,
   }),
   "shenzhen-baoan": profile("shenzhen-baoan", {
     o_ipa: "o",
     e_ipa: "e",
-    hps_diacritics: DEFAULT_HPS_DIACRITICS,
+    hpp_diacritics: DEFAULT_HPP_DIACRITICS,
   }),
   "hongkong-newterritories": profile("hongkong-newterritories", {
     o_ipa: "o",
     e_ipa: "e",
-    hps_diacritics: DEFAULT_HPS_DIACRITICS,
+    hpp_diacritics: DEFAULT_HPP_DIACRITICS,
   }),
   "mcp:臺灣四縣腔": profile("mcp:臺灣四縣腔", {
     o_ipa: "o",
     e_ipa: "e",
     ii_closed_as_schwa: true,
-    hps_diacritics: SIXIAN_DIACRITICS,
+    hpp_diacritics: SIXIAN_DIACRITICS,
   }),
   "mcp:臺灣南四縣腔": profile("mcp:臺灣南四縣腔", {
     o_ipa: "o",
     e_ipa: "e",
     ii_closed_as_schwa: true,
-    hps_diacritics: SIXIAN_DIACRITICS,
+    hpp_diacritics: SIXIAN_DIACRITICS,
   }),
   "mcp:臺灣海陸腔": profile("mcp:臺灣海陸腔", {
     sibilant_series: "postalveolar",
     o_ipa: "o",
     e_ipa: "e",
-    hps_diacritics: HAILU_DIACRITICS,
+    hpp_diacritics: HAILU_DIACRITICS,
   }),
   "mcp:臺灣饒平腔": profile("mcp:臺灣饒平腔", {
     o_ipa: "o",
     e_ipa: "e",
-    hps_diacritics: RAOPING_DIACRITICS,
+    hpp_diacritics: RAOPING_DIACRITICS,
   }),
   "mcp:臺灣詔安腔": profile("mcp:臺灣詔安腔", {
     o_ipa: "o",
     e_ipa: "e",
     ee_ipa: "ɛ",
     o_oo_contrast: true,
-    hps_diacritics: ZHAOAN_DIACRITICS,
+    hpp_diacritics: ZHAOAN_DIACRITICS,
   }),
 });
 

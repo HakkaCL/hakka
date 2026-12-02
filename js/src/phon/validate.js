@@ -4,7 +4,7 @@
 
 import { DEFAULT_DIALECT, UnknownDialectError, getDialect } from "../dialects.js";
 import { parseSyllable } from "./parser.js";
-import { HPS_EXT_ONSET_SET, SYLLABIC_CONSONANTS } from "./syllable.js";
+import { HPP_ONSET_SET, SYLLABIC_CONSONANTS } from "./syllable.js";
 
 const CANONICAL_NUCLEI = new Set([
   "a",
@@ -65,7 +65,7 @@ export function validateSyllable(text, scheme = "hpp", dialect = DEFAULT_DIALECT
   const errors = [];
   const warnings = [];
 
-  if (syllable.onset && !HPS_EXT_ONSET_SET.has(syllable.onset)) {
+  if (syllable.onset && !HPP_ONSET_SET.has(syllable.onset)) {
     errors.push(`Unknown onset '${syllable.onset}'`);
   }
 

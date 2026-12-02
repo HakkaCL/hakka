@@ -413,7 +413,7 @@ def init_schema(conn: sqlite3.Connection) -> None:
             char TEXT NOT NULL,
             dialect_id INTEGER NOT NULL,
             seq INTEGER NOT NULL,
-            hps_ext TEXT,
+            hpp TEXT,
             ipa TEXT NOT NULL,
             form TEXT,
             mark TEXT,
@@ -427,7 +427,7 @@ def init_schema(conn: sqlite3.Connection) -> None:
             word TEXT NOT NULL,
             seq INTEGER NOT NULL,
             word_simp TEXT,
-            hps_ext TEXT NOT NULL,
+            hpp TEXT NOT NULL,
             ipa TEXT NOT NULL,
             char_len INTEGER NOT NULL,
             entry_type TEXT NOT NULL,
@@ -459,7 +459,7 @@ def build_database(
     out_db.parent.mkdir(parents=True, exist_ok=True)
 
     from pyhakka.phon.converter import _format_ipa_segments
-    from pyhakka.phon.parser import _parse_hps_ext
+    from pyhakka.phon.parser import _parse_hpp
 
     cc_t2s = OpenCC("t2s") if OpenCC is not None else None
     cc_s2t = OpenCC("s2t") if OpenCC is not None else None
@@ -467,10 +467,10 @@ def build_database(
     def to_simp(text: str) -> str:
         return cc_t2s.convert(text) if cc_t2s is not None else text
 
-    def hps_to_huiyang_ipa(pron: str) -> str:
+    def hpp_to_huiyang_ipa(pron: str) -> str:
         out_parts: list[str] = []
         for tok in pron.split():
-            syl = _parse_hps_ext(tok, None)
+            syl = _parse_hpp(tok, None)
             out_parts.append(_format_ipa_segments(syl, "huiyang") + syl.tone)
         return " ".join(out_parts)
 
@@ -505,9 +505,9 @@ def build_database(
             if not line or "\t" not in line:
                 continue
             ch, prons_str = line.split("\t", 1)
-            for seq, hps_ext in enumerate(prons_str.split("|")):
-                ipa = hps_to_huiyang_ipa(hps_ext)
-                char_rows_std.append((ch, did, seq, hps_ext, ipa, None, None, "標準惠陽", None))
+            for seq, hpp in enumerate(prons_str.split("|")):
+                ipa = hpp_to_huiyang_ipa(hpp)
+                char_rows_std.append((ch, did, seq, hpp, ipa, None, None, "標準惠陽", None))
                 if cc_t2s is not None and len(ch) == 1:
                     s = cc_t2s.convert(ch)
                     if s != ch and len(s) == 1:
@@ -521,10 +521,10 @@ def build_database(
                 word, prons_str = line.split("\t", 1)
                 word_simp_raw = to_simp(word)
                 word_simp = word_simp_raw if word_simp_raw != word else None
-                for seq, hps_ext in enumerate(prons_str.split("|")):
-                    ipa = hps_to_huiyang_ipa(hps_ext)
+                for seq, hpp in enumerate(prons_str.split("|")):
+                    ipa = hpp_to_huiyang_ipa(hpp)
                     word_rows_std.append(
-                        (did, word, seq, word_simp, hps_ext, ipa, len(word), "詞", "標準惠陽", None)
+                        (did, word, seq, word_simp, hpp, ipa, len(word), "詞", "標準惠陽", None)
                     )
         if std_simp_tsv.exists():
             for line in std_simp_tsv.read_text(encoding="utf-8").splitlines():
@@ -601,13 +601,13 @@ def build_database(
                         continue
                     ch = parts[0]
                     form = parts[1] or None
-                    hps_ext = parts[3] or None
+                    hpp = parts[3] or None
                     ipa = parts[7]
                     source = parts[8] if len(parts) > 8 and parts[8] else None
                     note = parts[9] if len(parts) > 9 and parts[9] else None
                     seq = char_seq.get(ch, 0)
                     char_seq[ch] = seq + 1
-                    char_rows.append((ch, did, seq, hps_ext, ipa, form, None, source, note))
+                    char_rows.append((ch, did, seq, hpp, ipa, form, None, source, note))
                     if cc_t2s is not None and len(ch) == 1:
                         s = cc_t2s.convert(ch)
                         if s != ch and len(s) == 1:
@@ -627,7 +627,7 @@ def build_database(
                     if len(parts) < 5:
                         continue
                     word = parts[0]
-                    hps_ext = parts[1]
+                    hpp = parts[1]
                     ipa = parts[2]
                     char_len = int(parts[3])
                     entry_type = parts[4]
@@ -638,7 +638,7 @@ def build_database(
                     seq = word_seq.get(word, 0)
                     word_seq[word] = seq + 1
                     word_rows.append(
-                        (did, word, seq, word_simp, hps_ext, ipa, char_len, entry_type, source, note)
+                        (did, word, seq, word_simp, hpp, ipa, char_len, entry_type, source, note)
                     )
                     if cc_t2s is not None:
                         for c_t, c_s in zip(word, word_simp_raw, strict=False):
@@ -820,11 +820,11 @@ def build_database(
     # Create lean, high-performance secondary indexes (clustered PKs handle primary lookups)
     cur.executescript(
         """
-        CREATE INDEX idx_char_dialect_hps ON char_readings(dialect_id, hps_ext)
-            WHERE hps_ext IS NOT NULL;
+        CREATE INDEX idx_char_dialect_hpp ON char_readings(dialect_id, hpp)
+            WHERE hpp IS NOT NULL;
         CREATE INDEX idx_word_dialect_simp ON word_readings(dialect_id, word_simp)
             WHERE word_simp IS NOT NULL;
-        CREATE INDEX idx_word_dialect_hps ON word_readings(dialect_id, hps_ext);
+        CREATE INDEX idx_word_dialect_hpp ON word_readings(dialect_id, hpp);
         CREATE INDEX idx_simp_trad_trad ON simp_trad(trad);
         """
     )
@@ -836,7 +836,7 @@ def build_database(
     mcpdict_dialects = total_dialects - len(CORE_DIALECTS) - standard_dialects
 
     meta_kv = {
-        "schema_version": "1",
+        "schema_version": "2",
         "default_dialect": "huiyang",
         "default_scheme": "hpp",
         "standard_dialects": str(standard_dialects),
@@ -904,7 +904,7 @@ def build_database(
     db_sha256 = sha256_file(out_db)
 
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2,
         "db_file": out_db.name,
         "db_bytes": db_bytes,
         "db_sha256": db_sha256,

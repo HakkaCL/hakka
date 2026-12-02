@@ -16,15 +16,9 @@ CANONICAL_SCHEMES: tuple[str, ...] = (
 
 SCHEME_ALIASES: dict[str, str] = {
     "hpp": "hpp",
-    "hps_ext": "hpp",
-    "hps-ext": "hpp",
-    "hps": "hpp",
     "hakka_pinyin": "hpp",
     "pinyin": "hpp",
     "hpp_diacritic": "hpp_diacritic",
-    "hps_diacritic": "hpp_diacritic",
-    "hps-diacritic": "hpp_diacritic",
-    "hps_mark": "hpp_diacritic",
     "diacritic": "hpp_diacritic",
     "ipa": "ipa",
     "ipa_value": "ipa_value",
@@ -102,10 +96,10 @@ class DialectPhonProfile:
     # Whether `eu` is realized as `əɯ` (Changting)
     eu_ipa: str = "eu"
     # H++ tone diacritic map: tone_class -> diacritic suffix
-    hps_diacritics: dict[str, str] | None = None
+    hpp_diacritics: dict[str, str] | None = None
 
 
-DEFAULT_HPS_DIACRITICS: dict[str, str] = {
+DEFAULT_HPP_DIACRITICS: dict[str, str] = {
     "1": "",
     "2": "ˇ",
     "3": "ˋ",
@@ -177,14 +171,14 @@ DIALECT_PHON_PROFILES: dict[str, DialectPhonProfile] = {
         slug="huiyang",
         o_ipa="o",
         e_ipa="e",
-        hps_diacritics=DEFAULT_HPS_DIACRITICS,
+        hpp_diacritics=DEFAULT_HPP_DIACRITICS,
     ),
     "meixian": DialectPhonProfile(
         slug="meixian",
         o_ipa="ɔ",
         e_ipa="e",
         ii_closed_as_schwa=True,
-        hps_diacritics=DEFAULT_HPS_DIACRITICS,
+        hpp_diacritics=DEFAULT_HPP_DIACRITICS,
     ),
     "changting": DialectPhonProfile(
         slug="changting",
@@ -195,7 +189,7 @@ DIALECT_PHON_PROFILES: dict[str, DialectPhonProfile] = {
         ii_post_sibilant="ɨ",
         a_ipa="ɑ",
         eu_ipa="əɯ",
-        hps_diacritics=CHANGTING_DIACRITICS,
+        hpp_diacritics=CHANGTING_DIACRITICS,
     ),
     "xingning": DialectPhonProfile(
         slug="xingning",
@@ -203,7 +197,7 @@ DIALECT_PHON_PROFILES: dict[str, DialectPhonProfile] = {
         o_ipa="ɔ",
         e_ipa="e",
         ii_post_sibilant="ʅ",
-        hps_diacritics=DEFAULT_HPS_DIACRITICS,
+        hpp_diacritics=DEFAULT_HPP_DIACRITICS,
     ),
     "wuhua": DialectPhonProfile(
         slug="wuhua",
@@ -211,7 +205,7 @@ DIALECT_PHON_PROFILES: dict[str, DialectPhonProfile] = {
         o_ipa="o",
         e_ipa="e",
         ii_post_sibilant="ʅ",
-        hps_diacritics={
+        hpp_diacritics={
             "1": "",
             "2": "ˊ",
             "3": "ˋ",
@@ -229,7 +223,7 @@ DIALECT_PHON_PROFILES: dict[str, DialectPhonProfile] = {
         x_ipa="ç",
         ung_as_ong=True,
         ii_post_sibilant="ʅ",
-        hps_diacritics={
+        hpp_diacritics={
             "1": "ˊ",
             "2": "ˇ",
             "3": "ˋ",
@@ -242,58 +236,58 @@ DIALECT_PHON_PROFILES: dict[str, DialectPhonProfile] = {
         slug="huiyang-danshui",
         o_ipa="o",
         e_ipa="e",
-        hps_diacritics=DEFAULT_HPS_DIACRITICS,
+        hpp_diacritics=DEFAULT_HPP_DIACRITICS,
     ),
     "huiyang-1987": DialectPhonProfile(
         slug="huiyang-1987",
         o_ipa="o",
         e_ipa="e",
-        hps_diacritics=DEFAULT_HPS_DIACRITICS,
+        hpp_diacritics=DEFAULT_HPP_DIACRITICS,
     ),
     "huidong-daling": DialectPhonProfile(
         slug="huidong-daling",
         o_ipa="o",
         e_ipa="e",
-        hps_diacritics=DEFAULT_HPS_DIACRITICS,
+        hpp_diacritics=DEFAULT_HPP_DIACRITICS,
     ),
     "shenzhen-baoan": DialectPhonProfile(
         slug="shenzhen-baoan",
         o_ipa="o",
         e_ipa="e",
-        hps_diacritics=DEFAULT_HPS_DIACRITICS,
+        hpp_diacritics=DEFAULT_HPP_DIACRITICS,
     ),
     "hongkong-newterritories": DialectPhonProfile(
         slug="hongkong-newterritories",
         o_ipa="o",
         e_ipa="e",
-        hps_diacritics=DEFAULT_HPS_DIACRITICS,
+        hpp_diacritics=DEFAULT_HPP_DIACRITICS,
     ),
     "mcp:臺灣四縣腔": DialectPhonProfile(
         slug="mcp:臺灣四縣腔",
         o_ipa="o",
         e_ipa="e",
         ii_closed_as_schwa=True,
-        hps_diacritics=SIXIAN_DIACRITICS,
+        hpp_diacritics=SIXIAN_DIACRITICS,
     ),
     "mcp:臺灣南四縣腔": DialectPhonProfile(
         slug="mcp:臺灣南四縣腔",
         o_ipa="o",
         e_ipa="e",
         ii_closed_as_schwa=True,
-        hps_diacritics=SIXIAN_DIACRITICS,
+        hpp_diacritics=SIXIAN_DIACRITICS,
     ),
     "mcp:臺灣海陸腔": DialectPhonProfile(
         slug="mcp:臺灣海陸腔",
         sibilant_series="postalveolar",
         o_ipa="o",
         e_ipa="e",
-        hps_diacritics=HAILU_DIACRITICS,
+        hpp_diacritics=HAILU_DIACRITICS,
     ),
     "mcp:臺灣饒平腔": DialectPhonProfile(
         slug="mcp:臺灣饒平腔",
         o_ipa="o",
         e_ipa="e",
-        hps_diacritics=RAOPING_DIACRITICS,
+        hpp_diacritics=RAOPING_DIACRITICS,
     ),
     "mcp:臺灣詔安腔": DialectPhonProfile(
         slug="mcp:臺灣詔安腔",
@@ -301,7 +295,7 @@ DIALECT_PHON_PROFILES: dict[str, DialectPhonProfile] = {
         e_ipa="e",
         ee_ipa="ɛ",
         o_oo_contrast=True,
-        hps_diacritics=ZHAOAN_DIACRITICS,
+        hpp_diacritics=ZHAOAN_DIACRITICS,
     ),
 }
 

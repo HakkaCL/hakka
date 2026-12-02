@@ -8,7 +8,7 @@ import unicodedata
 from pyhakka.dialects import DEFAULT_DIALECT, DialectInfo, get_dialect
 from pyhakka.phon.schemes import (
     CHAO_TO_DIGITS,
-    DEFAULT_HPS_DIACRITICS,
+    DEFAULT_HPP_DIACRITICS,
     FROM_SUPERSCRIPT_DIGITS,
     TONE_6_TO_8,
     get_phon_profile,
@@ -16,7 +16,7 @@ from pyhakka.phon.schemes import (
 )
 from pyhakka.phon.syllable import (
     CHECKED_CODAS,
-    HPS_EXT_ONSETS,
+    HPP_ONSETS,
     SYLLABIC_CONSONANTS,
     Syllable,
 )
@@ -25,9 +25,9 @@ READING_MARKS = frozenset("-=+*@?")
 
 # Trailing tone extractor (digits or Chao tone letters)
 _TRAILING_TONE_RE = re.compile(r"([0-9]+|[˩˨˧˦˥]+)$")
-_HPS_DIACRITIC_RE = re.compile(r"([ˊˇˋ+^])$")
+_HPP_DIACRITIC_RE = re.compile(r"([ˊˇˋ+^])$")
 
-# Ordered IPA onset table: (ipa_prefix, hps_ext_onset)
+# Ordered IPA onset table: (ipa_prefix, hpp_onset)
 _IPA_ONSETS: tuple[tuple[str, str], ...] = (
     ("tʃʰ", "ch"),
     ("tʂʰ", "ch"),
@@ -153,7 +153,7 @@ def _split_vowel_cluster(vpart: str, has_consonant_coda: bool) -> tuple[str, str
     return "", vpart, ""
 
 
-def _parse_hps_ext_base(base: str) -> tuple[str, str, str, str, bool]:
+def _parse_hpp_base(base: str) -> tuple[str, str, str, str, bool]:
     """Parse tone-stripped H++ syllable string into `(onset, medial, nucleus, coda, nasalized)`."""
     if not base:
         raise ValueError("Empty syllable base")
@@ -167,7 +167,7 @@ def _parse_hps_ext_base(base: str) -> tuple[str, str, str, str, bool]:
     work = base
     onset = ""
     # Strip onset greedily (including optional glottal onset `'`), ensuring rime remains valid
-    for cand in HPS_EXT_ONSETS:
+    for cand in HPP_ONSETS:
         if work.startswith(cand) and len(work) > len(cand):
             rem = work[len(cand) :]
             if rem == "h":
@@ -247,7 +247,7 @@ def _resolve_tone_pair(
     return tone_cls, tone_val
 
 
-def _parse_hps_ext(
+def _parse_hpp(
     token: str,
     dialect_info: DialectInfo | None,
 ) -> Syllable:
@@ -273,7 +273,7 @@ def _parse_hps_ext(
         work = work[: m.start()]
 
     base = work.lower()
-    onset, medial, nucleus, coda, nasalized = _parse_hps_ext_base(base)
+    onset, medial, nucleus, coda, nasalized = _parse_hpp_base(base)
     tone, tone_val = _resolve_tone_pair(
         tone_str,
         coda in CHECKED_CODAS,
@@ -294,24 +294,24 @@ def _parse_hps_ext(
     )
 
 
-def _parse_hps_diacritic(token: str, dialect_info: DialectInfo | None) -> Syllable:
+def _parse_hpp_diacritic(token: str, dialect_info: DialectInfo | None) -> Syllable:
     raw = token.strip()
     if not raw:
         raise ValueError("Empty syllable token")
     work = raw
     diac = ""
-    m = _HPS_DIACRITIC_RE.search(work)
+    m = _HPP_DIACRITIC_RE.search(work)
     if m:
         diac = m.group(1)
         work = work[: m.start()]
 
     base = work.lower()
-    onset, medial, nucleus, coda, nasalized = _parse_hps_ext_base(base)
+    onset, medial, nucleus, coda, nasalized = _parse_hpp_base(base)
     is_checked = coda in CHECKED_CODAS
 
     slug = dialect_info.slug if dialect_info is not None else "meixian"
     profile = get_phon_profile(slug)
-    dmap = profile.hps_diacritics or DEFAULT_HPS_DIACRITICS
+    dmap = profile.hpp_diacritics or DEFAULT_HPP_DIACRITICS
 
     # Match diacritic back to tone class, respecting checked vs open syllable
     candidates = [cls for cls, mark in dmap.items() if mark == diac]
@@ -392,7 +392,7 @@ def _parse_gd(token: str, dialect_info: DialectInfo | None) -> Syllable:
     if rest.endswith(("p", "t", "k")) and len(rest) > 1:
         rest = rest[:-1] + {"p": "b", "t": "d", "k": "g"}[rest[-1]]
 
-    full_onset, medial, nucleus, coda, nasalized = _parse_hps_ext_base(onset + rest)
+    full_onset, medial, nucleus, coda, nasalized = _parse_hpp_base(onset + rest)
     tone = TONE_6_TO_8.get(tone6, tone6)
     tv = dialect_info.tone_value_for(tone) if dialect_info else ""
     return Syllable(
@@ -431,7 +431,7 @@ def _parse_hkilang(token: str, dialect_info: DialectInfo | None) -> Syllable:
         rem = base[1:]
         base = rem if rem.startswith("i") else ("i" + rem)
 
-    onset, medial, nucleus, coda, nasalized = _parse_hps_ext_base(base)
+    onset, medial, nucleus, coda, nasalized = _parse_hpp_base(base)
     tone = TONE_6_TO_8.get(tone6, tone6)
     tv = dialect_info.tone_value_for(tone) if dialect_info else ""
     return Syllable(
@@ -609,13 +609,13 @@ def _parse_ipa(
         coda = "h"
         core = core[:-2]
     else:
-        for ipa_c, hps_c in _IPA_CODA_MAP:
+        for ipa_c, hpp_c in _IPA_CODA_MAP:
             if core.endswith(ipa_c) and len(core) > len(ipa_c):
                 rem_c = core[: -len(ipa_c)]
                 if any(ch in _IPA_VOWEL_ATOMS for ch in rem_c) or rem_c in _SC_MAP or (
                     len(rem_c) >= 2 and rem_c[-1] in ("m", "n", "ŋ", "v", "ʋ")
                 ):
-                    coda = hps_c
+                    coda = hpp_c
                     core = rem_c
                     break
 
@@ -645,11 +645,11 @@ def _parse_ipa(
     onset = "'" if explicit_glottal else ""
     rest = core
     if not explicit_glottal:
-        for ipa_pre, hps_on in _IPA_ONSETS:
+        for ipa_pre, hpp_on in _IPA_ONSETS:
             if core.startswith(ipa_pre) and len(core) > len(ipa_pre):
                 rem = core[len(ipa_pre) :]
                 if any(ch in _IPA_VOWEL_ATOMS for ch in rem) or rem in ("m", "n", "ŋ", "v", "ʋ"):
-                    onset = hps_on
+                    onset = hpp_on
                     rest = rem
                     break
 
@@ -726,9 +726,9 @@ def parse_syllable(
     dialect_info = get_dialect(dialect) if dialect else None
 
     if canon_scheme == "hpp":
-        return _parse_hps_ext(text, dialect_info)
+        return _parse_hpp(text, dialect_info)
     if canon_scheme == "hpp_diacritic":
-        return _parse_hps_diacritic(text, dialect_info)
+        return _parse_hpp_diacritic(text, dialect_info)
     if canon_scheme in ("ipa", "ipa_value", "ipa_chao"):
         return _parse_ipa(text, dialect_info, force_tone_value=(canon_scheme != "ipa"))
     if canon_scheme == "gd":

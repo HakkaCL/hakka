@@ -7,7 +7,7 @@ from pyhakka.phon import convert
 
 
 @pytest.mark.parametrize(
-    ("hps", "dialect", "expected_ipa"),
+    ("hpp", "dialect", "expected_ipa"),
     [
         ("ziim1", "meixian", "tsəm1"),
         ("o1", "meixian", "ɔ1"),
@@ -25,10 +25,10 @@ from pyhakka.phon import convert
         ("zhu1", "wuhua", "tʃu1"),
     ],
 )
-def test_hps_ext_to_ipa_dialect_aware(hps: str, dialect: str, expected_ipa: str) -> None:
-    assert convert(hps, src="hpp", dst="ipa", dialect=dialect) == expected_ipa
-    # Reverse back to hps_ext must round-trip cleanly
-    assert convert(expected_ipa, src="ipa", dst="hpp", dialect=dialect) == hps
+def test_hpp_to_ipa_dialect_aware(hpp: str, dialect: str, expected_ipa: str) -> None:
+    assert convert(hpp, src="hpp", dst="ipa", dialect=dialect) == expected_ipa
+    # Reverse back to hpp must round-trip cleanly
+    assert convert(expected_ipa, src="ipa", dst="hpp", dialect=dialect) == hpp
 
 
 def test_meixian_gd_bidirectional_roundtrip() -> None:
@@ -49,9 +49,9 @@ def test_meixian_gd_bidirectional_roundtrip() -> None:
         ("ngin2", "ngin2"),
         ("m2", "m2"),
     ]
-    for hps, gd in pairs:
-        assert convert(hps, src="hpp", dst="gd", dialect="meixian") == gd
-        assert convert(gd, src="gd", dst="hpp", dialect="meixian") == hps
+    for hpp, gd in pairs:
+        assert convert(hpp, src="hpp", dst="gd", dialect="meixian") == gd
+        assert convert(gd, src="gd", dst="hpp", dialect="meixian") == hpp
 
 
 def test_hkilang_bidirectional_roundtrip() -> None:
@@ -65,9 +65,9 @@ def test_hkilang_bidirectional_roundtrip() -> None:
     )
     # HKILANG palatal y- / bare iu <-> H++ zero-onset i- / glottal 'iu bijection
     hk_pal = "yit5 yiu1 ya2 yen1 yung4 iu1"
-    hps_pal = "id7 iu1 ia2 ien1 iung5 'iu1"
-    assert convert(hk_pal, src="hkilang", dst="hpp", dialect="hk") == hps_pal
-    assert convert(hps_pal, src="hpp", dst="hkilang", dialect="hk") == hk_pal
+    hpp_pal = "id7 iu1 ia2 ien1 iung5 'iu1"
+    assert convert(hk_pal, src="hkilang", dst="hpp", dialect="hk") == hpp_pal
+    assert convert(hpp_pal, src="hpp", dst="hkilang", dialect="hk") == hk_pal
 
 
 def test_extended_vowels_ae_oe() -> None:
@@ -77,7 +77,7 @@ def test_extended_vowels_ae_oe() -> None:
     assert convert("goeng3", src="hpp", dst="ipa") == "kœŋ3"
 
 
-def test_hps_diacritic_roundtrip() -> None:
+def test_hpp_diacritic_roundtrip() -> None:
     # Sixian official diacritics
     sixian_seq = "tien1 ngin2 hau3 fan5 id7 siid8"
     diac = convert(sixian_seq, src="hpp", dst="hpp_diacritic", dialect="sixian")
@@ -98,7 +98,7 @@ def test_ipa_tone_value_and_chao() -> None:
     assert convert("ngin2", src="hpp", dst="ipa_chao", dialect="wuhua") == "ŋin˧˥"
 
 
-def test_extended_mcpdict_ipa_to_hps_ext() -> None:
+def test_extended_mcpdict_ipa_to_hpp() -> None:
     assert convert("tɕiʔ7", src="ipa", dst="hpp") == "jih7"
     assert convert("jih7", src="hpp", dst="ipa") == "tɕiʔ7"
     assert convert("ɬam1", src="ipa", dst="hpp") == "slam1"

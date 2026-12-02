@@ -20,7 +20,7 @@ class CharReading:
     char: str
     dialect: str
     pron: str
-    hps_ext: str
+    hpp: str
     ipa: str
     tone: str
     tone_value: str
@@ -29,9 +29,6 @@ class CharReading:
     source: str | None = None
     note: str | None = None
 
-    @property
-    def hpp(self) -> str:
-        return self.hps_ext
 
 
 @dataclass(frozen=True)
@@ -41,16 +38,13 @@ class WordReading:
     word: str
     dialect: str
     pron: str
-    hps_ext: str
+    hpp: str
     ipa: str
     char_len: int
     entry_type: str
     source: str | None = None
     note: str | None = None
 
-    @property
-    def hpp(self) -> str:
-        return self.hps_ext
 
 
 def _build_char_reading(
@@ -58,14 +52,14 @@ def _build_char_reading(
     dinfo: DialectInfo,
     canon_scheme: str,
 ) -> CharReading:
-    raw_hps = row["hps_ext"]
+    raw_hpp = row["hpp"]
     raw_ipa = row["ipa"]
     mark = row["mark"]
 
     syl = None
-    if raw_hps:
+    if raw_hpp:
         try:
-            syl = parse_syllable(raw_hps, scheme="hpp", dialect=dinfo.slug)
+            syl = parse_syllable(raw_hpp, scheme="hpp", dialect=dinfo.slug)
         except ValueError:
             syl = None
     if syl is None:
@@ -74,14 +68,14 @@ def _build_char_reading(
         except ValueError:
             syl = None
 
-    hps_ext = raw_hps or (syl.hps_ext if syl is not None else raw_ipa)
+    hpp = raw_hpp or (syl.hpp if syl is not None else raw_ipa)
     tone = syl.tone if syl is not None else ""
     tone_val = (syl.tone_value if syl is not None else "") or (
         dinfo.tone_value_for(tone) if tone else ""
     )
 
     if canon_scheme == "hpp":
-        pron = hps_ext
+        pron = hpp
     elif canon_scheme == "ipa":
         pron = raw_ipa
     elif syl is not None:
@@ -93,7 +87,7 @@ def _build_char_reading(
         char=str(row["char"]),
         dialect=dinfo.slug,
         pron=pron,
-        hps_ext=hps_ext,
+        hpp=hpp,
         ipa=raw_ipa,
         tone=tone,
         tone_value=tone_val,
@@ -104,16 +98,16 @@ def _build_char_reading(
     )
 
 
-def _format_word_pron(hps_ext: str, ipa: str, dinfo: DialectInfo, canon_scheme: str) -> str:
+def _format_word_pron(hpp: str, ipa: str, dinfo: DialectInfo, canon_scheme: str) -> str:
     if canon_scheme == "hpp":
-        return hps_ext
+        return hpp
     if canon_scheme == "ipa":
         return ipa
     try:
-        syls = parse_syllables(hps_ext, scheme="hpp", dialect=dinfo.slug)
+        syls = parse_syllables(hpp, scheme="hpp", dialect=dinfo.slug)
         return " ".join(format_syllable(s, scheme=canon_scheme, dialect=dinfo.slug) for s in syls)
     except ValueError:
-        return hps_ext
+        return hpp
 
 
 def lookup_char(
@@ -134,7 +128,7 @@ def lookup_char(
 
     rows = conn.execute(
         """
-        SELECT char, hps_ext, ipa, form, mark, source, note
+        SELECT char, hpp, ipa, form, mark, source, note
         FROM char_readings
         WHERE char = ? AND dialect_id = ?
         ORDER BY seq
@@ -149,7 +143,7 @@ def lookup_char(
             placeholders = ",".join("?" for _ in variants)
             rows = conn.execute(
                 f"""
-                SELECT char, hps_ext, ipa, form, mark, source, note
+                SELECT char, hpp, ipa, form, mark, source, note
                 FROM char_readings
                 WHERE char IN ({placeholders}) AND dialect_id = ?
                 ORDER BY char, seq
@@ -179,7 +173,7 @@ def lookup_word(
 
     rows = conn.execute(
         """
-        SELECT word, hps_ext, ipa, char_len, entry_type, source, note
+        SELECT word, hpp, ipa, char_len, entry_type, source, note
         FROM word_readings
         WHERE dialect_id = ? AND word = ?
         ORDER BY seq
@@ -190,7 +184,7 @@ def lookup_word(
     if not rows:
         rows = conn.execute(
             """
-            SELECT word, hps_ext, ipa, char_len, entry_type, source, note
+            SELECT word, hpp, ipa, char_len, entry_type, source, note
             FROM word_readings
             WHERE dialect_id = ? AND word_simp = ?
             ORDER BY word, seq
@@ -203,7 +197,7 @@ def lookup_word(
         if simp_query != word:
             rows = conn.execute(
                 """
-                SELECT word, hps_ext, ipa, char_len, entry_type, source, note
+                SELECT word, hpp, ipa, char_len, entry_type, source, note
                 FROM word_readings
                 WHERE dialect_id = ? AND (word_simp = ? OR word = ?)
                 ORDER BY word, seq
@@ -215,8 +209,8 @@ def lookup_word(
         WordReading(
             word=str(r["word"]),
             dialect=dinfo.slug,
-            pron=_format_word_pron(r["hps_ext"], r["ipa"], dinfo, canon_scheme),
-            hps_ext=str(r["hps_ext"]),
+            pron=_format_word_pron(r["hpp"], r["ipa"], dinfo, canon_scheme),
+            hpp=str(r["hpp"]),
             ipa=str(r["ipa"]),
             char_len=int(r["char_len"]),
             entry_type=str(r["entry_type"]),
@@ -251,23 +245,23 @@ def search_by_pron(
         if not dinfo.has_words:
             return []
         syls = parse_syllables(pron, scheme=canon_scheme, dialect=dinfo.slug)
-        hps_query = " ".join(s.hps_ext for s in syls)
+        hpp_query = " ".join(s.hpp for s in syls)
         rows = conn.execute(
             """
-            SELECT word, hps_ext, ipa, char_len, entry_type, source, note
+            SELECT word, hpp, ipa, char_len, entry_type, source, note
             FROM word_readings
-            WHERE dialect_id = ? AND hps_ext = ?
+            WHERE dialect_id = ? AND hpp = ?
             ORDER BY word, seq
             LIMIT ?
             """,
-            (dinfo.id, hps_query, limit),
+            (dinfo.id, hpp_query, limit),
         ).fetchall()
         return [
             WordReading(
                 word=str(r["word"]),
                 dialect=dinfo.slug,
-                pron=_format_word_pron(r["hps_ext"], r["ipa"], dinfo, canon_scheme),
-                hps_ext=str(r["hps_ext"]),
+                pron=_format_word_pron(r["hpp"], r["ipa"], dinfo, canon_scheme),
+                hpp=str(r["hpp"]),
                 ipa=str(r["ipa"]),
                 char_len=int(r["char_len"]),
                 entry_type=str(r["entry_type"]),
@@ -281,18 +275,18 @@ def search_by_pron(
         raise ValueError(f"scope must be 'char' or 'word', got {scope!r}")
 
     syl = parse_syllable(pron, scheme=canon_scheme, dialect=dinfo.slug)
-    hps_query = syl.hps_ext
+    hpp_query = syl.hpp
 
     if dinfo.tier == "core":
         rows = conn.execute(
             """
-            SELECT char, hps_ext, ipa, form, mark, source, note
+            SELECT char, hpp, ipa, form, mark, source, note
             FROM char_readings
-            WHERE dialect_id = ? AND hps_ext = ?
+            WHERE dialect_id = ? AND hpp = ?
             ORDER BY char, seq
             LIMIT ?
             """,
-            (dinfo.id, hps_query, limit),
+            (dinfo.id, hpp_query, limit),
         ).fetchall()
         return [_build_char_reading(r, dinfo, canon_scheme) for r in rows]
 
@@ -300,7 +294,7 @@ def search_by_pron(
     target_ipa = format_syllable(syl, scheme="ipa", dialect=dinfo.slug)
     rows = conn.execute(
         """
-        SELECT char, hps_ext, ipa, form, mark, source, note
+        SELECT char, hpp, ipa, form, mark, source, note
         FROM char_readings
         WHERE dialect_id = ? AND ipa = ?
         ORDER BY char, seq
@@ -315,14 +309,14 @@ def search_by_pron(
     matched: list[CharReading] = []
     for r in conn.execute(
         """
-        SELECT char, hps_ext, ipa, form, mark, source, note
+        SELECT char, hpp, ipa, form, mark, source, note
         FROM char_readings
         WHERE dialect_id = ?
         """,
         (dinfo.id,),
     ):
         cr = _build_char_reading(r, dinfo, canon_scheme)
-        if cr.hps_ext == hps_query:
+        if cr.hpp == hpp_query:
             matched.append(cr)
             if len(matched) >= limit:
                 break
@@ -366,7 +360,7 @@ def compare_dialects(
     ph_chars = ",".join("?" for _ in variants)
     rows = conn.execute(
         f"""
-        SELECT dialect_id, char, hps_ext, ipa, form, mark, source, note
+        SELECT dialect_id, char, hpp, ipa, form, mark, source, note
         FROM char_readings
         WHERE char IN ({ph_chars})
         ORDER BY dialect_id, CASE WHEN char = ? THEN 0 ELSE 1 END, seq

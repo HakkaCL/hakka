@@ -6,7 +6,7 @@
 import { DEFAULT_DIALECT, getDialect } from "../dialects.js";
 import {
   CHAO_TO_DIGITS,
-  DEFAULT_HPS_DIACRITICS,
+  DEFAULT_HPP_DIACRITICS,
   FROM_SUPERSCRIPT_DIGITS,
   TONE_6_TO_8,
   getPhonProfile,
@@ -14,7 +14,7 @@ import {
 } from "./schemes.js";
 import {
   CHECKED_CODAS,
-  HPS_EXT_ONSETS,
+  HPP_ONSETS,
   SYLLABIC_CONSONANTS,
   createSyllable,
 } from "./syllable.js";
@@ -22,9 +22,9 @@ import {
 export const READING_MARKS = new Set(["-", "=", "+", "*", "@", "?"]);
 
 const TRAILING_TONE_RE = /([0-9]+|[˩˨˧˦˥]+)$/u;
-const HPS_DIACRITIC_RE = /([ˊˇˋ+^])$/u;
+const HPP_DIACRITIC_RE = /([ˊˇˋ+^])$/u;
 
-/** Ordered IPA onset table: [ipa_prefix, hps_ext_onset]. */
+/** Ordered IPA onset table: [ipa_prefix, hpp_onset]. */
 const IPA_ONSETS = Object.freeze([
   ["tʃʰ", "ch"],
   ["tʂʰ", "ch"],
@@ -264,7 +264,7 @@ export function parseHpsExtBase(base) {
   let onset = "";
 
   // Strip onset greedily while leaving a non-empty rime.
-  for (const candidate of HPS_EXT_ONSETS) {
+  for (const candidate of HPP_ONSETS) {
     if (work.startsWith(candidate) && work.length > candidate.length) {
       const remainder = work.slice(candidate.length);
       if (remainder === "h") continue;
@@ -432,7 +432,7 @@ function parseHpsDiacritic(token, dialectInfo) {
 
   let work = raw;
   let diacritic = "";
-  const diacriticMatch = HPS_DIACRITIC_RE.exec(work);
+  const diacriticMatch = HPP_DIACRITIC_RE.exec(work);
   if (diacriticMatch) {
     diacritic = diacriticMatch[1];
     work = work.slice(0, diacriticMatch.index);
@@ -444,7 +444,7 @@ function parseHpsDiacritic(token, dialectInfo) {
 
   const slug = dialectInfo ? dialectInfo.slug : "meixian";
   const phonProfile = getPhonProfile(slug);
-  const diacriticMap = phonProfile.hps_diacritics ?? DEFAULT_HPS_DIACRITICS;
+  const diacriticMap = phonProfile.hpp_diacritics ?? DEFAULT_HPP_DIACRITICS;
 
   const candidates = orderedToneClasses(diacriticMap).filter(
     (toneClass) => diacriticMap[toneClass] === diacritic,
@@ -809,7 +809,7 @@ function parseIpa(token, dialectInfo, forceToneValue = false) {
     coda = "h";
     core = core.slice(0, -2);
   } else {
-    for (const [ipaCoda, hpsCoda] of IPA_CODA_MAP) {
+    for (const [ipaCoda, hppCoda] of IPA_CODA_MAP) {
       if (core.endsWith(ipaCoda) && core.length > ipaCoda.length) {
         const remainder = core.slice(0, -ipaCoda.length);
         const remainderHasVowel = [...remainder].some((char) => IPA_VOWEL_ATOMS.has(char));
@@ -817,7 +817,7 @@ function parseIpa(token, dialectInfo, forceToneValue = false) {
         const remainderEndsNasal =
           remainder.length >= 2 && IPA_SYLLABIC_CODA_CHARS.has(remainder.at(-1));
         if (remainderHasVowel || remainderIsSyllabic || remainderEndsNasal) {
-          coda = hpsCoda;
+          coda = hppCoda;
           core = remainder;
           break;
         }
@@ -852,7 +852,7 @@ function parseIpa(token, dialectInfo, forceToneValue = false) {
   let onset = explicitGlottal ? "'" : "";
   let rest = core;
   if (!explicitGlottal) {
-    for (const [ipaPrefix, hpsOnset] of IPA_ONSETS) {
+    for (const [ipaPrefix, hppOnset] of IPA_ONSETS) {
       if (core.startsWith(ipaPrefix) && core.length > ipaPrefix.length) {
         const remainder = core.slice(ipaPrefix.length);
         const remainderHasVowel = [...remainder].some((char) => IPA_VOWEL_ATOMS.has(char));
@@ -864,7 +864,7 @@ function parseIpa(token, dialectInfo, forceToneValue = false) {
           remainder === "v" ||
           remainder === "ʋ"
         ) {
-          onset = hpsOnset;
+          onset = hppOnset;
           rest = remainder;
           break;
         }
