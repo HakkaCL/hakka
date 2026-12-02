@@ -104,8 +104,13 @@ impl Syllable {
     }
 
     /// Canonical H++ spelling with tone class number.
-    pub fn hps_ext(&self) -> String {
+    pub fn hpp(&self) -> String {
         format!("{}{}", self.base(), self.tone)
+    }
+
+    /// Backward-compatible alias for [`Syllable::hpp`].
+    pub fn hps_ext(&self) -> String {
+        self.hpp()
     }
 
     /// Whether this syllable ends in a stop coda (`-b/-d/-g/-h`).
@@ -158,6 +163,6 @@ impl Syllable {
 
 impl fmt::Display for Syllable {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(&self.hps_ext())
+        f.write_str(&self.hpp())
     }
 }

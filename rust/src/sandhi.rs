@@ -33,12 +33,17 @@ pub struct SandhiResult {
 
 impl SandhiResult {
     /// Space-separated H++ rendering of the resulting syllables.
-    pub fn hps_ext(&self) -> String {
+    pub fn hpp(&self) -> String {
         self.syllables
             .iter()
-            .map(Syllable::hps_ext)
+            .map(Syllable::hpp)
             .collect::<Vec<String>>()
             .join(" ")
+    }
+
+    /// Backward-compatible alias for [`SandhiResult::hpp`].
+    pub fn hps_ext(&self) -> String {
+        self.hpp()
     }
 }
 
@@ -445,5 +450,5 @@ pub fn apply_sandhi_syllables(
 /// Apply sandhi with the default `"standard"` profile, no characters, and
 /// H++ input.
 pub fn apply_sandhi_default(text: &str, dialect: &str) -> Result<SandhiResult, HakkaError> {
-    apply_sandhi(text, dialect, None, "standard", "hps_ext")
+    apply_sandhi(text, dialect, None, "standard", "hpp")
 }

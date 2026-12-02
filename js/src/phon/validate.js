@@ -25,12 +25,12 @@ function resolveArguments(schemeOrOptions, dialect) {
   if (schemeOrOptions !== null && typeof schemeOrOptions === "object") {
     const options = schemeOrOptions;
     return {
-      scheme: options.scheme ?? "hps_ext",
+      scheme: options.scheme ?? "hpp",
       dialect: Object.hasOwn(options, "dialect") ? options.dialect : DEFAULT_DIALECT,
     };
   }
   return {
-    scheme: schemeOrOptions ?? "hps_ext",
+    scheme: schemeOrOptions ?? "hpp",
     dialect: dialect === undefined ? DEFAULT_DIALECT : dialect,
   };
 }
@@ -39,11 +39,11 @@ function resolveArguments(schemeOrOptions, dialect) {
  * Validate whether `text` is a well-formed Hakka syllable.
  *
  * @param {string} text
- * @param {string} [scheme="hps_ext"]
+ * @param {string} [scheme="hpp"]
  * @param {string | null} [dialect="huiyang"]
  * @returns {{valid: boolean, syllable: object | null, errors: string[], warnings: string[]}}
  */
-export function validateSyllable(text, scheme = "hps_ext", dialect = DEFAULT_DIALECT) {
+export function validateSyllable(text, scheme = "hpp", dialect = DEFAULT_DIALECT) {
   const resolved = resolveArguments(scheme, dialect);
   const effectiveDialect = resolved.dialect || DEFAULT_DIALECT;
 

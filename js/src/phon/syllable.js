@@ -131,8 +131,13 @@ export function baseOf(syllable) {
 }
 
 /** Return the canonical H++ spelling (base + tone class). */
-export function hpsExtOf(syllable) {
+export function hppOf(syllable) {
   return `${baseOf(syllable)}${syllable.tone ?? ""}`;
+}
+
+/** Backward-compatible alias for {@link hppOf}. */
+export function hpsExtOf(syllable) {
+  return hppOf(syllable);
 }
 
 /** True if the syllable ends in a stop coda (-b/-d/-g/-h). */
@@ -209,8 +214,9 @@ export function createSyllable(fields = {}) {
 
   define("final", { get: () => finalOf(syllable) });
   define("base", { get: () => baseOf(syllable) });
-  define("hps_ext", { get: () => hpsExtOf(syllable) });
-  define("hpsExt", { get: () => hpsExtOf(syllable) });
+  define("hpp", { get: () => hppOf(syllable) });
+  define("hps_ext", { get: () => hppOf(syllable) });
+  define("hpsExt", { get: () => hppOf(syllable) });
   define("is_checked", { get: () => isChecked(syllable) });
   define("isChecked", { get: () => isChecked(syllable) });
   define("is_nasal_coda", { get: () => isNasalCoda(syllable) });
@@ -249,9 +255,9 @@ export function createSyllable(fields = {}) {
   });
   define("with_onset", { value: (onset) => syllable.withOnset(onset) });
 
-  define("toString", { value: () => hpsExtOf(syllable) });
+  define("toString", { value: () => hppOf(syllable) });
   define("toJSON", {
-    value: () => ({ ...syllableFields(syllable), hps_ext: hpsExtOf(syllable) }),
+    value: () => ({ ...syllableFields(syllable), hpp: hppOf(syllable), hps_ext: hppOf(syllable) }),
   });
 
   return Object.freeze(syllable);

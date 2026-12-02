@@ -2,7 +2,7 @@
   "parse": [
     {
       "input": "ziim1",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "meixian",
       "expected": {
         "onset": "z",
@@ -12,12 +12,12 @@
         "nasalized": false,
         "tone": "1",
         "tone_value": "44",
-        "hps_ext": "ziim1"
+        "hpp": "ziim1"
       }
     },
     {
       "input": "tien1",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "t",
@@ -27,12 +27,12 @@
         "nasalized": false,
         "tone": "1",
         "tone_value": "44",
-        "hps_ext": "tien1"
+        "hpp": "tien1"
       }
     },
     {
       "input": "ngin2",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "ng",
@@ -42,12 +42,12 @@
         "nasalized": false,
         "tone": "2",
         "tone_value": "11",
-        "hps_ext": "ngin2"
+        "hpp": "ngin2"
       }
     },
     {
       "input": "eu1",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "",
@@ -57,12 +57,12 @@
         "nasalized": false,
         "tone": "1",
         "tone_value": "44",
-        "hps_ext": "eu1"
+        "hpp": "eu1"
       }
     },
     {
       "input": "m2",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "meixian",
       "expected": {
         "onset": "",
@@ -72,12 +72,12 @@
         "nasalized": false,
         "tone": "2",
         "tone_value": "11",
-        "hps_ext": "m2"
+        "hpp": "m2"
       }
     },
     {
       "input": "ng3",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "",
@@ -87,12 +87,12 @@
         "nasalized": false,
         "tone": "3",
         "tone_value": "31",
-        "hps_ext": "ng3"
+        "hpp": "ng3"
       }
     },
     {
       "input": "v3",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "dabu-baihou",
       "expected": {
         "onset": "",
@@ -102,12 +102,12 @@
         "nasalized": false,
         "tone": "3",
         "tone_value": "31",
-        "hps_ext": "v3"
+        "hpp": "v3"
       }
     },
     {
       "input": "tiann1",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "t",
@@ -117,12 +117,12 @@
         "nasalized": true,
         "tone": "1",
         "tone_value": "44",
-        "hps_ext": "tiann1"
+        "hpp": "tiann1"
       }
     },
     {
       "input": "hiunnh7",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "h",
@@ -132,12 +132,12 @@
         "nasalized": true,
         "tone": "7",
         "tone_value": "1",
-        "hps_ext": "hiunnh7"
+        "hpp": "hiunnh7"
       }
     },
     {
       "input": "jih7",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "j",
@@ -147,12 +147,12 @@
         "nasalized": false,
         "tone": "7",
         "tone_value": "1",
-        "hps_ext": "jih7"
+        "hpp": "jih7"
       }
     },
     {
       "input": "slam1",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "sl",
@@ -162,12 +162,12 @@
         "nasalized": false,
         "tone": "1",
         "tone_value": "44",
-        "hps_ext": "slam1"
+        "hpp": "slam1"
       }
     },
     {
       "input": "ra2",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "r",
@@ -177,12 +177,12 @@
         "nasalized": false,
         "tone": "2",
         "tone_value": "11",
-        "hps_ext": "ra2"
+        "hpp": "ra2"
       }
     },
     {
       "input": "'iu1",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "hongkong-newterritories",
       "expected": {
         "onset": "'",
@@ -192,12 +192,12 @@
         "nasalized": false,
         "tone": "1",
         "tone_value": "",
-        "hps_ext": "'iu1"
+        "hpp": "'iu1"
       }
     },
     {
       "input": "id7",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "",
@@ -207,12 +207,12 @@
         "nasalized": false,
         "tone": "7",
         "tone_value": "1",
-        "hps_ext": "id7"
+        "hpp": "id7"
       }
     },
     {
       "input": "zhye3",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "zh",
@@ -222,12 +222,12 @@
         "nasalized": false,
         "tone": "3",
         "tone_value": "31",
-        "hps_ext": "zhye3"
+        "hpp": "zhye3"
       }
     },
     {
       "input": "jyn1",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "j",
@@ -237,12 +237,12 @@
         "nasalized": false,
         "tone": "1",
         "tone_value": "44",
-        "hps_ext": "jyn1"
+        "hpp": "jyn1"
       }
     },
     {
       "input": "zhaen1",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "zh",
@@ -252,12 +252,12 @@
         "nasalized": false,
         "tone": "1",
         "tone_value": "44",
-        "hps_ext": "zhaen1"
+        "hpp": "zhaen1"
       }
     },
     {
       "input": "goeng3",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "g",
@@ -267,12 +267,12 @@
         "nasalized": false,
         "tone": "3",
         "tone_value": "31",
-        "hps_ext": "goeng3"
+        "hpp": "goeng3"
       }
     },
     {
       "input": "gha2",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "huiyang",
       "expected": {
         "onset": "gh",
@@ -282,12 +282,12 @@
         "nasalized": false,
         "tone": "2",
         "tone_value": "11",
-        "hps_ext": "gha2"
+        "hpp": "gha2"
       }
     },
     {
       "input": "njin2",
-      "scheme": "hps_ext",
+      "scheme": "hpp",
       "dialect": "mcp:1860新安",
       "expected": {
         "onset": "nj",
@@ -297,56 +297,56 @@
         "nasalized": false,
         "tone": "2",
         "tone_value": "",
-        "hps_ext": "njin2"
+        "hpp": "njin2"
       }
     }
   ],
   "convert": [
     {
       "input": "tien1 ngin2 eu1",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "ipa",
       "dialect": "huiyang",
       "expected": "tʰien1 ŋin2 eu1"
     },
     {
       "input": "tien1 ngin2 eu1",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "ipa_value",
       "dialect": "huiyang",
       "expected": "tʰien⁴⁴ ŋin¹¹ eu⁴⁴"
     },
     {
       "input": "tien1 ngin2 eu1",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "ipa_chao",
       "dialect": "huiyang",
       "expected": "tʰien˦˦ ŋin˩˩ eu˦˦"
     },
     {
       "input": "ziim1 ngin2",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "ipa",
       "dialect": "meixian",
       "expected": "tsəm1 ŋin2"
     },
     {
       "input": "ziim1 ngin2",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "ipa_value",
       "dialect": "meixian",
       "expected": "tsəm⁴⁴ ŋin¹¹"
     },
     {
       "input": "ziim1 ngin2",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "ipa_chao",
       "dialect": "meixian",
       "expected": "tsəm˦˦ ŋin˩˩"
     },
     {
       "input": "ziim1 ngin2",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "gd",
       "dialect": "meixian",
       "expected": "zem1 ngin2"
@@ -354,20 +354,20 @@
     {
       "input": "zem1 ngin2",
       "src": "gd",
-      "dst": "hps_ext",
+      "dst": "hpp",
       "dialect": "meixian",
       "expected": "ziim1 ngin2"
     },
     {
       "input": "ngit5 teu2 ngiet6 gong1 sia4",
       "src": "hkilang",
-      "dst": "hps_ext",
+      "dst": "hpp",
       "dialect": "hongkong-newterritories",
       "expected": "ngid7 teu2 ngied8 gong1 sia5"
     },
     {
       "input": "ngid7 teu2 ngied8 gong1 sia5",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "hkilang",
       "dialect": "hongkong-newterritories",
       "expected": "ngit5 teu2 ngiet6 gong1 sia4"
@@ -375,41 +375,41 @@
     {
       "input": "yid5 yiu1 ya2 yen1 yung4 iu1",
       "src": "hkilang",
-      "dst": "hps_ext",
+      "dst": "hpp",
       "dialect": "hongkong-newterritories",
       "expected": "id7 iu1 ia2 ien1 iung5 'iu1"
     },
     {
       "input": "id7 iu1 ia2 ien1 iung5 'iu1",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "hkilang",
       "dialect": "hongkong-newterritories",
       "expected": "yit5 yiu1 ya2 yen1 yung4 iu1"
     },
     {
       "input": "o1 oo1 chii2 leu2",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "ipa",
       "dialect": "changting",
       "expected": "o1 ɔ1 tʃʰɨ2 ləɯ2"
     },
     {
       "input": "zhii1",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "ipa",
       "dialect": "xingning",
       "expected": "tʂʅ1"
     },
     {
       "input": "gung1 xe1 v3",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "ipa",
       "dialect": "dabu-baihou",
       "expected": "koŋ1 çe1 v̩3"
     },
     {
       "input": "zhu1",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "ipa",
       "dialect": "wuhua",
       "expected": "tʃu1"
@@ -417,35 +417,35 @@
     {
       "input": "tɕiʔ7 ɬam1 tʃye3 ʝa2 ʔiu1 hiũʔ7 ɣa2 tɕyn1",
       "src": "ipa",
-      "dst": "hps_ext",
+      "dst": "hpp",
       "dialect": "huiyang",
       "expected": "jih7 slam1 zhye3 ra2 'iu1 hiunnh7 gha2 jyn1"
     },
     {
       "input": "jih7 slam1 zhye3 ra2 'iu1 hiunnh7 gha2 jyn1",
-      "src": "hps_ext",
+      "src": "hpp",
       "dst": "ipa",
       "dialect": "huiyang",
       "expected": "tɕiʔ7 ɬam1 tʃye3 ʝa2 ʔiu1 hiũʔ7 ɣa2 tɕyn1"
     },
     {
       "input": "ngai2 he5 hag7 ga1 ngin2",
-      "src": "hps_ext",
-      "dst": "hps_diacritic",
+      "src": "hpp",
+      "dst": "hpp_diacritic",
       "dialect": "mcp:臺灣四縣腔",
       "expected": "ngaiˇ he hagˋ gaˊ nginˇ"
     },
     {
       "input": "ngaiˇ he hagˋ gaˊ nginˇ",
-      "src": "hps_diacritic",
-      "dst": "hps_ext",
+      "src": "hpp_diacritic",
+      "dst": "hpp",
       "dialect": "mcp:臺灣四縣腔",
       "expected": "ngai2 he5 hag7 ga1 ngin2"
     },
     {
       "input": "ngai2 he5 hag7 ga1 ngin2",
-      "src": "hps_ext",
-      "dst": "hps_diacritic",
+      "src": "hpp",
+      "dst": "hpp_diacritic",
       "dialect": "mcp:臺灣海陸腔",
       "expected": "ngai heˇ hag gaˋ ngin"
     }

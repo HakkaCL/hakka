@@ -718,16 +718,16 @@ def _parse_ipa(
 
 def parse_syllable(
     text: str,
-    scheme: str = "hps_ext",
+    scheme: str = "hpp",
     dialect: str = DEFAULT_DIALECT,
 ) -> Syllable:
     """Parse a single Hakka syllable from `scheme` into a canonical `Syllable`."""
     canon_scheme = normalize_scheme(scheme)
     dialect_info = get_dialect(dialect) if dialect else None
 
-    if canon_scheme == "hps_ext":
+    if canon_scheme == "hpp":
         return _parse_hps_ext(text, dialect_info)
-    if canon_scheme == "hps_diacritic":
+    if canon_scheme == "hpp_diacritic":
         return _parse_hps_diacritic(text, dialect_info)
     if canon_scheme in ("ipa", "ipa_value", "ipa_chao"):
         return _parse_ipa(text, dialect_info, force_tone_value=(canon_scheme != "ipa"))
@@ -740,7 +740,7 @@ def parse_syllable(
 
 def parse_syllables(
     text: str,
-    scheme: str = "hps_ext",
+    scheme: str = "hpp",
     dialect: str = DEFAULT_DIALECT,
 ) -> list[Syllable]:
     """Parse a whitespace-separated sequence of syllables into `list[Syllable]`."""

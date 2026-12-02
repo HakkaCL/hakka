@@ -944,8 +944,8 @@ pub fn parse_syllable(text: &str, scheme: &str, dialect: &str) -> Result<Syllabl
     };
 
     match canonical {
-        "hps_ext" => parse_hps_ext(text, dialect_info),
-        "hps_diacritic" => parse_hps_diacritic(text, dialect_info),
+        "hpp" => parse_hps_ext(text, dialect_info),
+        "hpp_diacritic" => parse_hps_diacritic(text, dialect_info),
         "ipa" => parse_ipa(text, dialect_info, false),
         "ipa_value" | "ipa_chao" => parse_ipa(text, dialect_info, true),
         "gd" => parse_gd(text, dialect_info),

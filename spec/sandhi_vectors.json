@@ -5,7 +5,7 @@
       "dialect": "meixian",
       "chars": "天壇",
       "profile": "standard",
-      "expected_hps_ext": "tian1 tan2",
+      "expected_hpp": "tian1 tan2",
       "expected_tone_values": [
         "45",
         "11"
@@ -19,7 +19,7 @@
       "dialect": "meixian",
       "chars": "天井",
       "profile": "standard",
-      "expected_hps_ext": "tian1 ziang3",
+      "expected_hpp": "tian1 ziang3",
       "expected_tone_values": [
         "45",
         "31"
@@ -33,7 +33,7 @@
       "dialect": "meixian",
       "chars": "貫穿",
       "profile": "traditional",
-      "expected_hps_ext": "guan5 cun1",
+      "expected_hpp": "guan5 cun1",
       "expected_tone_values": [
         "55",
         "44"
@@ -47,7 +47,7 @@
       "dialect": "wuhua",
       "chars": "白雪雪哩",
       "profile": "standard",
-      "expected_hps_ext": "pag8 sied7 sied7 di1",
+      "expected_hpp": "pag8 sied7 sied7 di1",
       "expected_tone_values": [
         "5",
         "1",
@@ -63,7 +63,7 @@
       "dialect": "wuhua",
       "chars": "香香哩",
       "profile": "standard",
-      "expected_hps_ext": "xiong1 xiong1 ngi1",
+      "expected_hpp": "xiong1 xiong1 ngi1",
       "expected_tone_values": [
         "55",
         "55",
@@ -78,7 +78,7 @@
       "dialect": "wuhua",
       "chars": "甜甜哩",
       "profile": "standard",
-      "expected_hps_ext": "tiem2 tiem2 mi1",
+      "expected_hpp": "tiem2 tiem2 mi1",
       "expected_tone_values": [
         "35",
         "35",
@@ -93,7 +93,7 @@
       "dialect": "changting",
       "chars": "好使",
       "profile": "standard",
-      "expected_hps_ext": "hau2 shii3",
+      "expected_hpp": "hau2 shii3",
       "expected_tone_values": [
         "24",
         "42"
@@ -107,7 +107,7 @@
       "dialect": "changting",
       "chars": "打記",
       "profile": "rao",
-      "expected_hps_ext": "da3 gi5",
+      "expected_hpp": "da3 gi5",
       "expected_tone_values": [
         "42",
         "54"
@@ -119,7 +119,7 @@
       "dialect": "mcp:臺灣四縣腔",
       "chars": "山歌",
       "profile": "standard",
-      "expected_hps_ext": "san2 go1",
+      "expected_hpp": "san2 go1",
       "expected_tone_values": [
         "11",
         "24"
@@ -133,7 +133,7 @@
       "dialect": "mcp:臺灣四縣腔",
       "chars": "山好",
       "profile": "standard",
-      "expected_hps_ext": "san1 hau3",
+      "expected_hpp": "san1 hau3",
       "expected_tone_values": [
         "24",
         "31"
@@ -145,7 +145,7 @@
       "dialect": "mcp:臺灣海陸腔",
       "chars": "好食飯",
       "profile": "standard",
-      "expected_hps_ext": "hau6 siid7 fan5",
+      "expected_hpp": "hau6 siid7 fan5",
       "expected_tone_values": [
         "33",
         "5",
@@ -161,7 +161,7 @@
       "dialect": "dabu-baihou",
       "chars": "一下",
       "profile": "standard",
-      "expected_hps_ext": "rhid7 ha5",
+      "expected_hpp": "rhid7 ha5",
       "expected_tone_values": [
         "21",
         "51"
@@ -173,7 +173,7 @@
       "dialect": "huiyang",
       "chars": "今日",
       "profile": "standard",
-      "expected_hps_ext": "gim1 ngid7",
+      "expected_hpp": "gim1 ngid7",
       "expected_tone_values": [
         "44",
         "1"

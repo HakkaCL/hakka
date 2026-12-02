@@ -151,7 +151,7 @@ def test_full_core_char_table_hps_ext_and_ipa_roundtrip() -> None:
     assert len(rows) >= 77000
     for r in rows:
         slug = id2slug[r["dialect_id"]]
-        s = parse_syllable(r["hps_ext"], scheme="hps_ext", dialect=slug)
+        s = parse_syllable(r["hps_ext"], scheme="hpp", dialect=slug)
         assert s.hps_ext == r["hps_ext"]
         si = parse_syllable(r["ipa"], scheme="ipa", dialect=slug)
         assert si.nucleus != ""
@@ -169,8 +169,13 @@ def test_core_word_tables_all_tokens_parse() -> None:
     for r in rows:
         slug = id2slug[r["dialect_id"]]
         for tok in r["hps_ext"].split():
-            s = parse_syllable(tok, scheme="hps_ext", dialect=slug)
+            s = parse_syllable(tok, scheme="hpp", dialect=slug)
             assert s.hps_ext == tok
+
+
+def test_hpp_scheme_and_legacy_aliases() -> None:
+    for scheme in ("hpp", "hps_ext", "hps-ext", "hps"):
+        assert parse_syllable("ngin2", scheme=scheme).hpp == "ngin2"
 
 
 def test_invalid_scheme_raises() -> None:

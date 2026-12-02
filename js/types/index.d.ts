@@ -7,8 +7,8 @@
 
 /** Canonical transcription scheme names. */
 export type CanonicalScheme =
-  | "hps_ext"
-  | "hps_diacritic"
+  | "hpp"
+  | "hpp_diacritic"
   | "ipa"
   | "ipa_value"
   | "ipa_chao"
@@ -20,10 +20,12 @@ export type CanonicalScheme =
  * dialect names are not schemes; see {@link SchemeAlias}).
  */
 export type SchemeAlias =
+  | "hps_ext"
   | "hps-ext"
   | "hps"
   | "hakka_pinyin"
   | "pinyin"
+  | "hps_diacritic"
   | "hps-diacritic"
   | "hps_mark"
   | "diacritic"
@@ -130,7 +132,7 @@ export interface DialectInfo {
  * Canonical phonological representation of one Hakka syllable.
  *
  * Fields use H++ ASCII segments. Computed accessors (`final`, `base`,
- * `hps_ext`, …) and immutable update methods are non-enumerable.
+ * `hpp`, …) and immutable update methods are non-enumerable.
  */
 export interface Syllable {
   /** Initial consonant; empty for zero onset, `"'"` for explicit glottal onset. */
@@ -159,8 +161,10 @@ export interface Syllable {
   /** Segmental spelling without tone. */
   readonly base: string;
   /** Canonical H++ spelling including tone class. */
+  readonly hpp: string;
+  /** Backward-compatible alias of {@link Syllable.hpp}. */
   readonly hps_ext: string;
-  /** Camel-case alias of {@link Syllable.hps_ext}. */
+  /** Backward-compatible camel-case alias of {@link Syllable.hpp}. */
   readonly hpsExt: string;
   /** True for stop-coda syllables (`-b/-d/-g/-h`). */
   readonly is_checked: boolean;
@@ -199,6 +203,7 @@ export interface SyllableJSON {
   tone_value: string;
   reading_mark: string;
   raw: string;
+  hpp: string;
   hps_ext: string;
 }
 
@@ -284,8 +289,10 @@ export interface SandhiResult {
   /** Sandhi profile name actually used. */
   readonly profile: string;
   /** Space-joined H++ transcription of the result. */
+  readonly hpp: string;
+  /** Backward-compatible alias of {@link SandhiResult.hpp}. */
   readonly hps_ext: string;
-  /** Camel-case alias of {@link SandhiResult.hps_ext}. */
+  /** Backward-compatible camel-case alias of {@link SandhiResult.hpp}. */
   readonly hpsExt: string;
 }
 
@@ -306,8 +313,8 @@ export type SandhiInput = string | readonly Syllable[];
 /** Default dialect slug (`"huiyang"`). */
 export const DEFAULT_DIALECT: "huiyang";
 
-/** Default scheme name (`"hps_ext"`). */
-export const DEFAULT_SCHEME: "hps_ext";
+/** Default scheme name (`"hpp"`). */
+export const DEFAULT_SCHEME: "hpp";
 
 /** Canonical scheme names in registry order. */
 export const CANONICAL_SCHEMES: readonly CanonicalScheme[];

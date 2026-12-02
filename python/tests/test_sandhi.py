@@ -41,39 +41,39 @@ def test_wuhua_li_progressive_assimilation_and_tone_sandhi() -> None:
     ]
     for inp, chars, expected in cases:
         res = apply_sandhi(inp, dialect="wuhua", chars=chars)
-        assert res.hps_ext == expected, f"{chars}: got {res.hps_ext}, expected {expected}"
+        assert res.hpp == expected, f"{chars}: got {res.hpp}, expected {expected}"
         assert res.syllables[-1].tone_value == "55"
         # Idempotency: applying sandhi a second time produces zero changes
         res2 = apply_sandhi(res.syllables, dialect="wuhua", chars=chars)
-        assert res2.hps_ext == expected
+        assert res2.hpp == expected
         assert not res2.changes
 
 
 def test_changting_sandhi() -> None:
     res = apply_sandhi("hau3 shii3", dialect="changting")
-    assert res.hps_ext == "hau2 shii3"
+    assert res.hpp == "hau2 shii3"
     assert res.syllables[0].tone_value == "24"
 
     # Rao profile: 陽去(6) + 陰去(5) -> 24
     res_rao = apply_sandhi("da6 gi5", dialect="changting", profile="rao")
-    assert res_rao.hps_ext == "da2 gi5"
+    assert res_rao.hpp == "da2 gi5"
 
 
 def test_sixian_and_hailu_sandhi() -> None:
     # Sixian: 1 + {1,2,7} -> 2
     sx = apply_sandhi("san1 go1", dialect="sixian")
-    assert sx.hps_ext == "san2 go1"
+    assert sx.hpp == "san2 go1"
     sx_no = apply_sandhi("san1 hau3", dialect="sixian")
-    assert sx_no.hps_ext == "san1 hau3"
+    assert sx_no.hpp == "san1 hau3"
 
     # Hailu: 3 -> 6, 8 -> 7 (non-final)
     hl = apply_sandhi("hau3 siid8 fan5", dialect="hailu")
-    assert hl.hps_ext == "hau6 siid7 fan5"
+    assert hl.hpp == "hau6 siid7 fan5"
 
 
 def test_dabu_no_sandhi_and_invalid_profile() -> None:
     db = apply_sandhi("rhid7 ha5", dialect="dabu-baihou")
-    assert db.hps_ext == "rhid7 ha5"
+    assert db.hpp == "rhid7 ha5"
     assert not db.changes
 
     assert "meixian" in list_sandhi_dialects()

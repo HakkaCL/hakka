@@ -4,8 +4,8 @@ use crate::error::HakkaError;
 
 /// Canonical scheme names accepted by the converter.
 pub const CANONICAL_SCHEMES: &[&str] = &[
-    "hps_ext",
-    "hps_diacritic",
+    "hpp",
+    "hpp_diacritic",
     "ipa",
     "ipa_value",
     "ipa_chao",
@@ -17,8 +17,10 @@ pub const CANONICAL_SCHEMES: &[&str] = &[
 pub fn normalize_scheme(scheme: &str) -> Result<&'static str, HakkaError> {
     let key = scheme.trim().to_lowercase();
     let canonical = match key.as_str() {
-        "hps_ext" | "hps-ext" | "hps" | "hakka_pinyin" | "pinyin" => "hps_ext",
-        "hps_diacritic" | "hps-diacritic" | "hps_mark" | "diacritic" => "hps_diacritic",
+        "hpp" | "hps_ext" | "hps-ext" | "hps" | "hakka_pinyin" | "pinyin" => "hpp",
+        "hpp_diacritic" | "hps_diacritic" | "hps-diacritic" | "hps_mark" | "diacritic" => {
+            "hpp_diacritic"
+        }
         "ipa" => "ipa",
         "ipa_value" | "ipa-value" | "ipa_numeric" => "ipa_value",
         "ipa_chao" | "ipa-chao" | "chao" => "ipa_chao",

@@ -10,7 +10,7 @@ from typing import Any
 from pyhakka._db import get_connection
 
 DEFAULT_DIALECT = "huiyang"
-DEFAULT_SCHEME = "hps_ext"
+DEFAULT_SCHEME = "hpp"
 
 
 @dataclass(frozen=True)

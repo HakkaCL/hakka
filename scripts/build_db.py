@@ -838,7 +838,7 @@ def build_database(
     meta_kv = {
         "schema_version": "1",
         "default_dialect": "huiyang",
-        "default_scheme": "hps_ext",
+        "default_scheme": "hpp",
         "standard_dialects": str(standard_dialects),
         "core_dialects": str(len(CORE_DIALECTS)),
         "mcpdict_dialects": str(mcpdict_dialects),
@@ -867,7 +867,7 @@ def build_database(
             aliases_by_slug[slug].append(al)
         spec_payload = {
             "default_dialect": "huiyang",
-            "default_scheme": "hps_ext",
+            "default_scheme": "hpp",
             "dialects": [
                 {
                     "slug": r[1],

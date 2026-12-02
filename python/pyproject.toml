@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "PyHakka"
-version = "0.1.0"
+version = "0.1.1"
 description = "Computational linguistics and dialectology toolkit for Hakka Chinese: phonetic conversion (H++ / IPA / Guangdong / HKILANG), lexicon lookup across 229 varieties, and tone sandhi."
 readme = "README.md"
 license = {text = "MIT"}

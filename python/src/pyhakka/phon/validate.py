@@ -19,7 +19,7 @@ class ValidationResult:
 
 def validate_syllable(
     text: str,
-    scheme: str = "hps_ext",
+    scheme: str = "hpp",
     dialect: str | None = DEFAULT_DIALECT,
 ) -> ValidationResult:
     """Validate whether `text` is a well-formed Hakka syllable in `scheme` / `dialect`."""

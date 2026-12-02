@@ -35,8 +35,12 @@ class SandhiResult:
     profile: str
 
     @property
+    def hpp(self) -> str:
+        return " ".join(s.hpp for s in self.syllables)
+
+    @property
     def hps_ext(self) -> str:
-        return " ".join(s.hps_ext for s in self.syllables)
+        return self.hpp
 
 
 # Progressive coda-to-onset assimilation map for Wuhua suffix 哩 (朱炳玉 2010:35-36)
@@ -320,7 +324,7 @@ def apply_sandhi(
     *,
     chars: str | Sequence[str] | None = None,
     profile: str = "standard",
-    scheme: str = "hps_ext",
+    scheme: str = "hpp",
 ) -> SandhiResult:
     """Apply tone sandhi and segmental assimilation rules for `dialect`.
 

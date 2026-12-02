@@ -210,7 +210,7 @@ def _format_hps_diacritic(syl: Syllable, dialect_slug: str) -> str:
 
 def format_syllable(
     syl: Syllable,
-    scheme: str = "hps_ext",
+    scheme: str = "hpp",
     dialect: str = DEFAULT_DIALECT,
 ) -> str:
     """Format a `Syllable` into the requested transcription `scheme`."""
@@ -218,9 +218,9 @@ def format_syllable(
     dinfo: DialectInfo | None = get_dialect(dialect) if dialect else None
     slug = dinfo.slug if dinfo is not None else "meixian"
 
-    if canon == "hps_ext":
+    if canon == "hpp":
         return syl.hps_ext
-    if canon == "hps_diacritic":
+    if canon == "hpp_diacritic":
         return _format_hps_diacritic(syl, slug)
     if canon == "gd":
         return _format_gd(syl)
@@ -246,7 +246,7 @@ def format_syllable(
 
 def convert(
     text: str,
-    src: str = "hps_ext",
+    src: str = "hpp",
     dst: str = "ipa",
     dialect: str = DEFAULT_DIALECT,
     sep: str = " ",

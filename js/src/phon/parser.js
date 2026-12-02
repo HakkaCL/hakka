@@ -932,12 +932,12 @@ function resolveParseArguments(schemeOrOptions, dialect) {
   if (schemeOrOptions !== null && typeof schemeOrOptions === "object") {
     const options = schemeOrOptions;
     return {
-      scheme: options.scheme ?? "hps_ext",
+      scheme: options.scheme ?? "hpp",
       dialect: Object.hasOwn(options, "dialect") ? options.dialect : DEFAULT_DIALECT,
     };
   }
   return {
-    scheme: schemeOrOptions ?? "hps_ext",
+    scheme: schemeOrOptions ?? "hpp",
     dialect: dialect === undefined ? DEFAULT_DIALECT : dialect,
   };
 }
@@ -946,19 +946,19 @@ function resolveParseArguments(schemeOrOptions, dialect) {
  * Parse a single Hakka syllable from `scheme` into canonical IR.
  *
  * @param {string} text
- * @param {string} [scheme="hps_ext"]
+ * @param {string} [scheme="hpp"]
  * @param {string | null} [dialect="huiyang"]
  * @returns {object}
  */
-export function parseSyllable(text, scheme = "hps_ext", dialect = DEFAULT_DIALECT) {
+export function parseSyllable(text, scheme = "hpp", dialect = DEFAULT_DIALECT) {
   const resolved = resolveParseArguments(scheme, dialect);
   const canonicalScheme = normalizeScheme(resolved.scheme);
   const dialectInfo = resolved.dialect ? getDialect(resolved.dialect) : null;
 
-  if (canonicalScheme === "hps_ext") {
+  if (canonicalScheme === "hpp") {
     return parseHpsExt(text, dialectInfo);
   }
-  if (canonicalScheme === "hps_diacritic") {
+  if (canonicalScheme === "hpp_diacritic") {
     return parseHpsDiacritic(text, dialectInfo);
   }
   if (canonicalScheme === "ipa" || canonicalScheme === "ipa_value" || canonicalScheme === "ipa_chao") {
@@ -977,11 +977,11 @@ export function parseSyllable(text, scheme = "hps_ext", dialect = DEFAULT_DIALEC
  * Parse a whitespace- or hyphen-separated sequence of syllables.
  *
  * @param {string} text
- * @param {string} [scheme="hps_ext"]
+ * @param {string} [scheme="hpp"]
  * @param {string | null} [dialect="huiyang"]
  * @returns {object[]}
  */
-export function parseSyllables(text, scheme = "hps_ext", dialect = DEFAULT_DIALECT) {
+export function parseSyllables(text, scheme = "hpp", dialect = DEFAULT_DIALECT) {
   const resolved = resolveParseArguments(scheme, dialect);
   const tokens = String(text)
     .trim()

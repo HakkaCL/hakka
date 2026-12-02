@@ -107,6 +107,7 @@ def _cmd_sandhi(args: argparse.Namespace) -> int:
                 "dialect": res.dialect,
                 "profile": res.profile,
                 "output": formatted,
+                "hpp": res.hpp,
                 "hps_ext": res.hps_ext,
                 "changes": [asdict(c) for c in res.changes],
             }

@@ -31,29 +31,29 @@ import {
   applySandhi,
 } from "@hakkacl/hakka";
 
-const syllable = parseSyllable("ziim1", "hps_ext", "meixian");
+const syllable = parseSyllable("ziim1", "hpp", "meixian");
 syllable.onset;      // "z"
 syllable.nucleus;    // "ii"
 syllable.coda;       // "m"
 syllable.tone;       // "1"
 syllable.tone_value; // "44"
-syllable.hps_ext;    // "ziim1"
+syllable.hpp;    // "ziim1"
 
-convert("ziim1 ngin2", "hps_ext", "ipa", "meixian");
+convert("ziim1 ngin2", "hpp", "ipa", "meixian");
 // "tsəm1 ŋin2"
 
-convert("ziim1 ngin2", "hps_ext", "ipa_value", "meixian");
+convert("ziim1 ngin2", "hpp", "ipa_value", "meixian");
 // "tsəm⁴⁴ ŋin¹¹"
 
-formatSyllable(parseSyllable("tien1", "hps_ext", "huiyang"), "ipa", "huiyang");
+formatSyllable(parseSyllable("tien1", "hpp", "huiyang"), "ipa", "huiyang");
 // "tʰien1"
 ```
 
 Every parsing/formatting function also accepts an options object:
 
 ```js
-parseSyllable("ngin2", { scheme: "hps_ext", dialect: "huiyang" });
-convert("ngin2", { src: "hps_ext", dst: "ipa", dialect: "huiyang" });
+parseSyllable("ngin2", { scheme: "hpp", dialect: "huiyang" });
+convert("ngin2", { src: "hpp", dst: "ipa", dialect: "huiyang" });
 validateSyllable("ngin2", { dialect: "meixian" });
 ```
 
@@ -85,8 +85,8 @@ Tone values are available through `toneValueFor(toneClass)` and
 
 | Canonical name | Aliases | Description |
 | --- | --- | --- |
-| `hps_ext` | `hps`, `hps-ext`, `hakka_pinyin`, `pinyin` | Canonical Hakka Pinyin System Extended (H++) with tone classes 1–8 |
-| `hps_diacritic` | `hps_mark`, `hps-diacritic`, `diacritic` | H++ with tone diacritics |
+| `hpp` | `hakka_pinyin`, `pinyin` | Canonical Hakka Pinyin System Extended (H++) with tone classes 1–8 |
+| `hpp_diacritic` | `hps_mark`, `hps-diacritic`, `diacritic` | H++ with tone diacritics |
 | `ipa` | — | IPA segments with tone class |
 | `ipa_value` | `ipa-value`, `ipa_numeric` | IPA with superscript Chao tone values |
 | `ipa_chao` | `ipa-chao`, `chao` | IPA with Chao tone letters |
@@ -94,13 +94,13 @@ Tone values are available through `toneValueFor(toneClass)` and
 | `hkilang` | `hk`, `hk_assoc` | Hong Kong Indigenous Language Association romanization |
 
 ```js
-convert("ngit5 teu2 ngiet6 gong1 sia4", "hkilang", "hps_ext", "hk");
+convert("ngit5 teu2 ngiet6 gong1 sia4", "hkilang", "hpp", "hk");
 // "ngid7 teu2 ngied8 gong1 sia5"
 
-convert("id7 iu1 ia2 ien1 iung5 'iu1", "hps_ext", "hkilang", "hk");
+convert("id7 iu1 ia2 ien1 iung5 'iu1", "hpp", "hkilang", "hk");
 // "yit5 yiu1 ya2 yen1 yung4 iu1"
 
-convert("tʃæn1 kœŋ3", "ipa", "hps_ext", "huiyang");
+convert("tʃæn1 kœŋ3", "ipa", "hpp", "huiyang");
 // "zhaen1 goeng3"
 ```
 
@@ -111,14 +111,14 @@ convert("tʃæn1 kœŋ3", "ipa", "hps_ext", "huiyang");
 `reading_mark`, and `raw`, plus computed accessors:
 
 ```js
-const s = parseSyllable("hiunnh7", "hps_ext", "huiyang");
+const s = parseSyllable("hiunnh7", "hpp", "huiyang");
 s.final;                // "iunnh"
 s.base;                 // "hiunnh"
-s.hps_ext;              // "hiunnh7"
+s.hpp;              // "hiunnh7"
 s.is_checked;           // true
 s.is_syllabic_consonant; // false
 
-s.withTone("8", "5").hps_ext; // "hiunnh8"
+s.withTone("8", "5").hpp; // "hiunnh8"
 ```
 
 `parseSyllables("id7 ha5 siid8 fan5")` parses a whitespace- or hyphen-separated
@@ -127,18 +127,18 @@ sequence.
 ## Validation
 
 ```js
-const result = validateSyllable("ngin2", "hps_ext", "meixian");
+const result = validateSyllable("ngin2", "hpp", "meixian");
 result.valid;    // true
 result.errors;   // []
 result.warnings; // []
 
-validateSyllable("ged3", "hps_ext", "hk").warnings;
+validateSyllable("ged3", "hpp", "hk").warnings;
 // ["Checked coda -d paired with non-checked tone class 3"]
 
-validateSyllable("ngin6", "hps_ext", "meixian").warnings;
+validateSyllable("ngin6", "hpp", "meixian").warnings;
 // ["Tone class '6' is not in meixian's tone inventory (['1', '2', '3', '5', '7', '8'])"]
 
-validateSyllable("", "hps_ext", "meixian").valid;
+validateSyllable("", "hpp", "meixian").valid;
 // false
 ```
 
@@ -151,16 +151,16 @@ inventory mismatches and checked/open tone inconsistencies produce warnings.
 applySandhi("tian1 tan2", { dialect: "meixian", chars: "天壇" });
 // syllables[0].tone_value === "45"
 
-applySandhi("pag8 sied7 sied7 li3", { dialect: "wuhua", chars: "白雪雪哩" }).hps_ext;
+applySandhi("pag8 sied7 sied7 li3", { dialect: "wuhua", chars: "白雪雪哩" }).hpp;
 // "pag8 sied7 sied7 di1"
 
-applySandhi("hau3 shii3", "changting").hps_ext;
+applySandhi("hau3 shii3", "changting").hpp;
 // "hau2 shii3"
 
-applySandhi("san1 go1", "mcp:臺灣四縣腔").hps_ext;
+applySandhi("san1 go1", "mcp:臺灣四縣腔").hpp;
 // "san2 go1"
 
-applySandhi("hau3 siid8 fan5", "mcp:臺灣海陸腔").hps_ext;
+applySandhi("hau3 siid8 fan5", "mcp:臺灣海陸腔").hpp;
 // "hau6 siid7 fan5"
 ```
 
@@ -181,14 +181,14 @@ All other dialects, including the default `huiyang`, pass through unchanged.
 
 A `SandhiResult` contains `syllables`, `changes` (each with `index`, `char`,
 `before`, `after`, and `rule`), `dialect`, `profile`, and the space-joined
-`hps_ext` transcription.
+`hpp` transcription.
 
 ## API
 
 | Export | Description |
 | --- | --- |
 | `DEFAULT_DIALECT` | `"huiyang"` |
-| `DEFAULT_SCHEME` | `"hps_ext"` |
+| `DEFAULT_SCHEME` | `"hpp"` |
 | `CANONICAL_SCHEMES` | Canonical scheme names |
 | `getDialect(name?)` | Resolve a dialect record |
 | `listDialects(options?)` | List/filter dialect records |

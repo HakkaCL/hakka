@@ -8,7 +8,7 @@
 import { readFileSync } from "node:fs";
 
 export const DEFAULT_DIALECT = "huiyang";
-export const DEFAULT_SCHEME = "hps_ext";
+export const DEFAULT_SCHEME = "hpp";
 
 /** Error thrown when a dialect slug, name, or alias cannot be resolved. */
 export class UnknownDialectError extends Error {

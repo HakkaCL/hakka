@@ -84,6 +84,10 @@ function createResult(syllables, changes, dialect, profileName) {
     profile: profileName,
   };
   Object.defineProperties(result, {
+    hpp: {
+      enumerable: false,
+      get: () => result.syllables.map((syllable) => hpsExtOf(syllable)).join(" "),
+    },
     hps_ext: {
       enumerable: false,
       get: () => result.syllables.map((syllable) => hpsExtOf(syllable)).join(" "),
@@ -350,14 +354,14 @@ function resolveSandhiArguments(dialectOrOptions, extraOptions) {
  * @param {object} [options]
  * @param {string | string[]} [options.chars] Aligned Chinese characters.
  * @param {string} [options.profile="standard"] Rule profile.
- * @param {string} [options.scheme="hps_ext"] Input scheme for a string.
+ * @param {string} [options.scheme="hpp"] Input scheme for a string.
  * @returns {object}
  */
 export function applySandhi(syllables, dialectOrOptions = DEFAULT_DIALECT, options = {}) {
   const resolved = resolveSandhiArguments(dialectOrOptions, options);
   const dialectName = resolved.dialect ?? DEFAULT_DIALECT;
   const profileName = resolved.profile ?? "standard";
-  const scheme = resolved.scheme ?? "hps_ext";
+  const scheme = resolved.scheme ?? "hpp";
 
   const dialectInfo = getDialect(dialectName);
   const slug = dialectInfo.slug;

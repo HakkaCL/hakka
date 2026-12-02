@@ -5,8 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 CANONICAL_SCHEMES: tuple[str, ...] = (
-    "hps_ext",
-    "hps_diacritic",
+    "hpp",
+    "hpp_diacritic",
     "ipa",
     "ipa_value",
     "ipa_chao",
@@ -15,15 +15,17 @@ CANONICAL_SCHEMES: tuple[str, ...] = (
 )
 
 SCHEME_ALIASES: dict[str, str] = {
-    "hps_ext": "hps_ext",
-    "hps-ext": "hps_ext",
-    "hps": "hps_ext",
-    "hakka_pinyin": "hps_ext",
-    "pinyin": "hps_ext",
-    "hps_diacritic": "hps_diacritic",
-    "hps-diacritic": "hps_diacritic",
-    "hps_mark": "hps_diacritic",
-    "diacritic": "hps_diacritic",
+    "hpp": "hpp",
+    "hps_ext": "hpp",
+    "hps-ext": "hpp",
+    "hps": "hpp",
+    "hakka_pinyin": "hpp",
+    "pinyin": "hpp",
+    "hpp_diacritic": "hpp_diacritic",
+    "hps_diacritic": "hpp_diacritic",
+    "hps-diacritic": "hpp_diacritic",
+    "hps_mark": "hpp_diacritic",
+    "diacritic": "hpp_diacritic",
     "ipa": "ipa",
     "ipa_value": "ipa_value",
     "ipa-value": "ipa_value",

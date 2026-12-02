@@ -43,6 +43,7 @@ test("parse conformance: every phon_vectors.json parse vector", async (t) => {
       }
       assert.equal(syllable.raw, vector.input);
       assert.equal(syllable.toneValue, syllable.tone_value);
+      assert.equal(syllable.hpp, syllable.hps_ext);
       assert.equal(syllable.hpsExt, syllable.hps_ext);
     });
   }
@@ -67,7 +68,7 @@ test("sandhi conformance: every sandhi_vectors.json case", async (t) => {
         chars: vector.chars,
         profile: vector.profile,
       });
-      assert.equal(result.hps_ext, vector.expected_hps_ext);
+      assert.equal(result.hps_ext, vector.expected_hpp);
       assert.deepEqual(
         result.syllables.map((syllable) => syllable.tone_value),
         vector.expected_tone_values,
@@ -77,17 +78,18 @@ test("sandhi conformance: every sandhi_vectors.json case", async (t) => {
         vector.rules_applied,
       );
       assert.equal(result.dialect, getDialect(vector.dialect).slug);
-      assert.equal(result.hpsExt, vector.expected_hps_ext);
+      assert.equal(result.hpp, vector.expected_hpp);
+      assert.equal(result.hpsExt, vector.expected_hpp);
     });
   }
 });
 
 test("dialect registry: defaults, counts, tiers, and filters", () => {
   assert.equal(DEFAULT_DIALECT, "huiyang");
-  assert.equal(DEFAULT_SCHEME, "hps_ext");
+  assert.equal(DEFAULT_SCHEME, "hpp");
   assert.deepEqual(CANONICAL_SCHEMES, [
-    "hps_ext",
-    "hps_diacritic",
+    "hpp",
+    "hpp_diacritic",
     "ipa",
     "ipa_value",
     "ipa_chao",
@@ -155,21 +157,21 @@ test("dialect data is bundled byte-for-byte from the specification", () => {
 });
 
 test("validateSyllable: valid syllable, warnings, and invalid input", () => {
-  const good = validateSyllable("ngin2", "hps_ext", "meixian");
+  const good = validateSyllable("ngin2", "hpp", "meixian");
   assert.equal(good.valid, true);
   assert.equal(good.syllable.hps_ext, "ngin2");
   assert.deepEqual(good.errors, []);
   assert.deepEqual(good.warnings, []);
 
-  const checked = validateSyllable("ged3", "hps_ext", "hk");
+  const checked = validateSyllable("ged3", "hpp", "hk");
   assert.equal(checked.valid, true);
   assert.ok(checked.warnings.some((warning) => warning.includes("Checked coda")));
 
-  const inventory = validateSyllable("ngin6", "hps_ext", "meixian");
+  const inventory = validateSyllable("ngin6", "hpp", "meixian");
   assert.equal(inventory.valid, true);
   assert.ok(inventory.warnings.some((warning) => warning.includes("tone inventory")));
 
-  const invalid = validateSyllable("", "hps_ext", "meixian");
+  const invalid = validateSyllable("", "hpp", "meixian");
   assert.equal(invalid.valid, false);
   assert.equal(invalid.syllable, null);
   assert.ok(invalid.errors.length > 0);
@@ -180,7 +182,7 @@ test("validateSyllable: valid syllable, warnings, and invalid input", () => {
 });
 
 test("options-object API, formatting, round-trips, and immutability", () => {
-  const syllable = parseSyllable("ziim1", { scheme: "hps_ext", dialect: "meixian" });
+  const syllable = parseSyllable("ziim1", { scheme: "hpp", dialect: "meixian" });
   assert.equal(syllable.hps_ext, "ziim1");
   assert.equal(syllable.base, "ziim");
   assert.equal(syllable.final, "iim");
@@ -195,15 +197,15 @@ test("options-object API, formatting, round-trips, and immutability", () => {
   assert.equal(formatSyllable(syllable, { scheme: "ipa", dialect: "meixian" }), "tsəm1");
 
   assert.equal(
-    convert("ziim1 ngin2", { src: "hps_ext", dst: "ipa", dialect: "meixian" }),
+    convert("ziim1 ngin2", { src: "hpp", dst: "ipa", dialect: "meixian" }),
     "tsəm1 ŋin2",
   );
   assert.equal(
-    convert("ziim1 ngin2", { from: "hps_ext", to: "ipa", dialect: "meixian", sep: "-" }),
+    convert("ziim1 ngin2", { from: "hpp", to: "ipa", dialect: "meixian", sep: "-" }),
     "tsəm1-ŋin2",
   );
 
-  const validated = validateSyllable("ngin2", { scheme: "hps_ext", dialect: "meixian" });
+  const validated = validateSyllable("ngin2", { scheme: "hpp", dialect: "meixian" });
   assert.equal(validated.valid, true);
 
   const sandhi = applySandhi("tian1 tan2", {
@@ -217,7 +219,7 @@ test("options-object API, formatting, round-trips, and immutability", () => {
   const sandhiPositional = applySandhi("tian1 tan2", "meixian", { chars: "天壇" });
   assert.equal(sandhiPositional.hps_ext, sandhi.hps_ext);
 
-  assert.equal(parseSyllables("id7 ha5 siid8 fan5", "hps_ext", "meixian").length, 4);
+  assert.equal(parseSyllables("id7 ha5 siid8 fan5", "hpp", "meixian").length, 4);
   assert.equal(parseSyllables("id7-ha5", { dialect: "meixian" }).length, 2);
 });
 
@@ -241,18 +243,28 @@ test("sandhi registry and profiles", () => {
   assert.deepEqual(dabu.changes, []);
 });
 
+test("legacy scheme aliases remain accepted", () => {
+  for (const scheme of ["hps_ext", "hps-ext", "hps"]) {
+    assert.equal(parseSyllable("ngin2", scheme).hpp, "ngin2");
+  }
+  assert.equal(
+    convert("ngaiˇ he hagˋ gaˊ nginˇ", "hps_diacritic", "hpp", "sixian"),
+    "ngai2 he5 hag7 ga1 ngin2",
+  );
+});
+
 test("error handling: unknown schemes, dialects, profiles, and empty tokens", () => {
   assert.throws(
     () => parseSyllable("ngin2", "nonexistent"),
     /Unknown phonetic scheme/,
   );
   assert.throws(
-    () => parseSyllable("ngin2", "hps_ext", "definitely-not-a-dialect"),
+    () => parseSyllable("ngin2", "hpp", "definitely-not-a-dialect"),
     /Unknown Hakka dialect/,
   );
   assert.throws(() => parseSyllable(""), /Empty syllable token/);
   assert.throws(
-    () => convert("ngin2", "hps_ext", "nonexistent"),
+    () => convert("ngin2", "hpp", "nonexistent"),
     /Unknown phonetic scheme/,
   );
   assert.throws(
@@ -261,7 +273,7 @@ test("error handling: unknown schemes, dialects, profiles, and empty tokens", ()
   );
   assert.throws(() => getDialect("unknown-dialect-xyz"), /Unknown Hakka dialect/);
   assert.throws(
-    () => validateSyllable("ngin2", "hps_ext", "unknown-dialect-xyz"),
+    () => validateSyllable("ngin2", "hpp", "unknown-dialect-xyz"),
     /Unknown Hakka dialect/,
   );
 });

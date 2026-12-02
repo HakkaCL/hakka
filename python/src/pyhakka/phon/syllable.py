@@ -119,9 +119,14 @@ class Syllable:
         return f"{self.onset}{self.final}"
 
     @property
-    def hps_ext(self) -> str:
+    def hpp(self) -> str:
         """Canonical H++ spelling with tone class number."""
         return f"{self.base}{self.tone}"
+
+    @property
+    def hps_ext(self) -> str:
+        """Backward-compatible alias for `hpp`."""
+        return self.hpp
 
     @property
     def is_checked(self) -> bool:
@@ -161,4 +166,4 @@ class Syllable:
         return replace(self, onset=onset)
 
     def __str__(self) -> str:
-        return self.hps_ext
+        return self.hpp

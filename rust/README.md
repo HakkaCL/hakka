@@ -26,25 +26,25 @@ hakka = "0.1"
 use hakka::{convert, parse_syllable, validate_syllable};
 
 fn main() -> Result<(), hakka::HakkaError> {
-    let syllable = parse_syllable("ngin2", "hps_ext", "huiyang")?;
+    let syllable = parse_syllable("ngin2", "hpp", "huiyang")?;
     assert_eq!(syllable.onset, "ng");
     assert_eq!(syllable.nucleus, "i");
     assert_eq!(syllable.coda, "n");
     assert_eq!(syllable.tone, "2");
     assert_eq!(syllable.tone_value, "11");
-    assert_eq!(syllable.hps_ext(), "ngin2");
+    assert_eq!(syllable.hpp(), "ngin2");
 
-    let ipa = convert("tien1 ngin2 eu1", "hps_ext", "ipa", "huiyang")?;
+    let ipa = convert("tien1 ngin2 eu1", "hpp", "ipa", "huiyang")?;
     assert_eq!(ipa, "tʰien1 ŋin2 eu1");
 
-    let checked = validate_syllable("ngin2", "hps_ext", Some("meixian"));
+    let checked = validate_syllable("ngin2", "hpp", Some("meixian"));
     assert!(checked.valid);
 
     Ok(())
 }
 ```
 
-`DEFAULT_DIALECT` is `"huiyang"` and `DEFAULT_SCHEME` is `"hps_ext"`.
+`DEFAULT_DIALECT` is `"huiyang"` and `DEFAULT_SCHEME` is `"hpp"`.
 
 ## Supported schemes
 
@@ -54,8 +54,8 @@ fn main() -> Result<(), hakka::HakkaError> {
 
 | Canonical | Common aliases | Example |
 |---|---|---|
-| `hps_ext` | `hps`, `hps-ext`, `hakka_pinyin`, `pinyin` | `ngin2` |
-| `hps_diacritic` | `hps-diacritic`, `hps_mark`, `diacritic` | `nginˇ` |
+| `hpp` | `hakka_pinyin`, `pinyin` | `ngin2` |
+| `hpp_diacritic` | `hps-diacritic`, `hps_mark`, `diacritic` | `nginˇ` |
 | `ipa` | `ipa` | `ŋin2` |
 | `ipa_value` | `ipa-value`, `ipa_numeric` | `ŋin¹¹` |
 | `ipa_chao` | `ipa-chao`, `chao` | `ŋin˩˩` |
@@ -69,10 +69,10 @@ series, vowel qualities, and tone values:
 use hakka::convert;
 
 fn main() -> Result<(), hakka::HakkaError> {
-    assert_eq!(convert("ziim1 ngin2", "hps_ext", "ipa", "meixian")?, "tsəm1 ŋin2");
-    assert_eq!(convert("ziim1 ngin2", "hps_ext", "gd", "meixian")?, "zem1 ngin2");
-    assert_eq!(convert("zhii1", "hps_ext", "ipa", "xingning")?, "tʂʅ1");
-    assert_eq!(convert("gung1 xe1 v3", "hps_ext", "ipa", "dabu-baihou")?, "koŋ1 çe1 v̩3");
+    assert_eq!(convert("ziim1 ngin2", "hpp", "ipa", "meixian")?, "tsəm1 ŋin2");
+    assert_eq!(convert("ziim1 ngin2", "hpp", "gd", "meixian")?, "zem1 ngin2");
+    assert_eq!(convert("zhii1", "hpp", "ipa", "xingning")?, "tʂʅ1");
+    assert_eq!(convert("gung1 xe1 v3", "hpp", "ipa", "dabu-baihou")?, "koŋ1 çe1 v̩3");
     Ok(())
 }
 ```
@@ -97,7 +97,7 @@ an already-parsed `Syllable`.
 | `reading_mark` | `-`, `=`, `+`, `*`, `@`, `?` |
 | `raw` | original input token |
 
-Methods include `final_form()`, `base()`, `hps_ext()`, `is_checked()`,
+Methods include `final_form()`, `base()`, `hpp()`, `is_checked()`,
 `is_nasal_coda()`, `is_syllabic_consonant()`, `with_tone()`,
 `with_tone_value()`, and `with_onset()`. `Display` renders the canonical
 H++ spelling.
@@ -137,16 +137,16 @@ input:
 use hakka::validate_syllable;
 
 fn main() {
-    let ok = validate_syllable("ngin2", "hps_ext", Some("meixian"));
+    let ok = validate_syllable("ngin2", "hpp", Some("meixian"));
     assert!(ok.valid);
     assert!(ok.errors.is_empty());
     assert!(ok.warnings.is_empty());
 
-    let warning = validate_syllable("ged3", "hps_ext", Some("hk"));
+    let warning = validate_syllable("ged3", "hpp", Some("hk"));
     assert!(warning.valid);
     assert!(warning.warnings.iter().any(|w| w.contains("Checked coda")));
 
-    let bad = validate_syllable("", "hps_ext", Some("meixian"));
+    let bad = validate_syllable("", "hpp", Some("meixian"));
     assert!(!bad.valid);
     assert!(bad.syllable.is_none());
 }
@@ -171,10 +171,10 @@ fn main() -> Result<(), hakka::HakkaError> {
         "meixian",
         Some("天壇"),
         "standard",
-        "hps_ext",
+        "hpp",
     )?;
 
-    assert_eq!(result.hps_ext(), "tian1 tan2");
+    assert_eq!(result.hpp(), "tian1 tan2");
     assert_eq!(result.syllables[0].tone_value, "45");
     assert_eq!(result.syllables[1].tone_value, "11");
     assert_eq!(result.changes[0].rule, "meixian:yinping_44_to_45_before_low_onset");
@@ -184,9 +184,9 @@ fn main() -> Result<(), hakka::HakkaError> {
         "wuhua",
         Some("白雪雪哩"),
         "standard",
-        "hps_ext",
+        "hpp",
     )?;
-    assert_eq!(wuhua.hps_ext(), "pag8 sied7 sied7 di1");
+    assert_eq!(wuhua.hpp(), "pag8 sied7 sied7 di1");
     Ok(())
 }
 ```
@@ -215,7 +215,7 @@ Additional entry points:
 
 Each `SandhiChange` records the syllable index, aligned character, before/after
 forms, and the rule identifier(s) that fired. `SandhiResult` exposes the output
-syllables, changes, canonical dialect slug, profile, and `hps_ext()` rendering.
+syllables, changes, canonical dialect slug, profile, and `hpp()` rendering.
 
 ## Errors
 

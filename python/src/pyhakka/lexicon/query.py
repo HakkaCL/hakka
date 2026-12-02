@@ -29,6 +29,10 @@ class CharReading:
     source: str | None = None
     note: str | None = None
 
+    @property
+    def hpp(self) -> str:
+        return self.hps_ext
+
 
 @dataclass(frozen=True)
 class WordReading:
@@ -44,6 +48,10 @@ class WordReading:
     source: str | None = None
     note: str | None = None
 
+    @property
+    def hpp(self) -> str:
+        return self.hps_ext
+
 
 def _build_char_reading(
     row: Any,
@@ -57,7 +65,7 @@ def _build_char_reading(
     syl = None
     if raw_hps:
         try:
-            syl = parse_syllable(raw_hps, scheme="hps_ext", dialect=dinfo.slug)
+            syl = parse_syllable(raw_hps, scheme="hpp", dialect=dinfo.slug)
         except ValueError:
             syl = None
     if syl is None:
@@ -72,7 +80,7 @@ def _build_char_reading(
         dinfo.tone_value_for(tone) if tone else ""
     )
 
-    if canon_scheme == "hps_ext":
+    if canon_scheme == "hpp":
         pron = hps_ext
     elif canon_scheme == "ipa":
         pron = raw_ipa
@@ -97,12 +105,12 @@ def _build_char_reading(
 
 
 def _format_word_pron(hps_ext: str, ipa: str, dinfo: DialectInfo, canon_scheme: str) -> str:
-    if canon_scheme == "hps_ext":
+    if canon_scheme == "hpp":
         return hps_ext
     if canon_scheme == "ipa":
         return ipa
     try:
-        syls = parse_syllables(hps_ext, scheme="hps_ext", dialect=dinfo.slug)
+        syls = parse_syllables(hps_ext, scheme="hpp", dialect=dinfo.slug)
         return " ".join(format_syllable(s, scheme=canon_scheme, dialect=dinfo.slug) for s in syls)
     except ValueError:
         return hps_ext
@@ -111,7 +119,7 @@ def _format_word_pron(hps_ext: str, ipa: str, dinfo: DialectInfo, canon_scheme: 
 def lookup_char(
     char: str,
     dialect: str = DEFAULT_DIALECT,
-    scheme: str = "hps_ext",
+    scheme: str = "hpp",
 ) -> list[CharReading]:
     """Look up all readings of a single Chinese character in `dialect`.
 
@@ -155,7 +163,7 @@ def lookup_char(
 def lookup_word(
     word: str,
     dialect: str = DEFAULT_DIALECT,
-    scheme: str = "hps_ext",
+    scheme: str = "hpp",
 ) -> list[WordReading]:
     """Look up a multi-character word/idiom in `dialect`'s curated word table.
 
@@ -222,7 +230,7 @@ def lookup_word(
 def search_by_pron(
     pron: str,
     dialect: str = DEFAULT_DIALECT,
-    scheme: str = "hps_ext",
+    scheme: str = "hpp",
     scope: str = "char",
     limit: int = 100,
 ) -> list[CharReading] | list[WordReading]:
@@ -326,7 +334,7 @@ def compare_dialects(
     dialects: Sequence[str] | None = None,
     *,
     tier: str = "core",
-    scheme: str = "hps_ext",
+    scheme: str = "hpp",
 ) -> dict[str, list[CharReading]]:
     """Compare readings of `char` across multiple Hakka varieties.
 

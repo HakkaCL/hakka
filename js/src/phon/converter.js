@@ -262,12 +262,12 @@ function resolveFormatArguments(schemeOrOptions, dialect) {
   if (schemeOrOptions !== null && typeof schemeOrOptions === "object") {
     const options = schemeOrOptions;
     return {
-      scheme: options.scheme ?? "hps_ext",
+      scheme: options.scheme ?? "hpp",
       dialect: Object.hasOwn(options, "dialect") ? options.dialect : DEFAULT_DIALECT,
     };
   }
   return {
-    scheme: schemeOrOptions ?? "hps_ext",
+    scheme: schemeOrOptions ?? "hpp",
     dialect: dialect === undefined ? DEFAULT_DIALECT : dialect,
   };
 }
@@ -276,11 +276,11 @@ function resolveFormatArguments(schemeOrOptions, dialect) {
  * Format a syllable into the requested transcription scheme.
  *
  * @param {object} syllable
- * @param {string} [scheme="hps_ext"]
+ * @param {string} [scheme="hpp"]
  * @param {string | null} [dialect="huiyang"]
  * @returns {string}
  */
-export function formatSyllable(syllable, scheme = "hps_ext", dialect = DEFAULT_DIALECT) {
+export function formatSyllable(syllable, scheme = "hpp", dialect = DEFAULT_DIALECT) {
   const resolved = resolveFormatArguments(scheme, dialect);
   const canonicalScheme = normalizeScheme(resolved.scheme);
   const dialectInfo = resolved.dialect ? getDialect(resolved.dialect) : null;
@@ -288,10 +288,10 @@ export function formatSyllable(syllable, scheme = "hps_ext", dialect = DEFAULT_D
 
   const normalized = createSyllable(syllableFields(syllable));
 
-  if (canonicalScheme === "hps_ext") {
+  if (canonicalScheme === "hpp") {
     return hpsExtOf(normalized);
   }
-  if (canonicalScheme === "hps_diacritic") {
+  if (canonicalScheme === "hpp_diacritic") {
     return formatHpsDiacritic(normalized, slug);
   }
   if (canonicalScheme === "gd") {
@@ -332,14 +332,14 @@ function resolveConvertArguments(srcOrOptions, dst, dialect, sep) {
   if (srcOrOptions !== null && typeof srcOrOptions === "object") {
     const options = srcOrOptions;
     return {
-      src: options.src ?? options.from ?? "hps_ext",
+      src: options.src ?? options.from ?? "hpp",
       dst: options.dst ?? options.to ?? "ipa",
       dialect: Object.hasOwn(options, "dialect") ? options.dialect : DEFAULT_DIALECT,
       sep: options.sep ?? " ",
     };
   }
   return {
-    src: srcOrOptions ?? "hps_ext",
+    src: srcOrOptions ?? "hpp",
     dst: dst ?? "ipa",
     dialect: dialect === undefined ? DEFAULT_DIALECT : dialect,
     sep: sep ?? " ",
@@ -350,13 +350,13 @@ function resolveConvertArguments(srcOrOptions, dst, dialect, sep) {
  * Convert a whitespace-separated Hakka transcription between schemes.
  *
  * @param {string} text
- * @param {string} [src="hps_ext"]
+ * @param {string} [src="hpp"]
  * @param {string} [dst="ipa"]
  * @param {string | null} [dialect="huiyang"]
  * @param {string} [sep=" "]
  * @returns {string}
  */
-export function convert(text, src = "hps_ext", dst = "ipa", dialect = DEFAULT_DIALECT, sep = " ") {
+export function convert(text, src = "hpp", dst = "ipa", dialect = DEFAULT_DIALECT, sep = " ") {
   const resolved = resolveConvertArguments(src, dst, dialect, sep);
   const syllables = parseSyllables(text, resolved.src, resolved.dialect);
   return syllables

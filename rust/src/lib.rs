@@ -7,10 +7,10 @@
 //! ```
 //! use hakka::{convert, parse_syllable};
 //!
-//! let syllable = parse_syllable("ngin2", "hps_ext", "huiyang").unwrap();
+//! let syllable = parse_syllable("ngin2", "hpp", "huiyang").unwrap();
 //! assert_eq!(syllable.onset, "ng");
 //! assert_eq!(syllable.tone_value, "11");
-//! assert_eq!(convert("tien1 ngin2", "hps_ext", "ipa", "huiyang").unwrap(), "tʰien1 ŋin2");
+//! assert_eq!(convert("tien1 ngin2", "hpp", "ipa", "huiyang").unwrap(), "tʰien1 ŋin2");
 //! ```
 
 /// Dialect registry and metadata.
@@ -24,8 +24,8 @@ pub mod sandhi;
 
 /// Default dialect slug (`"huiyang"`).
 pub use dialects::DEFAULT_DIALECT;
-/// Default phonetic scheme (`"hps_ext"`).
-pub const DEFAULT_SCHEME: &str = "hps_ext";
+/// Default phonetic scheme (`"hpp"`).
+pub const DEFAULT_SCHEME: &str = "hpp";
 
 pub use dialects::{
     alias_count, get_dialect, list_dialects, list_dialects_filtered, DialectInfo, ToneSpec,

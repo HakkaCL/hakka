@@ -256,8 +256,8 @@ pub fn format_syllable(syl: &Syllable, scheme: &str, dialect: &str) -> Result<St
         .unwrap_or("meixian");
 
     match canonical {
-        "hps_ext" => Ok(syl.hps_ext()),
-        "hps_diacritic" => Ok(format_hps_diacritic(syl, slug)),
+        "hpp" => Ok(syl.hps_ext()),
+        "hpp_diacritic" => Ok(format_hps_diacritic(syl, slug)),
         "gd" => Ok(format_gd(syl)),
         "hkilang" => Ok(format_hkilang(syl)),
         "ipa" => {

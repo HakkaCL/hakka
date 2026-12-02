@@ -36,7 +36,7 @@ cargo add hakka
 
 ## 核心能力
 
-- **多方案記音解析與無損互轉（`phon`）**：以**擴展客家語拼音方案**（簡稱**擴展客拼**，H++；scheme：`hps_ext`）為標準中間層，支援與國際音標（`ipa` / `ipa_value` / `ipa_chao`）、聲調符號版（`hps_diacritic`）、廣東客家話拼音（`gd`）、香港本土語言保育協會羅馬字（`hkilang`）之間精確互轉與聲韻調切分。規範詳見 [docs/hpp-spec.md](docs/hpp-spec.md)。
+- **多方案記音解析與無損互轉（`phon`）**：以**擴展客家語拼音方案**（簡稱**擴展客拼**，H++；scheme：`hpp`）為標準中間層，支援與國際音標（`ipa` / `ipa_value` / `ipa_chao`）、聲調符號版（`hpp_diacritic`）、廣東客家話拼音（`gd`）、香港本土語言保育協會羅馬字（`hkilang`）之間精確互轉與聲韻調切分。規範詳見 [docs/hpp-spec.md](docs/hpp-spec.md)。
 - **229 個客家方言點覆蓋（`dialects` / `lexicon`）**：
   - **1 個標準腔調（預設）**：`huiyang`（標準惠陽腔，六調 `44/11/31/53/1/5`，11,855 字／26,348 詞）；
   - **10 個實地精校主力腔調（`tier="core"`）**：梅縣、長汀、興寧、五華、大埔百侯、惠陽淡水、惠陽 1987、惠東大嶺、深圳寶安、香港新界（源自 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) 64,855 字條 ＋ [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) 120,189 詞條）；
@@ -53,9 +53,9 @@ cargo add hakka
 ```python
 import pyhakka
 
-# 預設腔調：標準惠陽腔（huiyang），預設方案：hps_ext
-pyhakka.convert("tien1 ngin2 eu1", src="hps_ext", dst="ipa_value")  # 'tʰien⁴⁴ ŋin¹¹ eu⁴⁴'
-pyhakka.convert("ziim1 ngin2", src="hps_ext", dst="ipa", dialect="meixian")  # 'tsəm1 ŋin2'
+# 預設腔調：標準惠陽腔（huiyang），預設方案：hpp
+pyhakka.convert("tien1 ngin2 eu1", src="hpp", dst="ipa_value")  # 'tʰien⁴⁴ ŋin¹¹ eu⁴⁴'
+pyhakka.convert("ziim1 ngin2", src="hpp", dst="ipa", dialect="meixian")  # 'tsəm1 ŋin2'
 
 # 查字、查詞與跨點對比（簡繁皆可）
 pyhakka.lookup_char("食")                                 # 惠陽標準：sid8 [sit5]
@@ -64,7 +64,7 @@ pyhakka.compare_dialects("魚", dialects=["huiyang", "meixian", "changting", "si
 
 # 連讀變調
 res = pyhakka.apply_sandhi("pag8 sied7 sied7 li3", dialect="wuhua", chars="白雪雪哩")
-# res.hps_ext -> 'pag8 sied7 sied7 di1'
+# res.hpp -> 'pag8 sied7 sied7 di1'
 ```
 
 ### JavaScript / TypeScript (`@hakkacl/hakka`)
@@ -72,9 +72,9 @@ res = pyhakka.apply_sandhi("pag8 sied7 sied7 li3", dialect="wuhua", chars="白�
 ```js
 import { convert, parseSyllable, applySandhi, getDialect } from "@hakkacl/hakka";
 
-convert("tien1 ngin2 eu1", { src: "hps_ext", dst: "ipa_value" }); // 'tʰien⁴⁴ ŋin¹¹ eu⁴⁴'
+convert("tien1 ngin2 eu1", { src: "hpp", dst: "ipa_value" }); // 'tʰien⁴⁴ ŋin¹¹ eu⁴⁴'
 parseSyllable("ziim1", { dialect: "meixian" });
-applySandhi("hau3 shii3", { dialect: "changting" }).hpsExt;       // 'hau2 shii3'
+applySandhi("hau3 shii3", { dialect: "changting" }).hpp;       // 'hau2 shii3'
 getDialect("惠陽");
 ```
 
@@ -83,8 +83,8 @@ getDialect("惠陽");
 ```rust
 use hakka::{apply_sandhi, convert, get_dialect};
 
-let ipa = convert("tien1 ngin2 eu1", "hps_ext", "ipa_value", "huiyang").unwrap();
-let res = apply_sandhi("hau3 shii3", "changting", None, "standard", "hps_ext").unwrap();
+let ipa = convert("tien1 ngin2 eu1", "hpp", "ipa_value", "huiyang").unwrap();
+let res = apply_sandhi("hau3 shii3", "changting", None, "standard", "hpp").unwrap();
 let d = get_dialect("huiyang").unwrap();
 ```
 

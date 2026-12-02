@@ -17,13 +17,13 @@ struct ParseCase {
     nasalized: bool,
     tone: &'static str,
     tone_value: &'static str,
-    hps_ext: &'static str,
+    hpp: &'static str,
 }
 
 const PARSE_CASES: &[ParseCase] = &[
     ParseCase {
         input: "ziim1",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "meixian",
         onset: "z",
         medial: "",
@@ -32,11 +32,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "1",
         tone_value: "44",
-        hps_ext: "ziim1",
+        hpp: "ziim1",
     },
     ParseCase {
         input: "tien1",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "t",
         medial: "i",
@@ -45,11 +45,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "1",
         tone_value: "44",
-        hps_ext: "tien1",
+        hpp: "tien1",
     },
     ParseCase {
         input: "ngin2",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "ng",
         medial: "",
@@ -58,11 +58,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "2",
         tone_value: "11",
-        hps_ext: "ngin2",
+        hpp: "ngin2",
     },
     ParseCase {
         input: "eu1",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "",
         medial: "",
@@ -71,11 +71,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "1",
         tone_value: "44",
-        hps_ext: "eu1",
+        hpp: "eu1",
     },
     ParseCase {
         input: "m2",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "meixian",
         onset: "",
         medial: "",
@@ -84,11 +84,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "2",
         tone_value: "11",
-        hps_ext: "m2",
+        hpp: "m2",
     },
     ParseCase {
         input: "ng3",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "",
         medial: "",
@@ -97,11 +97,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "3",
         tone_value: "31",
-        hps_ext: "ng3",
+        hpp: "ng3",
     },
     ParseCase {
         input: "v3",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "dabu-baihou",
         onset: "",
         medial: "",
@@ -110,11 +110,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "3",
         tone_value: "31",
-        hps_ext: "v3",
+        hpp: "v3",
     },
     ParseCase {
         input: "tiann1",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "t",
         medial: "i",
@@ -123,11 +123,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: true,
         tone: "1",
         tone_value: "44",
-        hps_ext: "tiann1",
+        hpp: "tiann1",
     },
     ParseCase {
         input: "hiunnh7",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "h",
         medial: "i",
@@ -136,11 +136,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: true,
         tone: "7",
         tone_value: "1",
-        hps_ext: "hiunnh7",
+        hpp: "hiunnh7",
     },
     ParseCase {
         input: "jih7",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "j",
         medial: "",
@@ -149,11 +149,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "7",
         tone_value: "1",
-        hps_ext: "jih7",
+        hpp: "jih7",
     },
     ParseCase {
         input: "slam1",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "sl",
         medial: "",
@@ -162,11 +162,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "1",
         tone_value: "44",
-        hps_ext: "slam1",
+        hpp: "slam1",
     },
     ParseCase {
         input: "ra2",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "r",
         medial: "",
@@ -175,11 +175,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "2",
         tone_value: "11",
-        hps_ext: "ra2",
+        hpp: "ra2",
     },
     ParseCase {
         input: "'iu1",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "hongkong-newterritories",
         onset: "'",
         medial: "i",
@@ -188,11 +188,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "1",
         tone_value: "",
-        hps_ext: "'iu1",
+        hpp: "'iu1",
     },
     ParseCase {
         input: "id7",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "",
         medial: "",
@@ -201,11 +201,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "7",
         tone_value: "1",
-        hps_ext: "id7",
+        hpp: "id7",
     },
     ParseCase {
         input: "zhye3",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "zh",
         medial: "y",
@@ -214,11 +214,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "3",
         tone_value: "31",
-        hps_ext: "zhye3",
+        hpp: "zhye3",
     },
     ParseCase {
         input: "jyn1",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "j",
         medial: "",
@@ -227,11 +227,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "1",
         tone_value: "44",
-        hps_ext: "jyn1",
+        hpp: "jyn1",
     },
     ParseCase {
         input: "zhaen1",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "zh",
         medial: "",
@@ -240,11 +240,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "1",
         tone_value: "44",
-        hps_ext: "zhaen1",
+        hpp: "zhaen1",
     },
     ParseCase {
         input: "goeng3",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "g",
         medial: "",
@@ -253,11 +253,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "3",
         tone_value: "31",
-        hps_ext: "goeng3",
+        hpp: "goeng3",
     },
     ParseCase {
         input: "gha2",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "huiyang",
         onset: "gh",
         medial: "",
@@ -266,11 +266,11 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "2",
         tone_value: "11",
-        hps_ext: "gha2",
+        hpp: "gha2",
     },
     ParseCase {
         input: "njin2",
-        scheme: "hps_ext",
+        scheme: "hpp",
         dialect: "mcp:1860新安",
         onset: "nj",
         medial: "",
@@ -279,7 +279,7 @@ const PARSE_CASES: &[ParseCase] = &[
         nasalized: false,
         tone: "2",
         tone_value: "",
-        hps_ext: "njin2",
+        hpp: "njin2",
     },
 ];
 
@@ -305,9 +305,9 @@ fn phon_parse_vectors_all_match() {
             case.input
         );
         assert_eq!(
-            syllable.hps_ext(),
-            case.hps_ext,
-            "hps_ext for {}",
+            syllable.hpp(),
+            case.hpp,
+            "hpp for {}",
             case.input
         );
     }
@@ -324,49 +324,49 @@ struct ConvertCase {
 const CONVERT_CASES: &[ConvertCase] = &[
     ConvertCase {
         input: "tien1 ngin2 eu1",
-        src: "hps_ext",
+        src: "hpp",
         dst: "ipa",
         dialect: "huiyang",
         expected: "tʰien1 ŋin2 eu1",
     },
     ConvertCase {
         input: "tien1 ngin2 eu1",
-        src: "hps_ext",
+        src: "hpp",
         dst: "ipa_value",
         dialect: "huiyang",
         expected: "tʰien⁴⁴ ŋin¹¹ eu⁴⁴",
     },
     ConvertCase {
         input: "tien1 ngin2 eu1",
-        src: "hps_ext",
+        src: "hpp",
         dst: "ipa_chao",
         dialect: "huiyang",
         expected: "tʰien˦˦ ŋin˩˩ eu˦˦",
     },
     ConvertCase {
         input: "ziim1 ngin2",
-        src: "hps_ext",
+        src: "hpp",
         dst: "ipa",
         dialect: "meixian",
         expected: "tsəm1 ŋin2",
     },
     ConvertCase {
         input: "ziim1 ngin2",
-        src: "hps_ext",
+        src: "hpp",
         dst: "ipa_value",
         dialect: "meixian",
         expected: "tsəm⁴⁴ ŋin¹¹",
     },
     ConvertCase {
         input: "ziim1 ngin2",
-        src: "hps_ext",
+        src: "hpp",
         dst: "ipa_chao",
         dialect: "meixian",
         expected: "tsəm˦˦ ŋin˩˩",
     },
     ConvertCase {
         input: "ziim1 ngin2",
-        src: "hps_ext",
+        src: "hpp",
         dst: "gd",
         dialect: "meixian",
         expected: "zem1 ngin2",
@@ -374,20 +374,20 @@ const CONVERT_CASES: &[ConvertCase] = &[
     ConvertCase {
         input: "zem1 ngin2",
         src: "gd",
-        dst: "hps_ext",
+        dst: "hpp",
         dialect: "meixian",
         expected: "ziim1 ngin2",
     },
     ConvertCase {
         input: "ngit5 teu2 ngiet6 gong1 sia4",
         src: "hkilang",
-        dst: "hps_ext",
+        dst: "hpp",
         dialect: "hongkong-newterritories",
         expected: "ngid7 teu2 ngied8 gong1 sia5",
     },
     ConvertCase {
         input: "ngid7 teu2 ngied8 gong1 sia5",
-        src: "hps_ext",
+        src: "hpp",
         dst: "hkilang",
         dialect: "hongkong-newterritories",
         expected: "ngit5 teu2 ngiet6 gong1 sia4",
@@ -395,41 +395,41 @@ const CONVERT_CASES: &[ConvertCase] = &[
     ConvertCase {
         input: "yid5 yiu1 ya2 yen1 yung4 iu1",
         src: "hkilang",
-        dst: "hps_ext",
+        dst: "hpp",
         dialect: "hongkong-newterritories",
         expected: "id7 iu1 ia2 ien1 iung5 'iu1",
     },
     ConvertCase {
         input: "id7 iu1 ia2 ien1 iung5 'iu1",
-        src: "hps_ext",
+        src: "hpp",
         dst: "hkilang",
         dialect: "hongkong-newterritories",
         expected: "yit5 yiu1 ya2 yen1 yung4 iu1",
     },
     ConvertCase {
         input: "o1 oo1 chii2 leu2",
-        src: "hps_ext",
+        src: "hpp",
         dst: "ipa",
         dialect: "changting",
         expected: "o1 ɔ1 tʃʰɨ2 ləɯ2",
     },
     ConvertCase {
         input: "zhii1",
-        src: "hps_ext",
+        src: "hpp",
         dst: "ipa",
         dialect: "xingning",
         expected: "tʂʅ1",
     },
     ConvertCase {
         input: "gung1 xe1 v3",
-        src: "hps_ext",
+        src: "hpp",
         dst: "ipa",
         dialect: "dabu-baihou",
         expected: "koŋ1 çe1 v̩3",
     },
     ConvertCase {
         input: "zhu1",
-        src: "hps_ext",
+        src: "hpp",
         dst: "ipa",
         dialect: "wuhua",
         expected: "tʃu1",
@@ -437,35 +437,35 @@ const CONVERT_CASES: &[ConvertCase] = &[
     ConvertCase {
         input: "tɕiʔ7 ɬam1 tʃye3 ʝa2 ʔiu1 hiũʔ7 ɣa2 tɕyn1",
         src: "ipa",
-        dst: "hps_ext",
+        dst: "hpp",
         dialect: "huiyang",
         expected: "jih7 slam1 zhye3 ra2 'iu1 hiunnh7 gha2 jyn1",
     },
     ConvertCase {
         input: "jih7 slam1 zhye3 ra2 'iu1 hiunnh7 gha2 jyn1",
-        src: "hps_ext",
+        src: "hpp",
         dst: "ipa",
         dialect: "huiyang",
         expected: "tɕiʔ7 ɬam1 tʃye3 ʝa2 ʔiu1 hiũʔ7 ɣa2 tɕyn1",
     },
     ConvertCase {
         input: "ngai2 he5 hag7 ga1 ngin2",
-        src: "hps_ext",
-        dst: "hps_diacritic",
+        src: "hpp",
+        dst: "hpp_diacritic",
         dialect: "mcp:臺灣四縣腔",
         expected: "ngaiˇ he hagˋ gaˊ nginˇ",
     },
     ConvertCase {
         input: "ngaiˇ he hagˋ gaˊ nginˇ",
-        src: "hps_diacritic",
-        dst: "hps_ext",
+        src: "hpp_diacritic",
+        dst: "hpp",
         dialect: "mcp:臺灣四縣腔",
         expected: "ngai2 he5 hag7 ga1 ngin2",
     },
     ConvertCase {
         input: "ngai2 he5 hag7 ga1 ngin2",
-        src: "hps_ext",
-        dst: "hps_diacritic",
+        src: "hpp",
+        dst: "hpp_diacritic",
         dialect: "mcp:臺灣海陸腔",
         expected: "ngai heˇ hag gaˋ ngin",
     },
@@ -490,7 +490,7 @@ struct SandhiCase {
     dialect: &'static str,
     chars: &'static str,
     profile: &'static str,
-    expected_hps_ext: &'static str,
+    expected_hpp: &'static str,
     expected_tone_values: &'static [&'static str],
     rules: &'static [&'static str],
 }
@@ -501,7 +501,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "meixian",
         chars: "天壇",
         profile: "standard",
-        expected_hps_ext: "tian1 tan2",
+        expected_hpp: "tian1 tan2",
         expected_tone_values: &["45", "11"],
         rules: &["meixian:yinping_44_to_45_before_low_onset"],
     },
@@ -510,7 +510,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "meixian",
         chars: "天井",
         profile: "standard",
-        expected_hps_ext: "tian1 ziang3",
+        expected_hpp: "tian1 ziang3",
         expected_tone_values: &["45", "31"],
         rules: &["meixian:yinping_44_to_45_before_low_onset"],
     },
@@ -519,7 +519,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "meixian",
         chars: "貫穿",
         profile: "traditional",
-        expected_hps_ext: "guan5 cun1",
+        expected_hpp: "guan5 cun1",
         expected_tone_values: &["55", "44"],
         rules: &["meixian:qusheng_52_to_55_before_high_onset"],
     },
@@ -528,7 +528,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "wuhua",
         chars: "白雪雪哩",
         profile: "standard",
-        expected_hps_ext: "pag8 sied7 sied7 di1",
+        expected_hpp: "pag8 sied7 sied7 di1",
         expected_tone_values: &["5", "1", "1", "55"],
         rules: &["wuhua:li_assim_d_to_d+wuhua:li_tone_3_to_1_redup"],
     },
@@ -537,7 +537,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "wuhua",
         chars: "香香哩",
         profile: "standard",
-        expected_hps_ext: "xiong1 xiong1 ngi1",
+        expected_hpp: "xiong1 xiong1 ngi1",
         expected_tone_values: &["55", "55", "55"],
         rules: &["wuhua:li_assim_ng_to_ng+wuhua:li_tone_3_to_1_redup"],
     },
@@ -546,7 +546,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "wuhua",
         chars: "甜甜哩",
         profile: "standard",
-        expected_hps_ext: "tiem2 tiem2 mi1",
+        expected_hpp: "tiem2 tiem2 mi1",
         expected_tone_values: &["35", "35", "55"],
         rules: &["wuhua:li_assim_m_to_m+wuhua:li_tone_3_to_1_redup"],
     },
@@ -555,7 +555,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "changting",
         chars: "好使",
         profile: "standard",
-        expected_hps_ext: "hau2 shii3",
+        expected_hpp: "hau2 shii3",
         expected_tone_values: &["24", "42"],
         rules: &["changting:shang_3_to_2_before_shang"],
     },
@@ -564,7 +564,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "changting",
         chars: "打記",
         profile: "rao",
-        expected_hps_ext: "da3 gi5",
+        expected_hpp: "da3 gi5",
         expected_tone_values: &["42", "54"],
         rules: &[],
     },
@@ -573,7 +573,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "mcp:臺灣四縣腔",
         chars: "山歌",
         profile: "standard",
-        expected_hps_ext: "san2 go1",
+        expected_hpp: "san2 go1",
         expected_tone_values: &["11", "24"],
         rules: &["sixian:yinping_1_to_2_before_1_2_7"],
     },
@@ -582,7 +582,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "mcp:臺灣四縣腔",
         chars: "山好",
         profile: "standard",
-        expected_hps_ext: "san1 hau3",
+        expected_hpp: "san1 hau3",
         expected_tone_values: &["24", "31"],
         rules: &[],
     },
@@ -591,7 +591,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "mcp:臺灣海陸腔",
         chars: "好食飯",
         profile: "standard",
-        expected_hps_ext: "hau6 siid7 fan5",
+        expected_hpp: "hau6 siid7 fan5",
         expected_tone_values: &["33", "5", "11"],
         rules: &[
             "hailu:shang_3_to_6_nonfinal",
@@ -603,7 +603,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "dabu-baihou",
         chars: "一下",
         profile: "standard",
-        expected_hps_ext: "rhid7 ha5",
+        expected_hpp: "rhid7 ha5",
         expected_tone_values: &["21", "51"],
         rules: &[],
     },
@@ -612,7 +612,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
         dialect: "huiyang",
         chars: "今日",
         profile: "standard",
-        expected_hps_ext: "gim1 ngid7",
+        expected_hpp: "gim1 ngid7",
         expected_tone_values: &["44", "1"],
         rules: &[],
     },
@@ -627,14 +627,14 @@ fn sandhi_vectors_all_match() {
             case.dialect,
             Some(case.chars),
             case.profile,
-            "hps_ext",
+            "hpp",
         )
         .unwrap_or_else(|error| panic!("{}: {}", case.input, error));
 
         assert_eq!(
-            result.hps_ext(),
-            case.expected_hps_ext,
-            "hps_ext for {}",
+            result.hpp(),
+            case.expected_hpp,
+            "hpp for {}",
             case.input
         );
 
@@ -719,40 +719,60 @@ fn dialect_tone_lookups_are_exact() {
 
 #[test]
 fn syllable_sequence_splits_whitespace_and_hyphens() {
-    let syllables = parse_syllables("id7-ha5  siid8\tfan5", "hps_ext", "meixian").unwrap();
+    let syllables = parse_syllables("id7-ha5  siid8\tfan5", "hpp", "meixian").unwrap();
     let rendered: Vec<String> = syllables
         .iter()
-        .map(|syllable| syllable.hps_ext())
+        .map(|syllable| syllable.hpp())
         .collect();
     assert_eq!(rendered.join(" "), "id7 ha5 siid8 fan5");
 }
 
 #[test]
 fn validation_reports_clean_and_warning_cases() {
-    let ok = validate_syllable("ngin2", "hps_ext", Some("meixian"));
+    let ok = validate_syllable("ngin2", "hpp", Some("meixian"));
     assert!(ok.valid);
     assert!(ok.errors.is_empty());
     assert!(ok.warnings.is_empty());
-    assert_eq!(ok.syllable.unwrap().hps_ext(), "ngin2");
+    assert_eq!(ok.syllable.unwrap().hpp(), "ngin2");
 
-    let checked_warning = validate_syllable("ged3", "hps_ext", Some("hk"));
+    let checked_warning = validate_syllable("ged3", "hpp", Some("hk"));
     assert!(checked_warning.valid);
     assert!(checked_warning
         .warnings
         .iter()
         .any(|warning| warning.contains("Checked coda")));
 
-    let inventory_warning = validate_syllable("ngin6", "hps_ext", Some("meixian"));
+    let inventory_warning = validate_syllable("ngin6", "hpp", Some("meixian"));
     assert!(inventory_warning.valid);
     assert!(inventory_warning
         .warnings
         .iter()
         .any(|warning| warning.contains("tone inventory")));
 
-    let bad = validate_syllable("", "hps_ext", Some("meixian"));
+    let bad = validate_syllable("", "hpp", Some("meixian"));
     assert!(!bad.valid);
     assert!(bad.syllable.is_none());
     assert!(!bad.errors.is_empty());
+}
+
+#[test]
+fn legacy_scheme_aliases_remain_accepted() {
+    for scheme in ["hps_ext", "hps-ext", "hps"] {
+        assert_eq!(
+            parse_syllable("ngin2", scheme, "huiyang").unwrap().hpp(),
+            "ngin2"
+        );
+    }
+    assert_eq!(
+        convert(
+            "ngaiˇ he hagˋ gaˊ nginˇ",
+            "hps_diacritic",
+            "hpp",
+            "sixian"
+        )
+        .unwrap(),
+        "ngai2 he5 hag7 ga1 ngin2"
+    );
 }
 
 #[test]
@@ -763,7 +783,7 @@ fn invalid_scheme_and_profile_are_errors() {
         "meixian",
         Some("天壇"),
         "not-a-profile",
-        "hps_ext"
+        "hpp"
     )
     .is_err());
 }
@@ -781,7 +801,7 @@ fn precomposed_ipa_normalization_matches_reference() {
         ("ṽ8", "vnn8"),
     ] {
         assert_eq!(
-            parse_syllable(input, "ipa", "huiyang").unwrap().hps_ext(),
+            parse_syllable(input, "ipa", "huiyang").unwrap().hpp(),
             expected,
             "nasalized precomposed vowel {input}"
         );
@@ -797,7 +817,7 @@ fn precomposed_ipa_normalization_matches_reference() {
         ("ǎ3", "a3"),
     ] {
         assert_eq!(
-            parse_syllable(input, "ipa", "huiyang").unwrap().hps_ext(),
+            parse_syllable(input, "ipa", "huiyang").unwrap().hpp(),
             expected,
             "precomposed vowel {input}"
         );
