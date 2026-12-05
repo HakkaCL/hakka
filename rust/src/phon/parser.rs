@@ -321,8 +321,8 @@ fn resolve_tone_pair(
         return (String::new(), String::new());
     }
 
-    let is_value = force_tone_value
-        || (raw_tone.bytes().all(|b| b.is_ascii_digit()) && raw_tone.len() >= 2);
+    let is_value =
+        force_tone_value || (raw_tone.bytes().all(|b| b.is_ascii_digit()) && raw_tone.len() >= 2);
 
     if is_value {
         let tone_value = raw_tone.to_string();
