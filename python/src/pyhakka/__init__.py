@@ -1,7 +1,7 @@
 """PyHakka — Computational linguistics and dialectology toolkit for Hakka Chinese.
 
 Default variety: Standard Huiyang Hakka (``huiyang``).
-Default romanization: Hakka Pinyin System Extended (H++, ``hpp``).
+Default romanization: Hakka Pinyin Plus (H++, ``hpp``).
 """
 
 from __future__ import annotations

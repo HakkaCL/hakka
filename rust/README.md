@@ -2,7 +2,7 @@
 
 `hakka` is a computational linguistics and phonology library for Hakka Chinese.
 It provides a canonical syllable representation, bidirectional conversion between
-Hakka Pinyin System Extended (H++) and six other transcription schemes, a registry of 229 Hakka varieties,
+Hakka Pinyin Plus (H++) and six other transcription schemes, a registry of 229 Hakka varieties,
 and multi-dialect tone sandhi.
 
 The crate is pure Rust 2021 with **zero runtime dependencies**.
