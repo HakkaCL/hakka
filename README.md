@@ -38,9 +38,10 @@ cargo add hakka
 
 - **多方案記音解析與無損互轉（`phon`）**：以**擴展客家語拼音方案**（簡稱**擴展客拼**，H++；scheme：`hpp`）為標準中間層，支援與國際音標（`ipa` / `ipa_value` / `ipa_chao`）、聲調符號版（`hpp_diacritic`）、廣東客家話拼音（`gd`）、香港本土語言保育協會羅馬字（`hkilang`）之間精確互轉與聲韻調切分。規範詳見 [docs/hpp-spec.md](docs/hpp-spec.md)。
 - **229 個客家方言點覆蓋（`dialects` / `lexicon`）**：
-  - **1 個標準腔調（預設）**：`huiyang`（標準惠陽腔，六調 `44/11/31/53/1/5`，11,855 字／26,348 詞）；
-  - **10 個實地精校主力腔調（`tier="core"`）**：梅縣、長汀、興寧、五華、大埔百侯、惠陽淡水、惠陽 1987、惠東大嶺、深圳寶安、香港新界（源自 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) 64,855 字條 ＋ [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) 120,189 詞條）；
-  - **218 個擴展方言點（`tier="mcpdict"`）**：源自 [MCPDict](https://github.com/osfans/MCPDict) 客家話板塊（628,461 字條），含臺灣五腔、閩西、贛南、粵北、方言島、16 點畬話及 4 個歷史音系斷面；
+  - **1 個標準腔調（預設）**：`huiyang`（標準惠陽腔，六調 `44/11/31/53/1/5`，12,528 字／26,634 詞）；
+  - **10 個實地精校主力腔調（`tier="core"`）**：梅縣、長汀、興寧、五華、大埔百侯、惠陽淡水、惠陽 1987、惠東大嶺、深圳寶安、香港新界（源自 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) 64,859 字條 ＋ [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) 120,202 詞條）；
+  - **218 個擴展方言點（`tier="mcpdict"`）**：源自 [MCPDict](https://github.com/osfans/MCPDict) 客家話板塊（628,461 字條），含臺灣六腔、閩西、贛南、粵北、方言島、16 點畬話及 4 個歷史音系斷面；
+  - **臺灣六腔整詞資料**：四縣、南四縣、海陸、大埔（`tw-dabu`／臺中東勢）、饒平、詔安另收錄源自中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW）之 89,489 筆客觀「詞目—讀音」對照（共 16 個方言點具整詞詞庫、合計 705,848 字條／236,325 詞條）；
   - 內置確定性簡繁橋接，支援繁體與簡體直接查字、查詞、同音反查與跨點對比。
 - **連讀變調與音段同化引擎（`sandhi`）**：內置梅縣（`standard` / `traditional`）、五華（「哩」字六類韻尾順同化與變調）、長汀（`standard` / `rao`）、臺灣四縣、臺灣海陸與大埔百侯規則。詳見 [docs/sandhi-rules.md](docs/sandhi-rules.md)。
 

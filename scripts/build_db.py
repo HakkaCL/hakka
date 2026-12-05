@@ -303,6 +303,16 @@ MCP_EXTRA_ALIASES: dict[str, list[str]] = {
     "臺灣四縣腔": ["sixian", "tw-sixian", "四縣", "四县", "臺灣四縣", "台湾四县", "台湾四县腔"],
     "臺灣南四縣腔": ["nansixian", "tw-nansixian", "南四縣", "南四县", "臺灣南四縣", "台湾南四县"],
     "臺灣海陸腔": ["hailu", "tw-hailu", "海陸", "海陆", "臺灣海陸", "台湾海陆", "台湾海陆腔"],
+    "臺中東勢": [
+        "tw-dabu",
+        "dongshi",
+        "東勢",
+        "东势",
+        "臺灣大埔",
+        "臺灣大埔腔",
+        "台湾大埔",
+        "台湾大埔腔",
+    ],
     "臺灣饒平腔": ["raoping", "tw-raoping", "饒平", "饶平", "臺灣饒平", "台湾饶平"],
     "臺灣詔安腔": ["zhaoan", "tw-zhaoan", "詔安", "诏安", "臺灣詔安", "台湾诏安"],
     "陸河": ["luhe", "陆河"],
@@ -311,6 +321,15 @@ MCP_EXTRA_ALIASES: dict[str, list[str]] = {
     "1900梅惠": ["1900-meihui", "1900梅惠"],
     "1919汀州": ["1919-tingzhou", "1919汀州"],
     "1926綜合": ["1926-zonghe", "1926綜合", "1926综合"],
+}
+
+TAIWAN_WORD_TSVS: dict[str, str] = {
+    "mcp:臺灣四縣腔": "sixian.tsv",
+    "mcp:臺灣南四縣腔": "nansixian.tsv",
+    "mcp:臺灣海陸腔": "hailu.tsv",
+    "mcp:臺中東勢": "dabu.tsv",
+    "mcp:臺灣饒平腔": "raoping.tsv",
+    "mcp:臺灣詔安腔": "zhaoan.tsv",
 }
 
 
@@ -453,6 +472,9 @@ def build_database(
     out_db: Path,
     out_manifest: Path,
     out_spec_dialects: Path | None = None,
+    taiwan_words_root: Path | None = None,
+    out_js_dialects: Path | None = None,
+    out_rust_dialects: Path | None = None,
 ) -> dict[str, Any]:
     if out_db.exists():
         out_db.unlink()
@@ -701,6 +723,8 @@ def build_database(
     mcp_meta_path = mcpdict_root / "data" / "_詳情.客家.json"
     mcp_meta = json.loads(mcp_meta_path.read_text(encoding="utf-8"))
     mcp_total_rows = 0
+    taiwan_word_rows_count = 0
+    taiwan_word_dialects = 0
 
     for short_name in sorted(mcp_meta.keys()):
         info = mcp_meta[short_name]
@@ -757,6 +781,58 @@ def build_database(
                         )
                     )
 
+        tw_word_rows: list[tuple[Any, ...]] = []
+        tw_word_seq: dict[str, int] = {}
+        tw_tsv_name = TAIWAN_WORD_TSVS.get(slug)
+        if taiwan_words_root is not None and tw_tsv_name is not None:
+            tw_path = taiwan_words_root / tw_tsv_name
+            if tw_path.exists():
+                taiwan_word_dialects += 1
+                with tw_path.open("r", encoding="utf-8") as fh:
+                    for line in fh:
+                        line = line.rstrip("\r\n")
+                        if not line or line.startswith(("#", "word\t")):
+                            continue
+                        parts = line.split("\t")
+                        if len(parts) < 5:
+                            continue
+                        word = parts[0]
+                        hpp = parts[1]
+                        ipa = parts[2]
+                        char_len = int(parts[3])
+                        entry_type = parts[4]
+                        source = parts[5] if len(parts) > 5 and parts[5] else None
+                        note = parts[6] if len(parts) > 6 and parts[6] else None
+                        word_simp_raw = to_simp(word)
+                        word_simp = word_simp_raw if word_simp_raw != word else None
+                        seq = tw_word_seq.get(word, 0)
+                        tw_word_seq[word] = seq + 1
+                        tw_word_rows.append(
+                            (
+                                did,
+                                word,
+                                seq,
+                                word_simp,
+                                hpp,
+                                ipa,
+                                char_len,
+                                entry_type,
+                                source,
+                                note,
+                            )
+                        )
+                        if cc_t2s is not None:
+                            for c_t, c_s in zip(word, word_simp_raw, strict=False):
+                                if c_t != c_s:
+                                    simp_trad_pairs.add((c_s, c_t))
+
+        dialect_license = "MIT / CC BY-ND 3.0 TW" if tw_word_rows else "MIT"
+        if tw_word_rows:
+            reference = (
+                "單字：MCPDict（MIT，原據《臺灣客語辭典》）；"
+                "整詞：中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）"
+            )
+
         cur.execute(
             """
             INSERT INTO dialects (
@@ -779,10 +855,10 @@ def build_database(
                 is_historical,
                 json.dumps(tones, ensure_ascii=False, separators=(",", ":")),
                 use_tone_value,
-                0,
+                1 if tw_word_rows else 0,
                 len(char_rows),
-                0,
-                "MIT",
+                len(tw_word_rows),
+                dialect_license,
                 reference,
             ),
         )
@@ -790,6 +866,12 @@ def build_database(
             "INSERT INTO char_readings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
             char_rows,
         )
+        if tw_word_rows:
+            cur.executemany(
+                "INSERT INTO word_readings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                tw_word_rows,
+            )
+            taiwan_word_rows_count += len(tw_word_rows)
         mcp_total_rows += len(char_rows)
 
         # Register mcp:<trad>, mcp:<simp>, plus bare names if not shadowing core dialects
@@ -835,6 +917,8 @@ def build_database(
     total_dialects = next_id - 1
     mcpdict_dialects = total_dialects - len(CORE_DIALECTS) - standard_dialects
 
+    total_word_rows_all = std_word_rows_count + total_core_words + taiwan_word_rows_count
+
     meta_kv = {
         "schema_version": "2",
         "default_dialect": "huiyang",
@@ -843,7 +927,7 @@ def build_database(
         "core_dialects": str(len(CORE_DIALECTS)),
         "mcpdict_dialects": str(mcpdict_dialects),
         "total_char_rows": str(std_char_rows_count + total_core_chars + mcp_total_rows),
-        "total_word_rows": str(std_word_rows_count + total_core_words),
+        "total_word_rows": str(total_word_rows_all),
         "simp_trad_pairs": str(len(simp_trad_pairs)),
     }
     cur.executemany("INSERT INTO meta VALUES (?, ?)", meta_kv.items())
@@ -891,10 +975,36 @@ def build_database(
                 for r in d_rows
             ],
         }
-        out_spec_dialects.write_text(
-            json.dumps(spec_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
-            encoding="utf-8",
-        )
+        spec_text = json.dumps(spec_payload, ensure_ascii=False, separators=(",", ":")) + "\n"
+        out_spec_dialects.write_text(spec_text, encoding="utf-8")
+        if out_js_dialects is not None:
+            out_js_dialects.parent.mkdir(parents=True, exist_ok=True)
+            out_js_dialects.write_text(spec_text, encoding="utf-8")
+        if out_rust_dialects is not None:
+            out_rust_dialects.parent.mkdir(parents=True, exist_ok=True)
+            tsv_lines = []
+            for d in spec_payload["dialects"]:
+                tones_str = ";".join(
+                    f"{cls}:{spec['name']}:{spec['value']}" for cls, spec in d["tones"].items()
+                )
+                aliases_str = "|".join(d["aliases"])
+                tsv_lines.append(
+                    "\t".join(
+                        [
+                            d["slug"],
+                            d["name_trad"],
+                            d["name_simp"],
+                            d["tier"],
+                            d["subgroup"] or "",
+                            d["location"] or "",
+                            "1" if d["is_island"] else "0",
+                            "1" if d["is_historical"] else "0",
+                            tones_str,
+                            aliases_str,
+                        ]
+                    )
+                )
+            out_rust_dialects.write_text("\n".join(tsv_lines) + "\n", encoding="utf-8")
 
     conn.execute("ANALYZE;")
     conn.execute("VACUUM;")
@@ -918,8 +1028,9 @@ def build_database(
             "core_char_rows": total_core_chars,
             "core_word_rows": total_core_words,
             "mcpdict_char_rows": mcp_total_rows,
+            "taiwan_word_rows": taiwan_word_rows_count,
             "total_char_rows": std_char_rows_count + total_core_chars + mcp_total_rows,
-            "total_word_rows": std_word_rows_count + total_core_words,
+            "total_word_rows": total_word_rows_all,
             "simp_trad_pairs": len(simp_trad_pairs),
             "aliases": len(alias_map),
         },
@@ -944,6 +1055,13 @@ def build_database(
                 "license": "MIT",
                 "dialects": mcpdict_dialects,
                 "rows": mcp_total_rows,
+            },
+            "MOE-Taiwan-Hakka-Dictionary": {
+                "license": "CC BY-ND 3.0 TW",
+                "url": "https://hakkadict.moe.edu.tw/resource_download/",
+                "dialects": taiwan_word_dialects,
+                "rows": taiwan_word_rows_count,
+                "note": "Factual word-pronunciation pairs only (no definitions or examples).",
             },
         },
         "core_dialects": dialect_stats,
@@ -992,6 +1110,21 @@ def main() -> None:
         type=Path,
         default=root / "spec/dialects.json",
     )
+    parser.add_argument(
+        "--taiwan-words",
+        type=Path,
+        default=root / "data/taiwan_words",
+    )
+    parser.add_argument(
+        "--out-js-dialects",
+        type=Path,
+        default=root / "js/data/dialects.json",
+    )
+    parser.add_argument(
+        "--out-rust-dialects",
+        type=Path,
+        default=root / "rust/data/dialects.tsv",
+    )
     args = parser.parse_args()
     manifest = build_database(
         args.char_tables,
@@ -1001,6 +1134,9 @@ def main() -> None:
         args.out_db,
         args.out_manifest,
         args.out_spec_dialects,
+        args.taiwan_words,
+        args.out_js_dialects,
+        args.out_rust_dialects,
     )
     print(json.dumps(manifest["counts"], ensure_ascii=False, indent=2))
     print(f"DB size: {manifest['db_bytes'] / (1024 * 1024):.2f} MB ({manifest['db_sha256'][:12]})")

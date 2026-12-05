@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "db_file": "hakka.sqlite3",
-  "db_bytes": 41414656,
-  "db_sha256": "0a5cc0df4bd302de001c2ba66bd13ce3cf49ecd892c31d24e4cb28c495104e2d",
+  "db_bytes": 52617216,
+  "db_sha256": "92400c196fbfd7ea96e8d21286f46d87c313a938deb8fdac0def87705ae5012f",
   "counts": {
     "standard_dialects": 1,
     "core_dialects": 10,
@@ -10,13 +10,14 @@
     "total_dialects": 229,
     "standard_char_rows": 12528,
     "standard_word_rows": 26634,
-    "core_char_rows": 64855,
-    "core_word_rows": 120189,
+    "core_char_rows": 64859,
+    "core_word_rows": 120202,
     "mcpdict_char_rows": 628461,
-    "total_char_rows": 705844,
-    "total_word_rows": 146823,
-    "simp_trad_pairs": 3311,
-    "aliases": 851
+    "taiwan_word_rows": 89489,
+    "total_char_rows": 705848,
+    "total_word_rows": 236325,
+    "simp_trad_pairs": 3316,
+    "aliases": 859
   },
   "sources": {
     "Standard-Huiyang": {
@@ -28,37 +29,44 @@
     "Hakka-Char-Tables": {
       "license": "CC BY 4.0",
       "dialects": 10,
-      "rows": 64855
+      "rows": 64859
     },
     "Hakka-Word-Tables": {
       "license": "CC BY 4.0",
       "dialects": 9,
-      "rows": 120189
+      "rows": 120202
     },
     "MCPDict": {
       "license": "MIT",
       "dialects": 218,
       "rows": 628461
+    },
+    "MOE-Taiwan-Hakka-Dictionary": {
+      "license": "CC BY-ND 3.0 TW",
+      "url": "https://hakkadict.moe.edu.tw/resource_download/",
+      "dialects": 6,
+      "rows": 89489,
+      "note": "Factual word-pronunciation pairs only (no definitions or examples)."
     }
   },
   "core_dialects": [
     {
       "slug": "meixian",
       "tier": "core",
-      "char_rows": 3721,
+      "char_rows": 3720,
       "word_rows": 4087
     },
     {
       "slug": "changting",
       "tier": "core",
-      "char_rows": 6177,
+      "char_rows": 6182,
       "word_rows": 16120
     },
     {
       "slug": "xingning",
       "tier": "core",
       "char_rows": 9114,
-      "word_rows": 5798
+      "word_rows": 5811
     },
     {
       "slug": "wuhua",

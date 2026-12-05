@@ -129,6 +129,12 @@ fn split_trailing_tone(text: &str) -> (&str, &str) {
     if body.len() < text.len() {
         return (&text[..body.len()], &text[body.len()..]);
     }
+    if let Some(prefix) = text.strip_suffix(['a', 'b', 'c']) {
+        let body = prefix.trim_end_matches(|ch: char| ch.is_ascii_digit());
+        if body.len() < prefix.len() {
+            return (&text[..body.len()], &text[body.len()..]);
+        }
+    }
     let body = text.trim_end_matches(|ch: char| is_chao_tone_letter(ch));
     if body.len() < text.len() {
         return (&text[..body.len()], &text[body.len()..]);
@@ -315,7 +321,8 @@ fn resolve_tone_pair(
         return (String::new(), String::new());
     }
 
-    let is_value = force_tone_value || raw_tone.chars().count() >= 2;
+    let is_value = force_tone_value
+        || (raw_tone.bytes().all(|b| b.is_ascii_digit()) && raw_tone.len() >= 2);
 
     if is_value {
         let tone_value = raw_tone.to_string();

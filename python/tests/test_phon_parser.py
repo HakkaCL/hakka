@@ -158,19 +158,40 @@ def test_full_core_char_table_hpp_and_ipa_roundtrip() -> None:
 
 
 def test_core_word_tables_all_tokens_parse() -> None:
-    """Every single word token across standard + 9 curated dialects must parse losslessly."""
+    """Every word token across all 16 word-bearing varieties must parse losslessly."""
     conn = get_connection()
     id2slug = {
         r["id"]: r["slug"]
-        for r in conn.execute("SELECT id, slug FROM dialects WHERE tier IN ('standard', 'core')")
+        for r in conn.execute("SELECT id, slug FROM dialects WHERE has_words = 1")
     }
+    assert len(id2slug) == 16
     rows = conn.execute("SELECT dialect_id, hpp FROM word_readings").fetchall()
-    assert len(rows) >= 146000
+    assert len(rows) >= 236000
     for r in rows:
         slug = id2slug[r["dialect_id"]]
         for tok in r["hpp"].split():
             s = parse_syllable(tok, scheme="hpp", dialect=slug)
             assert s.hpp == tok
+
+
+def test_taiwan_dabu_1c_and_chao_fallback_parse() -> None:
+    """Taiwan Dabu 超陰平 (`1c`) and explicit Chao fallback tones round-trip."""
+    s1c = parse_syllable("liu1c", scheme="hpp", dialect="tw-dabu")
+    assert (s1c.onset, s1c.medial, s1c.nucleus, s1c.tone, s1c.tone_value, s1c.hpp) == (
+        "l",
+        "i",
+        "u",
+        "1c",
+        "35",
+        "liu1c",
+    )
+    assert validate_syllable("liu1c", scheme="hpp", dialect="tw-dabu").warnings == ()
+
+    s_diac = parse_syllable("liuˊ", scheme="hpp_diacritic", dialect="tw-dabu")
+    assert s_diac.tone == "1c" and s_diac.tone_value == "35" and s_diac.hpp == "liu1c"
+
+    s_chao = parse_syllable("bi53", scheme="hpp", dialect="sixian")
+    assert s_chao.tone == "" and s_chao.tone_value == "53" and s_chao.hpp == "bi53"
 
 
 

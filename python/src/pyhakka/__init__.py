@@ -40,7 +40,7 @@ from pyhakka.sandhi import (
     list_sandhi_dialects,
 )
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 __all__ = [
     "CANONICAL_SCHEMES",

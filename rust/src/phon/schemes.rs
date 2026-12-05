@@ -60,6 +60,7 @@ pub fn tone_8_to_6(tone: &str) -> &str {
         "7" => "5",
         "8" => "6",
         "0" => "0",
+        "1c" => "1",
         _ => tone,
     }
 }
@@ -171,6 +172,7 @@ pub const HAILU_DIACRITICS: DiacriticMap = &[
 /// Taiwanese Dabu tone diacritics.
 pub const DABU_TW_DIACRITICS: DiacriticMap = &[
     ("1", "+"),
+    ("1c", "ˊ"),
     ("2", "ˇ"),
     ("3", "^"),
     ("5", "ˋ"),
@@ -507,6 +509,22 @@ static HAILU_PROFILE: DialectPhonProfile = DialectPhonProfile {
     hpp_diacritics: Some(HAILU_DIACRITICS),
 };
 
+static DABU_TW_PROFILE: DialectPhonProfile = DialectPhonProfile {
+    slug: "mcp:臺中東勢",
+    sibilant_series: "postalveolar",
+    o_ipa: "o",
+    e_ipa: "e",
+    ee_ipa: "ɛ",
+    o_oo_contrast: false,
+    ii_closed_as_schwa: false,
+    ii_post_sibilant: "ʅ",
+    x_ipa: "ɕ",
+    ung_as_ong: false,
+    a_ipa: "a",
+    eu_ipa: "eu",
+    hpp_diacritics: Some(DABU_TW_DIACRITICS),
+};
+
 static RAOPING_PROFILE: DialectPhonProfile = DialectPhonProfile {
     slug: "mcp:臺灣饒平腔",
     sibilant_series: "postalveolar",
@@ -557,6 +575,7 @@ pub fn get_phon_profile(slug: &str) -> &'static DialectPhonProfile {
         "mcp:臺灣四縣腔" => &SIXIAN_PROFILE,
         "mcp:臺灣南四縣腔" => &NANSIXIAN_PROFILE,
         "mcp:臺灣海陸腔" => &HAILU_PROFILE,
+        "mcp:臺中東勢" => &DABU_TW_PROFILE,
         "mcp:臺灣饒平腔" => &RAOPING_PROFILE,
         "mcp:臺灣詔安腔" => &ZHAOAN_PROFILE,
         _ => &DEFAULT_PHON_PROFILE,

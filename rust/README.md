@@ -104,7 +104,7 @@ H++ spelling.
 
 ## Dialect registry
 
-The registry contains 229 varieties (1 standard, 10 core, 218 MCPDict) and 851
+The registry contains 229 varieties (1 standard, 10 core, 218 MCPDict) and 859
 aliases covering slugs, abbreviations, and traditional/simplified Chinese names.
 
 ```rust

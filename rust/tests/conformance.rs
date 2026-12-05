@@ -650,13 +650,13 @@ fn sandhi_vectors_all_match() {
 }
 
 #[test]
-fn dialect_registry_has_229_varieties_and_851_aliases() {
+fn dialect_registry_has_229_varieties_and_859_aliases() {
     let dialects = list_dialects();
     assert_eq!(dialects.len(), 229);
-    assert_eq!(alias_count(), 851);
+    assert_eq!(alias_count(), 859);
 
     let alias_total: usize = dialects.iter().map(|dialect| dialect.aliases.len()).sum();
-    assert_eq!(alias_total, 851);
+    assert_eq!(alias_total, 859);
 
     let standard = dialects
         .iter()
@@ -682,6 +682,8 @@ fn dialect_lookup_resolves_slugs_names_and_aliases() {
     assert_eq!(get_dialect("HUIYANG").unwrap().slug, "huiyang");
     assert_eq!(get_dialect("標準惠陽").unwrap().slug, "huiyang");
     assert_eq!(get_dialect("sixian").unwrap().slug, "mcp:臺灣四縣腔");
+    assert_eq!(get_dialect("tw-dabu").unwrap().slug, "mcp:臺中東勢");
+    assert_eq!(get_dialect("臺灣大埔腔").unwrap().slug, "mcp:臺中東勢");
     assert_eq!(
         get_dialect("mcp:臺灣海陸腔").unwrap().slug,
         "mcp:臺灣海陸腔"
@@ -797,4 +799,25 @@ fn precomposed_ipa_normalization_matches_reference() {
             "{input} must not parse as a syllabic consonant"
         );
     }
+}
+
+#[test]
+fn taiwan_dabu_1c_and_chao_fallback_behavior() {
+    let syl = parse_syllable("liu1c", "hpp", "tw-dabu").unwrap();
+    assert_eq!(syl.tone, "1c");
+    assert_eq!(syl.tone_value, "35");
+    assert_eq!(syl.hpp(), "liu1c");
+    let diac = convert("liu1c shu5", "hpp", "hpp_diacritic", "tw-dabu").unwrap();
+    assert_eq!(diac, "liuˊ shuˋ");
+    let roundtrip = convert("liuˊ shuˋ", "hpp_diacritic", "hpp", "tw-dabu").unwrap();
+    assert_eq!(roundtrip, "liu1c shu5");
+    let ipa_val = convert("liu1c shu5", "hpp", "ipa_value", "tw-dabu").unwrap();
+    assert_eq!(ipa_val, "liu³⁵ ʃu⁵³");
+
+    let chao = parse_syllable("bi53", "hpp", "sixian").unwrap();
+    assert_eq!(chao.tone, "");
+    assert_eq!(chao.tone_value, "53");
+    assert_eq!(chao.hpp(), "bi53");
+    let chao_ipa = convert("eu3 bi53 xi3", "hpp", "ipa", "sixian").unwrap();
+    assert_eq!(chao_ipa, "eu3 pi53 ɕi3");
 }

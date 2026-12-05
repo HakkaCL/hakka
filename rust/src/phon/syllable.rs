@@ -103,9 +103,14 @@ impl Syllable {
         format!("{}{}", self.onset, self.final_form())
     }
 
-    /// Canonical H++ spelling with tone class number.
+    /// Canonical H++ spelling with tone class number (or Chao value fallback).
     pub fn hpp(&self) -> String {
-        format!("{}{}", self.base(), self.tone)
+        let tone = if self.tone.is_empty() {
+            self.tone_value.as_str()
+        } else {
+            self.tone.as_str()
+        };
+        format!("{}{}", self.base(), tone)
     }
 
     /// Whether this syllable ends in a stop coda (`-b/-d/-g/-h`).

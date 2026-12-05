@@ -120,8 +120,9 @@ class Syllable:
 
     @property
     def hpp(self) -> str:
-        """Canonical H++ spelling with tone class number."""
-        return f"{self.base}{self.tone}"
+        """Canonical H++ spelling with tone class number (or Chao value fallback)."""
+        tone = self.tone or self.tone_value
+        return f"{self.base}{tone}"
 
 
     @property

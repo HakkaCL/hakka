@@ -130,9 +130,10 @@ export function baseOf(syllable) {
   return `${syllable.onset ?? ""}${finalOf(syllable)}`;
 }
 
-/** Return the canonical H++ spelling (base + tone class). */
+/** Return the canonical H++ spelling (base + tone class, or Chao value fallback). */
 export function hppOf(syllable) {
-  return `${baseOf(syllable)}${syllable.tone ?? ""}`;
+  const tone = syllable.tone || syllable.tone_value || "";
+  return `${baseOf(syllable)}${tone}`;
 }
 
 

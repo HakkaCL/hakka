@@ -47,6 +47,7 @@ export const TONE_6_TO_8 = Object.freeze({
   5: "7",
   6: "8",
   0: "0",
+  "1c": "1",
   "": "",
 });
 
@@ -61,6 +62,7 @@ export const TONE_8_TO_6 = Object.freeze({
   7: "5",
   8: "6",
   0: "0",
+  "1c": "1",
   "": "",
 });
 
@@ -140,6 +142,7 @@ export const HAILU_DIACRITICS = Object.freeze({
 
 export const DABU_TW_DIACRITICS = Object.freeze({
   1: "+",
+  "1c": "ˊ",
   2: "ˇ",
   3: "^",
   5: "ˋ",
@@ -312,6 +315,11 @@ export const DIALECT_PHON_PROFILES = Object.freeze({
     o_ipa: "o",
     e_ipa: "e",
     hpp_diacritics: HAILU_DIACRITICS,
+  }),
+  "mcp:臺中東勢": profile("mcp:臺中東勢", {
+    o_ipa: "o",
+    e_ipa: "e",
+    hpp_diacritics: DABU_TW_DIACRITICS,
   }),
   "mcp:臺灣饒平腔": profile("mcp:臺灣饒平腔", {
     o_ipa: "o",

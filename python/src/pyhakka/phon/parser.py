@@ -24,7 +24,7 @@ from pyhakka.phon.syllable import (
 READING_MARKS = frozenset("-=+*@?")
 
 # Trailing tone extractor (digits or Chao tone letters)
-_TRAILING_TONE_RE = re.compile(r"([0-9]+|[˩˨˧˦˥]+)$")
+_TRAILING_TONE_RE = re.compile(r"([0-9]+[a-c]?|[˩˨˧˦˥]+)$")
 _HPP_DIACRITIC_RE = re.compile(r"([ˊˇˋ+^])$")
 
 # Ordered IPA onset table: (ipa_prefix, hpp_onset)
@@ -216,7 +216,7 @@ def _resolve_tone_pair(
     if not raw_tone:
         return "", ""
 
-    is_val = force_tone_value or len(raw_tone) >= 2
+    is_val = force_tone_value or (raw_tone.isdigit() and len(raw_tone) >= 2)
     if not is_val and allow_dialect_tone_value and dialect_info is not None and dialect_info.use_tone_value:
         is_val = True
 

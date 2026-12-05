@@ -119,3 +119,12 @@ def test_extended_mcpdict_ipa_to_hpp() -> None:
     assert convert("ʔŋ̍3", src="ipa", dst="hpp") == "ng3"
     assert convert("hʋʔ8", src="ipa", dst="hpp") == "hvh8"
     assert convert("lĩ5", src="ipa", dst="hpp") == "linn5"
+
+
+def test_taiwan_dabu_1c_and_zhaoan_conversions() -> None:
+    assert convert("liu1c shu5", src="hpp", dst="hpp_diacritic", dialect="tw-dabu") == "liuˊ shuˋ"
+    assert convert("liuˊ shuˋ", src="hpp_diacritic", dst="hpp", dialect="tw-dabu") == "liu1c shu5"
+    assert convert("liu1c shu5", src="hpp", dst="ipa_value", dialect="tw-dabu") == "liu³⁵ ʃu⁵³"
+    assert convert("liu1c shu5", src="hpp", dst="ipa_chao", dialect="tw-dabu") == "liu˧˥ ʃu˥˧"
+    assert convert("liu1c shu5", src="hpp", dst="ipa", dialect="tw-dabu") == "liu1c ʃu5"
+    assert convert("foo3 cha1", src="hpp", dst="ipa", dialect="zhaoan") == "fɔ3 tʃʰa1"

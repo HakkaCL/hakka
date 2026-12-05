@@ -108,9 +108,9 @@ test("dialect registry: defaults, counts, tiers, and filters", () => {
   assert.ok(listDialects({ historicalOnly: true }).length >= 4);
   assert.ok(listDialects({ islandsOnly: true }).length >= 40);
   assert.ok(listDialects({ subgroup: "粵臺片" }).length > 0);
-  assert.equal(listDialects({ hasWords: false }).length, 219);
-  assert.equal(listDialects({ hasWords: true }).length, 10);
-  assert.equal(listDialects({ has_words: true }).length, 10);
+  assert.equal(listDialects({ hasWords: false }).length, 213);
+  assert.equal(listDialects({ hasWords: true }).length, 16);
+  assert.equal(listDialects({ has_words: true }).length, 16);
 });
 
 test("dialect registry: aliases in traditional, simplified, and abbreviations", () => {
@@ -127,6 +127,8 @@ test("dialect registry: aliases in traditional, simplified, and abbreviations", 
     ["大埔", "dabu-baihou"],
     ["hk", "hongkong-newterritories"],
     ["sixian", "mcp:臺灣四縣腔"],
+    ["tw-dabu", "mcp:臺中東勢"],
+    ["臺灣大埔腔", "mcp:臺中東勢"],
     ["台湾海陆", "mcp:臺灣海陸腔"],
     ["1860新安", "mcp:1860新安"],
   ];
@@ -267,4 +269,20 @@ test("error handling: unknown schemes, dialects, profiles, and empty tokens", ()
     () => validateSyllable("ngin2", "hpp", "unknown-dialect-xyz"),
     /Unknown Hakka dialect/,
   );
+});
+
+test("Taiwan Dabu 1c and unmapped Chao fallback behavior", () => {
+  const syl = parseSyllable("liu1c", "hpp", "tw-dabu");
+  assert.equal(syl.tone, "1c");
+  assert.equal(syl.tone_value, "35");
+  assert.equal(syl.hpp, "liu1c");
+  assert.equal(convert("liu1c shu5", "hpp", "hpp_diacritic", "tw-dabu"), "liuˊ shuˋ");
+  assert.equal(convert("liuˊ shuˋ", "hpp_diacritic", "hpp", "tw-dabu"), "liu1c shu5");
+  assert.equal(convert("liu1c shu5", "hpp", "ipa_value", "tw-dabu"), "liu³⁵ ʃu⁵³");
+
+  const chao = parseSyllable("bi53", "hpp", "sixian");
+  assert.equal(chao.tone, "");
+  assert.equal(chao.tone_value, "53");
+  assert.equal(chao.hpp, "bi53");
+  assert.equal(convert("eu3 bi53 xi3", "hpp", "ipa", "sixian"), "eu3 pi53 ɕi3");
 });

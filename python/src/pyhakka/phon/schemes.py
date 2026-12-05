@@ -46,6 +46,7 @@ TONE_6_TO_8: dict[str, str] = {
     "5": "7",
     "6": "8",
     "0": "0",
+    "1c": "1",
     "": "",
 }
 
@@ -59,6 +60,7 @@ TONE_8_TO_6: dict[str, str] = {
     "7": "5",
     "8": "6",
     "0": "0",
+    "1c": "1",
     "": "",
 }
 
@@ -133,6 +135,7 @@ HAILU_DIACRITICS: dict[str, str] = {
 
 DABU_TW_DIACRITICS: dict[str, str] = {
     "1": "+",
+    "1c": "ˊ",
     "2": "ˇ",
     "3": "^",
     "5": "ˋ",
@@ -282,6 +285,12 @@ DIALECT_PHON_PROFILES: dict[str, DialectPhonProfile] = {
         o_ipa="o",
         e_ipa="e",
         hpp_diacritics=HAILU_DIACRITICS,
+    ),
+    "mcp:臺中東勢": DialectPhonProfile(
+        slug="mcp:臺中東勢",
+        o_ipa="o",
+        e_ipa="e",
+        hpp_diacritics=DABU_TW_DIACRITICS,
     ),
     "mcp:臺灣饒平腔": DialectPhonProfile(
         slug="mcp:臺灣饒平腔",

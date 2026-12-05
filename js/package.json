@@ -1,6 +1,6 @@
 {
   "name": "@hakkacl/hakka",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Hakka phonology, multi-scheme romanization conversion, dialect metadata, and tone sandhi. Pure ESM, zero runtime dependencies.",
   "type": "module",
   "license": "MIT",

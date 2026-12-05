@@ -21,7 +21,7 @@ import {
 
 export const READING_MARKS = new Set(["-", "=", "+", "*", "@", "?"]);
 
-const TRAILING_TONE_RE = /([0-9]+|[˩˨˧˦˥]+)$/u;
+const TRAILING_TONE_RE = /([0-9]+[a-c]?|[˩˨˧˦˥]+)$/u;
 const HPP_DIACRITIC_RE = /([ˊˇˋ+^])$/u;
 
 /** Ordered IPA onset table: [ipa_prefix, hpp_onset]. */
@@ -329,7 +329,7 @@ export function resolveTonePair(
     return ["", ""];
   }
 
-  let isValue = forceToneValue || rawTone.length >= 2;
+  let isValue = forceToneValue || (/^[0-9]+$/.test(rawTone) && rawTone.length >= 2);
   if (
     !isValue &&
     allowDialectToneValue &&
@@ -420,7 +420,10 @@ function orderedToneClasses(tones) {
   return Object.keys(tones).sort((a, b) => {
     if (a === "0") return 1;
     if (b === "0") return -1;
-    return Number(a) - Number(b);
+    const pa = Number.parseInt(a, 10);
+    const pb = Number.parseInt(b, 10);
+    if (pa !== pb) return pa - pb;
+    return a.localeCompare(b);
   });
 }
 
