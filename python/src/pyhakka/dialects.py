@@ -24,13 +24,13 @@ class ToneSpec:
 
 @dataclass(frozen=True)
 class DialectInfo:
-    """Metadata record for a curated core dialect or an MCPDict Hakka variety."""
+    """Metadata record for a standard, curated core, or MCPDict Hakka variety."""
 
     id: int
     slug: str
     name_trad: str
     name_simp: str
-    tier: str  # "core" | "mcpdict"
+    tier: str  # "standard" | "core" | "mcpdict"
     subgroup: str | None
     location: str | None
     lat: float | None
@@ -157,7 +157,7 @@ def list_dialects(
     sql = "SELECT * FROM dialects"
     if clauses:
         sql += " WHERE " + " AND ".join(clauses)
-    sql += " ORDER BY CASE tier WHEN 'core' THEN 0 ELSE 1 END, id"
+    sql += " ORDER BY CASE tier WHEN 'standard' THEN 0 WHEN 'core' THEN 1 ELSE 2 END, id"
 
     conn = get_connection()
     return [_row_to_dialect(r) for r in conn.execute(sql, params).fetchall()]

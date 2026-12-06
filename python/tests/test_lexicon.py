@@ -84,7 +84,7 @@ def test_lookup_char_traditional_and_simplified() -> None:
 
 
 def test_lookup_word_traditional_and_simplified() -> None:
-    # Default Standard Huiyang word table (26,348 words)
+    # Default Standard Huiyang word table (26,634 rows / 26,348 unique words)
     w_hy = pyhakka.lookup_word("日头")
     assert w_hy and w_hy[0].word == "日頭"
     assert w_hy[0].hpp == "ngid7 teu2"

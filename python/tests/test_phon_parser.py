@@ -139,7 +139,7 @@ def test_validate_syllable() -> None:
 
 
 def test_full_core_char_table_hpp_and_ipa_roundtrip() -> None:
-    """Every single standard + curated core char row (77,383 rows) must parse losslessly."""
+    """Every single standard + curated core char row (77,387 rows) must parse losslessly."""
     conn = get_connection()
     id2slug = {
         r["id"]: r["slug"]

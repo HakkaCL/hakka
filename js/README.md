@@ -6,8 +6,8 @@ sandhi.
 
 - Pure ESM, zero runtime dependencies.
 - Node.js >= 18 and modern browsers/bundlers.
-- 229 bundled Hakka varieties, including 10 curated core dialects and 218
-  MCPDict varieties.
+- 229 bundled Hakka varieties: 1 standard default (`huiyang`), 10 curated core
+  dialects, and 218 MCPDict varieties (859 total aliases).
 - Hand-written TypeScript declarations.
 - Data is bundled with the package; no network or database access is required.
 
@@ -68,10 +68,14 @@ getDialect("梅縣").slug;        // "meixian"
 getDialect("梅县").slug;        // "meixian"
 getDialect("hk").slug;          // "hongkong-newterritories"
 getDialect("sixian").slug;      // "mcp:臺灣四縣腔"
+getDialect("tw-dabu").slug;     // "mcp:臺中東勢" (distinct from "dabu" -> Guangdong dabu-baihou)
 getDialect("1860新安").slug;    // "mcp:1860新安"
 
 listDialects().length;                          // 229
+listDialects({ tier: "standard" }).length;      // 1
 listDialects({ tier: "core" }).length;          // 10
+listDialects({ tier: "mcpdict" }).length;       // 218
+listDialects({ hasWords: true }).length;        // 16 (standard + 9 core + 6 Taiwan)
 listDialects({ historicalOnly: true }).length;  // 4
 listDialects({ islandsOnly: true }).length;     // 96
 ```
@@ -85,7 +89,7 @@ Tone values are available through `toneValueFor(toneClass)` and
 
 | Canonical name | Aliases | Description |
 | --- | --- | --- |
-| `hpp` | `hakka_pinyin`, `pinyin` | Canonical Hakka Pinyin Plus (H++) with tone classes 1–8 |
+| `hpp` | `hakka_pinyin`, `pinyin` | Canonical Hakka Pinyin Plus (H++) with tone classes 1–8 (and `1c`) |
 | `hpp_diacritic` | `diacritic` | H++ with tone diacritics |
 | `ipa` | — | IPA segments with tone class |
 | `ipa_value` | `ipa-value`, `ipa_numeric` | IPA with superscript Chao tone values |
@@ -99,6 +103,9 @@ convert("ngit5 teu2 ngiet6 gong1 sia4", "hkilang", "hpp", "hk");
 
 convert("id7 iu1 ia2 ien1 iung5 'iu1", "hpp", "hkilang", "hk");
 // "yit5 yiu1 ya2 yen1 yung4 iu1"
+
+convert("liu1c shu5", "hpp", "hpp_diacritic", "tw-dabu");
+// "liuˊ shuˋ"
 
 convert("tʃæn1 kœŋ3", "ipa", "hpp", "huiyang");
 // "zhaen1 goeng3"
@@ -202,5 +209,7 @@ A `SandhiResult` contains `syllables`, `changes` (each with `index`, `char`,
 
 ## License
 
-MIT. Bundled dialect metadata derives from HakkaCL curated tables (CC BY 4.0)
-and MCPDict (MIT); see the metadata `license` and `reference` fields.
+MIT. Bundled dialect metadata derives from HakkaCL curated tables (CC BY 4.0),
+MCPDict (MIT), and word-count/license references for six Taiwanese varieties from
+the MOE Taiwan Hakka Dictionary (CC BY-ND 3.0 TW); see each record's `license`
+and `reference` fields as well as [`NOTICE.md`](https://github.com/HakkaCL/hakka/blob/main/NOTICE.md).

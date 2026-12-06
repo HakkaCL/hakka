@@ -1,6 +1,6 @@
-# PyHakka 連讀變調與音段同化規則說明
+# 連讀變調與音段同化規則說明
 
-`pyhakka.sandhi` 收錄客家方言文獻中明確記載、可程式化驗證的連讀變調（Tone Sandhi）與連讀音段同化（Segmental Assimilation）規則。所有規則均標明學術出處與可切換的 `profile`，絕不混用不同腔調的變調條件。
+本庫連讀變調引擎（Python `pyhakka.sandhi` / JS `applySandhi` / Rust `hakka::apply_sandhi` 共用 [`spec/sandhi_vectors.json`](../spec/sandhi_vectors.json) 規範）收錄客家方言文獻中明確記載、可程式化驗證的連讀變調（Tone Sandhi）與連讀音段同化（Segmental Assimilation）規則。所有規則均標明學術出處與可切換的 `profile`，絕不混用不同腔調的變調條件。
 
 ---
 
@@ -45,18 +45,18 @@
 
 ---
 
-## 4. 臺灣四縣腔（`sixian` / `臺灣四縣`）與海陸腔（`hailu` / `臺灣海陸`）
+## 4. 臺灣四縣腔（`sixian` / `nansixian`）與海陸腔（`hailu` / `臺灣海陸`）
 
 - **出處**：中華民國教育部《客家語拼音方案使用手冊》（2012）。
-- **四縣腔（北四縣，`standard`）**：
+- **四縣腔／南四縣腔（`mcp:臺灣四縣腔`、`mcp:臺灣南四縣腔`，`standard`）**：
   - 陰平（`1`, `24`）在 **陰平（`1`, `24`）、陽平（`2`, `11`）或陰入（`7`, `2`）** 前 → 變讀 **陽平（`2`, `11`）**。
-- **海陸腔（`standard`）**：
+- **海陸腔（`mcp:臺灣海陸腔`，`standard`）**：
   - 上聲（`3`, `24`）在非句末（任意後接音節）前 → 變讀中平 **`33`（陽去 `6`）**；
   - 陽入（`8`, `2`）在任意後接音節前 → 變讀中入／陰入 **`5`（調類 `7`）**。
 
 ---
 
-## 5. 大埔百侯（`dabu-baihou`）
+## 5. 大埔百侯（`dabu-baihou`）與標準惠陽（`huiyang`）
 
 - **出處**：何耿鏞《客家方言詞典》（2012）及母語者核對紀錄。
-- **規則**：**無系統性連讀變調**（identity rule，`apply_sandhi` 保持本調不變並於結果中顯式標註 `applied_rules=[]`）。
+- **規則**：**無系統性連讀變調**（identity rule，`apply_sandhi` 保持本調不變並於結果中顯式傳回空規則變更列表 `changes=[]`）。

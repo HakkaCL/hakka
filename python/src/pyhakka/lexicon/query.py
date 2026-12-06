@@ -118,7 +118,7 @@ def lookup_char(
     """Look up all readings of a single Chinese character in `dialect`.
 
     Supports both Traditional and Simplified characters seamlessly across all
-    10 curated core varieties and all 218 MCPDict varieties.
+    229 varieties (1 standard, 10 curated core, and 218 MCPDict varieties).
     """
     if not char:
         return []
@@ -277,7 +277,7 @@ def search_by_pron(
     syl = parse_syllable(pron, scheme=canon_scheme, dialect=dinfo.slug)
     hpp_query = syl.hpp
 
-    if dinfo.tier == "core":
+    if dinfo.tier in ("standard", "core"):
         rows = conn.execute(
             """
             SELECT char, hpp, ipa, form, mark, source, note
@@ -335,8 +335,8 @@ def compare_dialects(
     Args:
         char: Single Chinese character (Traditional or Simplified).
         dialects: Explicit list of dialect names/aliases. If omitted, queries all
-            varieties matching `tier` (``"core"`` = 10 curated, ``"mcpdict"`` = 218,
-            ``"all"`` = all 228).
+            varieties matching `tier` (``"standard"`` = 1, ``"core"`` = 10 curated,
+            ``"mcpdict"`` = 218, ``"all"`` = all 229).
         tier: Filter when `dialects` is None.
         scheme: Output transcription scheme.
     """

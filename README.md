@@ -36,14 +36,29 @@ cargo add hakka
 
 ## 核心能力
 
-- **多方案記音解析與無損互轉（`phon`）**：以**擴展客家語拼音方案**（簡稱**擴展客拼**，H++；scheme：`hpp`）為標準中間層，支援與國際音標（`ipa` / `ipa_value` / `ipa_chao`）、聲調符號版（`hpp_diacritic`）、廣東客家話拼音（`gd`）、香港本土語言保育協會羅馬字（`hkilang`）之間精確互轉與聲韻調切分。規範詳見 [docs/hpp-spec.md](docs/hpp-spec.md)。
-- **229 個客家方言點覆蓋（`dialects` / `lexicon`）**：
-  - **1 個標準腔調（預設）**：`huiyang`（標準惠陽腔，六調 `44/11/31/53/1/5`，12,528 字／26,634 詞）；
-  - **10 個實地精校主力腔調（`tier="core"`）**：梅縣、長汀、興寧、五華、大埔百侯、惠陽淡水、惠陽 1987、惠東大嶺、深圳寶安、香港新界（源自 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) 64,859 字條 ＋ [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) 120,202 詞條）；
-  - **218 個擴展方言點（`tier="mcpdict"`）**：源自 [MCPDict](https://github.com/osfans/MCPDict) 客家話板塊（628,461 字條），含臺灣六腔、閩西、贛南、粵北、方言島、16 點畬話及 4 個歷史音系斷面；
-  - **臺灣六腔整詞資料**：四縣、南四縣、海陸、大埔（`tw-dabu`／臺中東勢）、饒平、詔安另收錄源自中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW）之 89,489 筆客觀「詞目—讀音」對照（共 16 個方言點具整詞詞庫、合計 705,848 字條／236,325 詞條）；
-  - 內置確定性簡繁橋接，支援繁體與簡體直接查字、查詞、同音反查與跨點對比。
-- **連讀變調與音段同化引擎（`sandhi`）**：內置梅縣（`standard` / `traditional`）、五華（「哩」字六類韻尾順同化與變調）、長汀（`standard` / `rao`）、臺灣四縣、臺灣海陸與大埔百侯規則。詳見 [docs/sandhi-rules.md](docs/sandhi-rules.md)。
+- **多方案記音解析與無損互轉（`phon`）**：以 **Hakka Pinyin Plus (H++)**（中文稱**擴展客家語拼音方案**／**擴展客拼**；scheme：`hpp`）為標準中間層，支援與國際音標（`ipa` / `ipa_value` / `ipa_chao`）、聲調符號版（`hpp_diacritic`）、廣東客家話拼音（`gd`）、香港本土語言保育協會羅馬字（`hkilang`）之間雙向互轉與聲韻調切分。規範詳見 [docs/hpp-spec.md](docs/hpp-spec.md)。
+- **229 個客家方言點覆蓋（`dialects` / `lexicon`）**：按字表來源分為 3 個 `tier`，另以 `has_words` 標記是否具備整詞詞庫（合計 **16 點具整詞詞庫**、**705,848 字條**、**236,325 詞條**）：
+  - **標準點（`tier="standard"`，1 點）**：`huiyang`（標準惠陽腔，六調 `44/11/31/53/1/5`，12,528 字／26,634 詞，預設腔調）；
+  - **核心精校點（`tier="core"`，10 點）**：梅縣、長汀、興寧、五華、大埔百侯、惠陽淡水、惠陽 1987、惠東大嶺、深圳寶安、香港新界（源自 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) 64,859 字條 ＋ [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) 9 點共 120,202 詞條）；
+  - **擴展方言點（`tier="mcpdict"`，218 點）**：單字表源自 [MCPDict](https://github.com/osfans/MCPDict) 客家話板塊（628,461 字條），含臺灣六腔、閩西、贛南、粵北、方言島、16 點畬話及 4 個歷史音系斷面；
+  - **臺灣六腔整詞資料（`has_words=True`，附於 `tier="mcpdict"` 之臺灣六腔）**：四縣、南四縣、海陸、大埔（臺中東勢）、饒平、詔安另收錄源自中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW）之 89,489 筆客觀「詞目—讀音」對照（不含釋義／例句）；
+  - 內置確定性簡繁橋接（3,316 組對映），繁體與簡體皆可直接查字、查詞、同音反查與跨點對比。
+- **連讀變調與音段同化引擎（`sandhi`）**：內置梅縣（`standard` / `traditional`）、五華（「哩」字六類韻尾順同化與變調）、長汀（`standard` / `rao`）、臺灣四縣／南四縣、臺灣海陸與大埔百侯規則。詳見 [docs/sandhi-rules.md](docs/sandhi-rules.md)。
+
+---
+
+## 臺灣六腔別名速查（注意區分 `dabu` 與 `tw-dabu`）
+
+| 腔調 | 資料庫 `slug` | 常用別名 | 字條／詞條 | 調類重點／注意事項 |
+|---|---|---|---:|---|
+| 臺灣四縣腔 | `mcp:臺灣四縣腔` | `sixian`、`tw-sixian`、`四縣` | 3,960 / 14,859 | 陰平 `24`、支持四縣連讀變調 |
+| 臺灣南四縣腔 | `mcp:臺灣南四縣腔` | `nansixian`、`tw-nansixian`、`南四縣` | 3,903 / 15,386 | 支持四縣連讀變調 |
+| 臺灣海陸腔 | `mcp:臺灣海陸腔` | `hailu`、`tw-hailu`、`海陸` | 3,968 / 15,052 | 7 調含陽去 `6` (`33`)、支持海陸連讀變調 |
+| 臺灣大埔腔 | `mcp:臺中東勢` | `tw-dabu`、`dongshi`、`東勢`、`臺灣大埔` | 3,923 / 14,701 | 含超陰平 **`1c`（35，調符 `ˊ`）**；**切勿誤用 `dabu`（廣東大埔百侯）** |
+| 臺灣饒平腔 | `mcp:臺灣饒平腔` | `raoping`、`tw-raoping`、`饒平` | 3,928 / 15,135 | 舌葉音 `zh/ch/sh/rh`、6 調 |
+| 臺灣詔安腔 | `mcp:臺灣詔安腔` | `zhaoan`、`tw-zhaoan`、`詔安` | 3,682 / 14,356 | 分 `o`/`oo`，含 `-bnn/-dnn` 鼻化入聲與開放尾入聲調 |
+
+> 提醒：`dabu` 與 `大埔` 指向廣東梅州 [`dabu-baihou`](https://github.com/HakkaCL/Hakka-Word-Tables)（大埔百侯）；查詢臺灣教育部大埔腔（臺中東勢）請務必使用 `tw-dabu`、`dongshi` 或 `臺灣大埔`。
 
 ---
 
@@ -57,10 +72,13 @@ import pyhakka
 # 預設腔調：標準惠陽腔（huiyang），預設方案：hpp
 pyhakka.convert("tien1 ngin2 eu1", src="hpp", dst="ipa_value")  # 'tʰien⁴⁴ ŋin¹¹ eu⁴⁴'
 pyhakka.convert("ziim1 ngin2", src="hpp", dst="ipa", dialect="meixian")  # 'tsəm1 ŋin2'
+pyhakka.convert("liu1c shu5", src="hpp", dst="hpp_diacritic", dialect="tw-dabu")  # 'liuˊ shuˋ'
 
-# 查字、查詞與跨點對比（簡繁皆可）
+# 查字、查詞與跨點對比（簡繁皆可，16 點支持整詞查詢）
 pyhakka.lookup_char("食")                                 # 惠陽標準：sid8 [sit5]
 pyhakka.lookup_word("日头")                                # 惠陽標準：日頭 ngid7 teu2
+pyhakka.lookup_word("火车", dialect="sixian")              # 臺灣四縣：火車 fo3 ca1
+pyhakka.lookup_word("柳樹", dialect="tw-dabu")             # 臺灣大埔：柳樹 liu1c shu5
 pyhakka.compare_dialects("魚", dialects=["huiyang", "meixian", "changting", "sixian"])
 
 # 連讀變調
@@ -74,9 +92,9 @@ res = pyhakka.apply_sandhi("pag8 sied7 sied7 li3", dialect="wuhua", chars="白�
 import { convert, parseSyllable, applySandhi, getDialect } from "@hakkacl/hakka";
 
 convert("tien1 ngin2 eu1", { src: "hpp", dst: "ipa_value" }); // 'tʰien⁴⁴ ŋin¹¹ eu⁴⁴'
-parseSyllable("ziim1", { dialect: "meixian" });
+parseSyllable("liu1c", { dialect: "tw-dabu" });
 applySandhi("hau3 shii3", { dialect: "changting" }).hpp;       // 'hau2 shii3'
-getDialect("惠陽");
+getDialect("tw-dabu").slug;                                    // 'mcp:臺中東勢'
 ```
 
 ### Rust (`hakka`)
@@ -86,14 +104,19 @@ use hakka::{apply_sandhi, convert, get_dialect};
 
 let ipa = convert("tien1 ngin2 eu1", "hpp", "ipa_value", "huiyang").unwrap();
 let res = apply_sandhi("hau3 shii3", "changting", None, "standard", "hpp").unwrap();
-let d = get_dialect("huiyang").unwrap();
+let d = get_dialect("tw-dabu").unwrap();
+assert_eq!(d.slug, "mcp:臺中東勢");
 ```
 
 ### CLI（`pyhakka`）
 
 ```bash
-pyhakka convert "tien1 ngin2 eu1" --to ipa_value
+pyhakka info
+pyhakka dialects --with-words
+pyhakka convert "liu1c shu5" -d tw-dabu --to hpp_diacritic
 pyhakka lookup 日頭
+pyhakka lookup 火車 -d sixian
+pyhakka search "liu1c shu5" -d tw-dabu --scope word
 pyhakka compare 魚 --dialects huiyang,meixian,changting,sixian
 pyhakka sandhi "hau3 shii3" -d changting
 ```
@@ -103,7 +126,13 @@ pyhakka sandhi "hau3 shii3" -d changting
 ## 資料庫與跨語言測試向量重建
 
 ```bash
+# （可選）若需重新從教育部官網 .ods 原始檔抽取臺灣六腔客觀詞音 TSV 至 data/taiwan_words/
+python3 scripts/import_moe_taiwan.py --ods-dir /path/to/moe_ods
+
+# 重建 SQLite 資料庫、manifest.json，並同步 spec/dialects.json、js/data/dialects.json 與 rust/data/dialects.tsv
 python3 scripts/build_db.py
+
+# 重新產生跨語言一致性測試向量（spec/phon_vectors.json、spec/sandhi_vectors.json）
 python3 scripts/export_spec_vectors.py
 ```
 
@@ -112,4 +141,4 @@ python3 scripts/export_spec_vectors.py
 ## 授權
 
 - **程式碼**：[MIT License](LICENSE)
-- **內置語言學資料**：詳見 [NOTICE.md](NOTICE.md)
+- **內置語言學資料**：詳見 [NOTICE.md](NOTICE.md)（涵蓋 `CC BY 4.0`、`MIT` 與臺灣六腔詞表 `CC BY-ND 3.0 TW` 邊界說明）

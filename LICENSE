@@ -24,6 +24,7 @@ SOFTWARE.
 
 Note on Bundled Linguistic Data:
 Code in this repository is licensed under the MIT License above.
-Bundled lexical and phonological tables compiled from Hakka-Char-Tables,
-Hakka-Word-Tables, HKILANG, and MCPDict remain subject to their respective
-CC BY 4.0 and MIT licenses. See NOTICE.md for full attribution and licensing.
+Bundled lexical and phonological tables compiled from Hakka-Char-Tables (CC BY 4.0),
+Hakka-Word-Tables (CC BY 4.0), HKILANG (MIT), MCPDict (MIT), and factual word-pronunciation
+extractions from the MOE Taiwan Hakka Dictionary (CC BY-ND 3.0 TW) remain subject to their
+respective licenses. See NOTICE.md for full attribution, boundaries, and licensing details.

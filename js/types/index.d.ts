@@ -68,7 +68,7 @@ export interface ToneSpec {
   readonly value: string;
 }
 
-/** Metadata record for a curated core dialect or an MCPDict variety. */
+/** Metadata record for a standard, curated core, or MCPDict Hakka variety. */
 export interface DialectInfo {
   /** Stable numeric registry id (1-based). */
   readonly id: number;

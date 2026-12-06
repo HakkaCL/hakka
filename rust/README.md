@@ -92,7 +92,7 @@ an already-parsed `Syllable`.
 | `nucleus` | `a/e/ee/ae/i/ii/o/oo/u/y/oe/er` or `m/n/ng/v` |
 | `coda` | `""`, `i`, `u`, `m`, `n`, `ng`, `b`, `d`, `g`, `h` |
 | `nasalized` | `true` for `-nn` |
-| `tone` | `1`–`8`, `0`, or `""` |
+| `tone` | `1`–`8`, subdivided classes such as `1c`, `0`, or `""` |
 | `tone_value` | five-level contour such as `44`, `11`, `31`, `1` |
 | `reading_mark` | `-`, `=`, `+`, `*`, `@`, `?` |
 | `raw` | original input token |
@@ -117,6 +117,11 @@ fn main() -> Result<(), hakka::HakkaError> {
     assert_eq!(sixian.slug, "mcp:臺灣四縣腔");
     assert_eq!(sixian.tone_value_for("1"), "24");
     assert_eq!(sixian.tone_class_for_value("11"), "2");
+
+    // Taiwan Dabu uses "tw-dabu" (distinct from "dabu" -> Guangdong dabu-baihou)
+    let tw_dabu = get_dialect("tw-dabu")?;
+    assert_eq!(tw_dabu.slug, "mcp:臺中東勢");
+    assert_eq!(tw_dabu.tone_value_for("1c"), "35");
 
     let core = list_dialects_filtered(Some("core"), None, false, false);
     assert_eq!(core.len(), 10);
@@ -232,4 +237,7 @@ external data files required at run time.
 
 ## License
 
-MIT.
+MIT for crate code. Bundled dialect metadata in `data/dialects.tsv` derives from
+HakkaCL curated tables (CC BY 4.0) and MCPDict (MIT); see the repository
+[`NOTICE.md`](https://github.com/HakkaCL/hakka/blob/main/NOTICE.md) for full
+attribution.
