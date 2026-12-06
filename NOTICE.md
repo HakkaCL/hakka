@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | `tier="standard"` | 標準惠陽腔（預設） | 1 腔：12,528 字／26,634 詞 | [`HakkaCL/to-hakka`](https://github.com/HakkaCL/to-hakka) | CC BY 4.0（香港詞表上游 MIT） |
 | `tier="core"` | 十大精校主力腔調 | 10 腔：64,859 字；9 腔：120,202 詞 | [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables)、[`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) | CC BY 4.0（香港新界上游 MIT） |
-| `tier="taiwan"` | 臺灣官方六腔標準音 | 6 腔：22,504 字／89,489 詞 | [教育部《臺灣客語辭典》資源下載](https://hakkadict.moe.edu.tw/resource_download/)（直接解析官方 `.ods`） | CC BY-ND 3.0 TW（僅抽字詞音事實） |
+| `tier="taiwan"` | 臺灣六腔標準音 | 6 腔：22,504 字／89,489 詞 | [臺灣教育部《臺灣客語辭典》資源下載](https://hakkadict.moe.edu.tw/resource_download/)（直接解析 `.ods` 原檔） | CC BY-ND 3.0 TW（僅抽字詞音事實） |
 | `tier="mcpdict"` | 212 個擴展與歷史方言點 | 212 腔：605,097 字 | [MCPDict（漢字音典）](https://github.com/osfans/MCPDict) | MIT License |
 
 > 合計收錄 **229 個方言點**（其中 **16 個方言點具整詞詞庫**：1 標準＋9 核心＋6 臺灣腔）、**704,988** 筆字音讀音、**236,325** 筆整詞讀音及 **3,316** 組簡繁字元對映。
@@ -27,9 +27,9 @@
 - **詞音表**：[`HakkaCL/Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables)（除惠陽 1987 外共 9 個方言點，合計 120,202 詞條）。
 - **授權**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)（其中香港新界上游字／詞資料源自香港本土語言保育協會 [hkilang/TTS](https://github.com/hkilang/TTS)，原始授權為 MIT License）。
 
-## 3. 臺灣官方六腔（`tier="taiwan"`，直接取自教育部《臺灣客語辭典》）
+## 3. 臺灣六腔（`tier="taiwan"`，直接取自《臺灣客語辭典》）
 
-- **來源**：[臺灣教育部《臺灣客語辭典》資源下載](https://hakkadict.moe.edu.tw/resource_download/)（六腔詞條詞目文字 OpenDocument `.ods` 開放資料）。自 `0.1.2` 起，臺灣六腔不再經由 MCPDict 轉引，而是將**單字表（22,504 字條）與整詞表（89,489 詞條）皆直接提取自教育部官方 `.ods`** 並獨立置於 `tier="taiwan"`，以保留純正單一授權邊界與官方聲調／拼音（例如修正南四縣陰平為官方 `24`，並為全部臺灣單字補齊規範化 H++ 拼寫）。
+- **來源**：[臺灣教育部《臺灣客語辭典》資源下載](https://hakkadict.moe.edu.tw/resource_download/)（六腔詞條詞目文字 OpenDocument `.ods` 開放資料）。自 `0.1.2` 起，臺灣六腔不再經由 MCPDict 轉引，而是將**單字表（22,504 字條）與整詞表（89,489 詞條）皆直接提取自辭典 `.ods` 原檔**並獨立置於 `tier="taiwan"`，以保留純正單一授權邊界與《臺灣客語辭典》原載聲調／拼音（例如修正南四縣陰平為 `24`，並為全部臺灣單字補齊規範化 H++ 拼寫）。
 - **涵蓋方言點與數量**：
   - 臺灣四縣腔（`tw-sixian`，相容別名 `sixian`／`mcp:臺灣四縣腔`）：3,856 字／14,859 詞
   - 臺灣南四縣腔（`tw-nansixian`，相容別名 `nansixian`／`mcp:臺灣南四縣腔`）：3,807 字／15,386 詞
@@ -43,7 +43,7 @@
 
 ## 4. 擴展方言點與歷史斷面（`tier="mcpdict"`）
 
-- **來源**：[MCPDict（漢字音典）](https://github.com/osfans/MCPDict) 客家話板塊（**212** 個方言點，**605,097** 字條；已剔除改由教育部官網直接收錄之臺灣六腔），涵蓋閩西、贛南、粵北、海外與各地客家方言島、16 點畬話及 4 個歷史音系斷面（1860 新安、1900 梅惠、1919 汀州、1926 綜合）。
+- **來源**：[MCPDict（漢字音典）](https://github.com/osfans/MCPDict) 客家話板塊（**212** 個方言點，**605,097** 字條；已剔除改由《臺灣客語辭典》直接收錄之臺灣六腔），涵蓋閩西、贛南、粵北、海外與各地客家方言島、16 點畬話及 4 個歷史音系斷面（1860 新安、1900 梅惠、1919 汀州、1926 綜合）。
 - **授權**：[MIT License](https://github.com/osfans/MCPDict/blob/master/LICENSE)。
 
 ## 5. 學術引用與致謝

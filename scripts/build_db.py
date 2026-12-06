@@ -300,8 +300,8 @@ CORE_DIALECTS: list[dict[str, Any]] = [
     },
 ]
 
-# Canonical metadata for the 6 official Taiwanese MOE Hakka varieties (`tier="taiwan"`).
-# Both characters and words derive directly from official MOE 《臺灣客語辭典》
+# Canonical metadata for the 6 Taiwanese Hakka varieties (`tier="taiwan"`).
+# Both characters and words derive directly from MOE 《臺灣客語辭典》
 # factual word/character–pronunciation data (CC BY-ND 3.0 TW).
 TAIWAN_DIALECTS: list[dict[str, Any]] = [
     {
@@ -526,7 +526,7 @@ TAIWAN_DIALECTS: list[dict[str, Any]] = [
     },
 ]
 
-# Taiwan varieties are sourced directly from official MOE data (tier="taiwan"),
+# Taiwan varieties are sourced directly from MOE 《臺灣客語辭典》 data (tier="taiwan"),
 # so skip their duplicate entries in MCPDict.
 TAIWAN_MCP_EXCLUDED: frozenset[str] = frozenset(
     {

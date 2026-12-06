@@ -39,7 +39,7 @@ pyhakka.apply_sandhi("pag8 sied7 sied7 li3", dialect="wuhua", chars="白雪雪�
 
 ## 臺灣六腔字詞查詢與別名提示（`tier="taiwan"`）
 
-`PyHakka` 自 `0.1.2` 起將臺灣六腔設為獨立 **`tier="taiwan"`** 層級，單字與整詞皆**直接提取自臺灣教育部《臺灣客語辭典》官方 `.ods`**（共 **22,504 字條／89,489 詞條**客觀讀音對照，不含釋義與例句；既有 `mcp:臺灣*` 名稱僅保留為向後相容別名）：
+`PyHakka` 自 `0.1.2` 起將臺灣六腔設為獨立 **`tier="taiwan"`** 層級，單字與整詞皆**直接提取自臺灣教育部《臺灣客語辭典》`.ods` 開放資料**（共 **22,504 字條／89,489 詞條**客觀讀音對照，不含釋義與例句；既有 `mcp:臺灣*` 名稱僅保留為向後相容別名）：
 
 - **四縣腔**：`tw-sixian` / `sixian` / `四縣`（3,856 字／14,859 詞）
 - **南四縣腔**：`tw-nansixian` / `nansixian` / `南四縣`（3,807 字／15,386 詞，陰平 `24`）
@@ -67,4 +67,4 @@ pyhakka sandhi "hau3 shii3" -d changting
 ## 資料來源與授權
 
 - **程式碼**：MIT License
-- **內置語言學資料**：僅含客觀「字／詞—讀音」對照（不含釋義或例句），分別依循 HakkaCL 字／詞表（`tier="standard"/"core"`，CC BY 4.0）、教育部《臺灣客語辭典》官方開放資料（`tier="taiwan"`，CC BY-ND 3.0 TW）以及 HKILANG 與 MCPDict（`tier="mcpdict"`，MIT）。完整聲明見倉庫 [`NOTICE.md`](https://github.com/HakkaCL/hakka/blob/main/NOTICE.md)。
+- **內置語言學資料**：僅含客觀「字／詞—讀音」對照（不含釋義或例句），分別依循 HakkaCL 字／詞表（`tier="standard"/"core"`，CC BY 4.0）、臺灣教育部《臺灣客語辭典》開放資料（`tier="taiwan"`，CC BY-ND 3.0 TW）以及 HKILANG 與 MCPDict（`tier="mcpdict"`，MIT）。完整聲明見倉庫 [`NOTICE.md`](https://github.com/HakkaCL/hakka/blob/main/NOTICE.md)。

@@ -118,7 +118,7 @@ def lookup_char(
     """Look up all readings of a single Chinese character in `dialect`.
 
     Supports both Traditional and Simplified characters seamlessly across all
-    229 varieties (1 standard, 10 core, 6 official Taiwan MOE, and 212 MCPDict).
+    229 varieties (1 standard, 10 core, 6 Taiwan MOE, and 212 MCPDict).
     """
     if not char:
         return []

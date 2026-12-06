@@ -1,4 +1,4 @@
-"""Tests for the six official Taiwanese Hakka varieties (`tier="taiwan"`)."""
+"""Tests for the six Taiwanese Hakka varieties (`tier="taiwan"`)."""
 
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def test_taiwan_tier_registry_nansixian_tone_and_legacy_aliases() -> None:
     assert len(pyhakka.list_dialects(has_words=True)) == 16
     assert len(pyhakka.list_dialects(has_words=False)) == 213
 
-    # South Sixian officially has Yin-ping = 24 in MOE
+    # South Sixian has Yin-ping = 24 in MOE Taiwan Hakka Dictionary
     assert pyhakka.get_dialect("nansixian").tone_value_for("1") == "24"
 
     # Legacy `mcp:` aliases still resolve transparently

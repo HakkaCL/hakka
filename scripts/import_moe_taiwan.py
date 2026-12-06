@@ -5,7 +5,7 @@ Strict copyright / CC BY-ND 3.0 TW hygiene:
   - Reads ONLY the factual lexical fields (`詞目`, `詞性`, `音讀`).
   - NEVER reads or outputs definitions (`釋義`), example sentences (`例句`),
     synonyms/antonyms, or editorial commentary.
-  - Converts official MOE Taiwan Hakka Pinyin + Chao tone values into canonical
+  - Converts MOE Taiwan Hakka Pinyin + Chao tone values into canonical
     H++ (`hpp`) and IPA (`ipa`) for all six Taiwanese Hakka varieties (`tier="taiwan"`):
       四縣腔 (`tw-sixian`)
       南四縣腔 (`tw-nansixian`)
@@ -362,7 +362,7 @@ def export_variety(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Extract factual char & word TSVs from official MOE Taiwanese Hakka ODS files."
+        description="Extract factual char & word TSVs from MOE Taiwan Hakka Dictionary ODS files."
     )
     parser.add_argument("--ods-dir", type=Path, default=DEFAULT_ODS_DIR)
     parser.add_argument("--chars-out-dir", type=Path, default=ROOT / "data/taiwan_chars")
