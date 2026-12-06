@@ -212,6 +212,6 @@ A `SandhiResult` contains `syllables`, `changes` (each with `index`, `char`,
 ## License
 
 MIT for code. Bundled dialect metadata derives from HakkaCL curated tables
-(`standard`/`core`, CC BY 4.0), direct MOE Taiwan Hakka Dictionary metadata
+(`standard`/`core`, CC BY 4.0), MOE Taiwan Hakka Dictionary metadata
 (`taiwan`, CC BY-ND 3.0 TW), and MCPDict (`mcpdict`, MIT); see each record's
 `license` and `reference` fields as well as [`NOTICE.md`](https://github.com/HakkaCL/hakka/blob/main/NOTICE.md).
