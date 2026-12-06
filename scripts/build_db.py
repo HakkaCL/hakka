@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Deterministic compiler for PyHakka's bundled SQLite database.
 
-Compiles curated char/word tables from Hakka-Char-Tables (CC BY 4.0) and
-Hakka-Word-Tables (CC BY 4.0), together with the 218 Hakka varieties from
-MCPDict (MIT), into a compact, indexed, read-only SQLite database at
-`src/pyhakka/data/hakka.sqlite3` plus `src/pyhakka/data/manifest.json`.
+Compiles curated char/word tables from Hakka-Char-Tables and
+Hakka-Word-Tables (CC BY 4.0), direct single-char and multi-char entries for the
+six Taiwanese Hakka varieties from MOE Taiwan Hakka Dictionary (CC BY-ND 3.0 TW),
+and the remaining 212 Hakka varieties from MCPDict (MIT), into a compact,
+indexed, read-only SQLite database at `src/pyhakka/data/hakka.sqlite3` plus
+`src/pyhakka/data/manifest.json`.
 """
 
 from __future__ import annotations
@@ -298,38 +300,253 @@ CORE_DIALECTS: list[dict[str, Any]] = [
     },
 ]
 
+# Canonical metadata for the 6 official Taiwanese MOE Hakka varieties (`tier="taiwan"`).
+# Both characters and words derive directly from official MOE 《臺灣客語辭典》
+# factual word/character–pronunciation data (CC BY-ND 3.0 TW).
+TAIWAN_DIALECTS: list[dict[str, Any]] = [
+    {
+        "slug": "tw-sixian",
+        "name_trad": "臺灣四縣腔",
+        "name_simp": "台湾四县腔",
+        "char_file": "sixian.tsv",
+        "word_file": "sixian.tsv",
+        "subgroup": "客家話－粵臺片－梅惠小片",
+        "location": "臺灣/苗栗",
+        "lat": 24.566879,
+        "lon": 120.830761,
+        "is_island": 1,
+        "tones": {
+            "1": {"name": "陰平", "value": "24"},
+            "2": {"name": "陽平", "value": "11"},
+            "3": {"name": "上聲", "value": "31"},
+            "5": {"name": "去聲", "value": "55"},
+            "7": {"name": "陰入", "value": "2"},
+            "8": {"name": "陽入", "value": "5"},
+        },
+        "aliases": [
+            "tw-sixian",
+            "sixian",
+            "四縣",
+            "四县",
+            "臺灣四縣",
+            "台灣四縣",
+            "臺灣四縣腔",
+            "台灣四縣腔",
+            "台湾四县",
+            "台湾四县腔",
+            "mcp:臺灣四縣腔",
+            "mcp:台湾四县腔",
+        ],
+        "reference": "中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
+        "license": "CC BY-ND 3.0 TW",
+    },
+    {
+        "slug": "tw-nansixian",
+        "name_trad": "臺灣南四縣腔",
+        "name_simp": "台湾南四县腔",
+        "char_file": "nansixian.tsv",
+        "word_file": "nansixian.tsv",
+        "subgroup": "客家話－粵臺片－梅惠小片",
+        "location": "臺灣/屏東/新埤、佳冬、長治、麒洛、內埔、竹田、鹽埔、萬巒、高樹",
+        "lat": 22.473447,
+        "lon": 120.560255,
+        "is_island": 1,
+        "tones": {
+            "1": {"name": "陰平", "value": "24"},
+            "2": {"name": "陽平", "value": "11"},
+            "3": {"name": "上聲", "value": "31"},
+            "5": {"name": "去聲", "value": "55"},
+            "7": {"name": "陰入", "value": "2"},
+            "8": {"name": "陽入", "value": "5"},
+        },
+        "aliases": [
+            "tw-nansixian",
+            "nansixian",
+            "南四縣",
+            "南四县",
+            "臺灣南四縣",
+            "台灣南四縣",
+            "臺灣南四縣腔",
+            "台灣南四縣腔",
+            "台湾南四县",
+            "台湾南四县腔",
+            "mcp:臺灣南四縣腔",
+            "mcp:台湾南四县腔",
+        ],
+        "reference": "中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
+        "license": "CC BY-ND 3.0 TW",
+    },
+    {
+        "slug": "tw-hailu",
+        "name_trad": "臺灣海陸腔",
+        "name_simp": "台湾海陆腔",
+        "char_file": "hailu.tsv",
+        "word_file": "hailu.tsv",
+        "subgroup": "客家話－海陸片",
+        "location": "臺灣/桃園、新竹",
+        "lat": 24.902334,
+        "lon": 120.986627,
+        "is_island": 1,
+        "tones": {
+            "1": {"name": "陰平", "value": "53"},
+            "2": {"name": "陽平", "value": "55"},
+            "3": {"name": "上聲", "value": "24"},
+            "5": {"name": "陰去", "value": "11"},
+            "6": {"name": "陽去", "value": "33"},
+            "7": {"name": "陰入", "value": "5"},
+            "8": {"name": "陽入", "value": "2"},
+        },
+        "aliases": [
+            "tw-hailu",
+            "hailu",
+            "海陸",
+            "海陆",
+            "臺灣海陸",
+            "台灣海陸",
+            "臺灣海陸腔",
+            "台灣海陸腔",
+            "台湾海陆",
+            "台湾海陆腔",
+            "mcp:臺灣海陸腔",
+            "mcp:台湾海陆腔",
+        ],
+        "reference": "中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
+        "license": "CC BY-ND 3.0 TW",
+    },
+    {
+        "slug": "tw-dabu",
+        "name_trad": "臺灣大埔腔",
+        "name_simp": "台湾大埔腔",
+        "char_file": "dabu.tsv",
+        "word_file": "dabu.tsv",
+        "subgroup": "客家話－粵臺片－梅惠小片",
+        "location": "臺灣/臺中/東勢",
+        "lat": 24.258694,
+        "lon": 120.828167,
+        "is_island": 1,
+        "tones": {
+            "1": {"name": "陰平", "value": "33"},
+            "1c": {"name": "超陰平", "value": "35"},
+            "2": {"name": "陽平", "value": "113"},
+            "3": {"name": "上聲", "value": "31"},
+            "5": {"name": "去聲", "value": "53"},
+            "7": {"name": "陰入", "value": "21"},
+            "8": {"name": "陽入", "value": "54"},
+        },
+        "aliases": [
+            "tw-dabu",
+            "dongshi",
+            "東勢",
+            "东势",
+            "臺中東勢",
+            "台中东势",
+            "臺灣大埔",
+            "台灣大埔",
+            "臺灣大埔腔",
+            "台灣大埔腔",
+            "台湾大埔",
+            "台湾大埔腔",
+            "mcp:臺中東勢",
+            "mcp:台中东势",
+        ],
+        "reference": "中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
+        "license": "CC BY-ND 3.0 TW",
+    },
+    {
+        "slug": "tw-raoping",
+        "name_trad": "臺灣饒平腔",
+        "name_simp": "台湾饶平腔",
+        "char_file": "raoping.tsv",
+        "word_file": "raoping.tsv",
+        "subgroup": "客家話－汀州片",
+        "location": "臺灣/新竹、桃園、苗栗",
+        "lat": 24.317287,
+        "lon": 120.836268,
+        "is_island": 0,
+        "tones": {
+            "1": {"name": "陰平", "value": "11"},
+            "2": {"name": "陽平", "value": "55"},
+            "3": {"name": "上聲", "value": "53"},
+            "5": {"name": "去聲", "value": "24"},
+            "7": {"name": "陰入", "value": "2"},
+            "8": {"name": "陽入", "value": "5"},
+        },
+        "aliases": [
+            "tw-raoping",
+            "raoping",
+            "饒平",
+            "饶平",
+            "臺灣饒平",
+            "台灣饒平",
+            "臺灣饒平腔",
+            "台灣饒平腔",
+            "台湾饶平",
+            "台湾饶平腔",
+            "mcp:臺灣饒平腔",
+            "mcp:台湾饶平腔",
+        ],
+        "reference": "中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
+        "license": "CC BY-ND 3.0 TW",
+    },
+    {
+        "slug": "tw-zhaoan",
+        "name_trad": "臺灣詔安腔",
+        "name_simp": "台湾诏安腔",
+        "char_file": "zhaoan.tsv",
+        "word_file": "zhaoan.tsv",
+        "subgroup": "客家話－汀州片",
+        "location": "臺灣/雲林/二崙、崙背/來惠（二崙）、崙前（崙背）",
+        "lat": 23.765374,
+        "lon": 120.369813,
+        "is_island": 0,
+        "tones": {
+            "1": {"name": "陰平", "value": "11"},
+            "2": {"name": "陽平", "value": "53"},
+            "3": {"name": "上聲", "value": "31"},
+            "5": {"name": "去聲", "value": "55"},
+            "7": {"name": "陰入", "value": "24"},
+            "8": {"name": "陽入", "value": "43"},
+        },
+        "aliases": [
+            "tw-zhaoan",
+            "zhaoan",
+            "詔安",
+            "诏安",
+            "臺灣詔安",
+            "台灣詔安",
+            "臺灣詔安腔",
+            "台灣詔安腔",
+            "台湾诏安",
+            "台湾诏安腔",
+            "mcp:臺灣詔安腔",
+            "mcp:台湾诏安腔",
+        ],
+        "reference": "中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
+        "license": "CC BY-ND 3.0 TW",
+    },
+]
+
+# Taiwan varieties are sourced directly from official MOE data (tier="taiwan"),
+# so skip their duplicate entries in MCPDict.
+TAIWAN_MCP_EXCLUDED: frozenset[str] = frozenset(
+    {
+        "臺灣四縣腔",
+        "臺灣南四縣腔",
+        "臺灣海陸腔",
+        "臺中東勢",
+        "臺灣饒平腔",
+        "臺灣詔安腔",
+    }
+)
+
 # Extra human-friendly aliases pointing to notable MCPDict Hakka varieties.
 MCP_EXTRA_ALIASES: dict[str, list[str]] = {
-    "臺灣四縣腔": ["sixian", "tw-sixian", "四縣", "四县", "臺灣四縣", "台湾四县", "台湾四县腔"],
-    "臺灣南四縣腔": ["nansixian", "tw-nansixian", "南四縣", "南四县", "臺灣南四縣", "台湾南四县"],
-    "臺灣海陸腔": ["hailu", "tw-hailu", "海陸", "海陆", "臺灣海陸", "台湾海陆", "台湾海陆腔"],
-    "臺中東勢": [
-        "tw-dabu",
-        "dongshi",
-        "東勢",
-        "东势",
-        "臺灣大埔",
-        "臺灣大埔腔",
-        "台湾大埔",
-        "台湾大埔腔",
-    ],
-    "臺灣饒平腔": ["raoping", "tw-raoping", "饒平", "饶平", "臺灣饒平", "台湾饶平"],
-    "臺灣詔安腔": ["zhaoan", "tw-zhaoan", "詔安", "诏安", "臺灣詔安", "台湾诏安"],
     "陸河": ["luhe", "陆河"],
     "惠州": ["huizhou", "惠州"],
     "1860新安": ["1860-xinan", "1860新安"],
     "1900梅惠": ["1900-meihui", "1900梅惠"],
     "1919汀州": ["1919-tingzhou", "1919汀州"],
     "1926綜合": ["1926-zonghe", "1926綜合", "1926综合"],
-}
-
-TAIWAN_WORD_TSVS: dict[str, str] = {
-    "mcp:臺灣四縣腔": "sixian.tsv",
-    "mcp:臺灣南四縣腔": "nansixian.tsv",
-    "mcp:臺灣海陸腔": "hailu.tsv",
-    "mcp:臺中東勢": "dabu.tsv",
-    "mcp:臺灣饒平腔": "raoping.tsv",
-    "mcp:臺灣詔安腔": "zhaoan.tsv",
 }
 
 
@@ -472,6 +689,7 @@ def build_database(
     out_db: Path,
     out_manifest: Path,
     out_spec_dialects: Path | None = None,
+    taiwan_chars_root: Path | None = None,
     taiwan_words_root: Path | None = None,
     out_js_dialects: Path | None = None,
     out_rust_dialects: Path | None = None,
@@ -719,14 +937,145 @@ def build_database(
             }
         )
 
-    # 2. Load 218 MCPDict Hakka varieties (MIT)
+    # 2. Load 6 Taiwanese MOE Hakka varieties (tier="taiwan", CC BY-ND 3.0 TW)
+    taiwan_stats: list[dict[str, Any]] = []
+    for spec in TAIWAN_DIALECTS:
+        did = next_id
+        next_id += 1
+
+        tw_char_rows: list[tuple[Any, ...]] = []
+        tw_char_seq: dict[str, int] = {}
+        if taiwan_chars_root is not None:
+            tw_char_path = taiwan_chars_root / spec["char_file"]
+            if tw_char_path.exists():
+                with tw_char_path.open("r", encoding="utf-8") as fh:
+                    for line in fh:
+                        line = line.rstrip("\r\n")
+                        if not line or line.startswith(("#", "char\t")):
+                            continue
+                        parts = line.split("\t")
+                        if len(parts) < 3:
+                            continue
+                        ch = parts[0]
+                        hpp = parts[1] or None
+                        ipa = parts[2]
+                        form = parts[3] if len(parts) > 3 and parts[3] else None
+                        source = parts[4] if len(parts) > 4 and parts[4] else None
+                        note = parts[5] if len(parts) > 5 and parts[5] else None
+                        seq = tw_char_seq.get(ch, 0)
+                        tw_char_seq[ch] = seq + 1
+                        tw_char_rows.append(
+                            (ch, did, seq, hpp, ipa, form, None, source, note)
+                        )
+                        if cc_t2s is not None and len(ch) == 1:
+                            s = cc_t2s.convert(ch)
+                            if s != ch and len(s) == 1:
+                                simp_trad_pairs.add((s, ch))
+
+        tw_word_rows: list[tuple[Any, ...]] = []
+        tw_word_seq: dict[str, int] = {}
+        if taiwan_words_root is not None:
+            tw_word_path = taiwan_words_root / spec["word_file"]
+            if tw_word_path.exists():
+                with tw_word_path.open("r", encoding="utf-8") as fh:
+                    for line in fh:
+                        line = line.rstrip("\r\n")
+                        if not line or line.startswith(("#", "word\t")):
+                            continue
+                        parts = line.split("\t")
+                        if len(parts) < 5:
+                            continue
+                        word = parts[0]
+                        hpp = parts[1]
+                        ipa = parts[2]
+                        char_len = int(parts[3])
+                        entry_type = parts[4]
+                        source = parts[5] if len(parts) > 5 and parts[5] else None
+                        note = parts[6] if len(parts) > 6 and parts[6] else None
+                        word_simp_raw = to_simp(word)
+                        word_simp = word_simp_raw if word_simp_raw != word else None
+                        seq = tw_word_seq.get(word, 0)
+                        tw_word_seq[word] = seq + 1
+                        tw_word_rows.append(
+                            (
+                                did,
+                                word,
+                                seq,
+                                word_simp,
+                                hpp,
+                                ipa,
+                                char_len,
+                                entry_type,
+                                source,
+                                note,
+                            )
+                        )
+                        if cc_t2s is not None:
+                            for c_t, c_s in zip(word, word_simp_raw, strict=False):
+                                if c_t != c_s:
+                                    simp_trad_pairs.add((c_s, c_t))
+
+        cur.execute(
+            """
+            INSERT INTO dialects (
+                id, slug, name_trad, name_simp, tier, subgroup, location, lat, lon,
+                is_island, is_historical, tones_json, use_tone_value, has_words,
+                char_count, word_count, source_license, reference
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                did,
+                spec["slug"],
+                spec["name_trad"],
+                spec["name_simp"],
+                "taiwan",
+                spec["subgroup"],
+                spec["location"],
+                spec["lat"],
+                spec["lon"],
+                spec["is_island"],
+                0,
+                json.dumps(spec["tones"], ensure_ascii=False, separators=(",", ":")),
+                0,
+                1 if tw_word_rows else 0,
+                len(tw_char_rows),
+                len(tw_word_rows),
+                spec["license"],
+                spec["reference"],
+            ),
+        )
+        if tw_char_rows:
+            cur.executemany(
+                "INSERT INTO char_readings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                tw_char_rows,
+            )
+        if tw_word_rows:
+            cur.executemany(
+                "INSERT INTO word_readings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                tw_word_rows,
+            )
+
+        register_alias(spec["slug"], did, overwrite=True)
+        for al in spec["aliases"]:
+            register_alias(al, did, overwrite=True)
+
+        taiwan_stats.append(
+            {
+                "slug": spec["slug"],
+                "tier": "taiwan",
+                "char_rows": len(tw_char_rows),
+                "word_rows": len(tw_word_rows),
+            }
+        )
+
+    # 3. Load remaining 212 MCPDict Hakka varieties (MIT)
     mcp_meta_path = mcpdict_root / "data" / "_詳情.客家.json"
     mcp_meta = json.loads(mcp_meta_path.read_text(encoding="utf-8"))
     mcp_total_rows = 0
-    taiwan_word_rows_count = 0
-    taiwan_word_dialects = 0
 
     for short_name in sorted(mcp_meta.keys()):
+        if short_name in TAIWAN_MCP_EXCLUDED:
+            continue
         info = mcp_meta[short_name]
         tsv_path = mcpdict_root / "data" / f"{short_name}.tsv"
         if not tsv_path.exists():
@@ -781,58 +1130,6 @@ def build_database(
                         )
                     )
 
-        tw_word_rows: list[tuple[Any, ...]] = []
-        tw_word_seq: dict[str, int] = {}
-        tw_tsv_name = TAIWAN_WORD_TSVS.get(slug)
-        if taiwan_words_root is not None and tw_tsv_name is not None:
-            tw_path = taiwan_words_root / tw_tsv_name
-            if tw_path.exists():
-                taiwan_word_dialects += 1
-                with tw_path.open("r", encoding="utf-8") as fh:
-                    for line in fh:
-                        line = line.rstrip("\r\n")
-                        if not line or line.startswith(("#", "word\t")):
-                            continue
-                        parts = line.split("\t")
-                        if len(parts) < 5:
-                            continue
-                        word = parts[0]
-                        hpp = parts[1]
-                        ipa = parts[2]
-                        char_len = int(parts[3])
-                        entry_type = parts[4]
-                        source = parts[5] if len(parts) > 5 and parts[5] else None
-                        note = parts[6] if len(parts) > 6 and parts[6] else None
-                        word_simp_raw = to_simp(word)
-                        word_simp = word_simp_raw if word_simp_raw != word else None
-                        seq = tw_word_seq.get(word, 0)
-                        tw_word_seq[word] = seq + 1
-                        tw_word_rows.append(
-                            (
-                                did,
-                                word,
-                                seq,
-                                word_simp,
-                                hpp,
-                                ipa,
-                                char_len,
-                                entry_type,
-                                source,
-                                note,
-                            )
-                        )
-                        if cc_t2s is not None:
-                            for c_t, c_s in zip(word, word_simp_raw, strict=False):
-                                if c_t != c_s:
-                                    simp_trad_pairs.add((c_s, c_t))
-
-        dialect_license = "MIT / CC BY-ND 3.0 TW" if tw_word_rows else "MIT"
-        if tw_word_rows:
-            reference = (
-                "單字：MCPDict（MIT，原據《臺灣客語辭典》）；"
-                "整詞：中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）"
-            )
-
         cur.execute(
             """
             INSERT INTO dialects (
@@ -855,10 +1152,10 @@ def build_database(
                 is_historical,
                 json.dumps(tones, ensure_ascii=False, separators=(",", ":")),
                 use_tone_value,
-                1 if tw_word_rows else 0,
+                0,
                 len(char_rows),
-                len(tw_word_rows),
-                dialect_license,
+                0,
+                "MIT",
                 reference,
             ),
         )
@@ -866,12 +1163,6 @@ def build_database(
             "INSERT INTO char_readings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
             char_rows,
         )
-        if tw_word_rows:
-            cur.executemany(
-                "INSERT INTO word_readings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                tw_word_rows,
-            )
-            taiwan_word_rows_count += len(tw_word_rows)
         mcp_total_rows += len(char_rows)
 
         # Register mcp:<trad>, mcp:<simp>, plus bare names if not shadowing core dialects
@@ -913,11 +1204,15 @@ def build_database(
 
     total_core_chars = sum(d["char_rows"] for d in dialect_stats)
     total_core_words = sum(d["word_rows"] for d in dialect_stats)
+    total_taiwan_chars = sum(d["char_rows"] for d in taiwan_stats)
+    total_taiwan_words = sum(d["word_rows"] for d in taiwan_stats)
     standard_dialects = 1 if std_char_rows_count > 0 else 0
+    taiwan_dialects = len(taiwan_stats)
     total_dialects = next_id - 1
-    mcpdict_dialects = total_dialects - len(CORE_DIALECTS) - standard_dialects
+    mcpdict_dialects = total_dialects - len(CORE_DIALECTS) - taiwan_dialects - standard_dialects
 
-    total_word_rows_all = std_word_rows_count + total_core_words + taiwan_word_rows_count
+    total_char_rows_all = std_char_rows_count + total_core_chars + total_taiwan_chars + mcp_total_rows
+    total_word_rows_all = std_word_rows_count + total_core_words + total_taiwan_words
 
     meta_kv = {
         "schema_version": "2",
@@ -925,8 +1220,9 @@ def build_database(
         "default_scheme": "hpp",
         "standard_dialects": str(standard_dialects),
         "core_dialects": str(len(CORE_DIALECTS)),
+        "taiwan_dialects": str(taiwan_dialects),
         "mcpdict_dialects": str(mcpdict_dialects),
-        "total_char_rows": str(std_char_rows_count + total_core_chars + mcp_total_rows),
+        "total_char_rows": str(total_char_rows_all),
         "total_word_rows": str(total_word_rows_all),
         "simp_trad_pairs": str(len(simp_trad_pairs)),
     }
@@ -1021,15 +1317,17 @@ def build_database(
         "counts": {
             "standard_dialects": standard_dialects,
             "core_dialects": len(CORE_DIALECTS),
+            "taiwan_dialects": taiwan_dialects,
             "mcpdict_dialects": mcpdict_dialects,
             "total_dialects": total_dialects,
             "standard_char_rows": std_char_rows_count,
             "standard_word_rows": std_word_rows_count,
             "core_char_rows": total_core_chars,
             "core_word_rows": total_core_words,
+            "taiwan_char_rows": total_taiwan_chars,
+            "taiwan_word_rows": total_taiwan_words,
             "mcpdict_char_rows": mcp_total_rows,
-            "taiwan_word_rows": taiwan_word_rows_count,
-            "total_char_rows": std_char_rows_count + total_core_chars + mcp_total_rows,
+            "total_char_rows": total_char_rows_all,
             "total_word_rows": total_word_rows_all,
             "simp_trad_pairs": len(simp_trad_pairs),
             "aliases": len(alias_map),
@@ -1051,20 +1349,22 @@ def build_database(
                 "dialects": sum(1 for d in dialect_stats if d["word_rows"] > 0),
                 "rows": total_core_words,
             },
+            "MOE-Taiwan-Hakka-Dictionary": {
+                "license": "CC BY-ND 3.0 TW",
+                "url": "https://hakkadict.moe.edu.tw/resource_download/",
+                "dialects": taiwan_dialects,
+                "char_rows": total_taiwan_chars,
+                "word_rows": total_taiwan_words,
+                "note": "Factual character & word-pronunciation pairs only (no definitions or examples).",
+            },
             "MCPDict": {
                 "license": "MIT",
                 "dialects": mcpdict_dialects,
                 "rows": mcp_total_rows,
             },
-            "MOE-Taiwan-Hakka-Dictionary": {
-                "license": "CC BY-ND 3.0 TW",
-                "url": "https://hakkadict.moe.edu.tw/resource_download/",
-                "dialects": taiwan_word_dialects,
-                "rows": taiwan_word_rows_count,
-                "note": "Factual word-pronunciation pairs only (no definitions or examples).",
-            },
         },
         "core_dialects": dialect_stats,
+        "taiwan_dialects": taiwan_stats,
     }
     out_manifest.write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -1111,6 +1411,11 @@ def main() -> None:
         default=root / "spec/dialects.json",
     )
     parser.add_argument(
+        "--taiwan-chars",
+        type=Path,
+        default=root / "data/taiwan_chars",
+    )
+    parser.add_argument(
         "--taiwan-words",
         type=Path,
         default=root / "data/taiwan_words",
@@ -1134,6 +1439,7 @@ def main() -> None:
         args.out_db,
         args.out_manifest,
         args.out_spec_dialects,
+        args.taiwan_chars,
         args.taiwan_words,
         args.out_js_dialects,
         args.out_rust_dialects,

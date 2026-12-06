@@ -104,7 +104,8 @@ test("dialect registry: defaults, counts, tiers, and filters", () => {
   assert.equal(getDialect("huiyang").tier, "standard");
   assert.equal(listDialects({ tier: "standard" }).length, 1);
   assert.equal(listDialects({ tier: "core" }).length, 10);
-  assert.equal(listDialects({ tier: "mcpdict" }).length, 218);
+  assert.equal(listDialects({ tier: "taiwan" }).length, 6);
+  assert.equal(listDialects({ tier: "mcpdict" }).length, 212);
   assert.ok(listDialects({ historicalOnly: true }).length >= 4);
   assert.ok(listDialects({ islandsOnly: true }).length >= 40);
   assert.ok(listDialects({ subgroup: "粵臺片" }).length > 0);
@@ -126,10 +127,12 @@ test("dialect registry: aliases in traditional, simplified, and abbreviations", 
     ["五華", "wuhua"],
     ["大埔", "dabu-baihou"],
     ["hk", "hongkong-newterritories"],
-    ["sixian", "mcp:臺灣四縣腔"],
-    ["tw-dabu", "mcp:臺中東勢"],
-    ["臺灣大埔腔", "mcp:臺中東勢"],
-    ["台湾海陆", "mcp:臺灣海陸腔"],
+    ["sixian", "tw-sixian"],
+    ["mcp:臺灣四縣腔", "tw-sixian"],
+    ["tw-dabu", "tw-dabu"],
+    ["臺灣大埔腔", "tw-dabu"],
+    ["臺中東勢", "tw-dabu"],
+    ["台湾海陆", "tw-hailu"],
     ["1860新安", "mcp:1860新安"],
   ];
   for (const [alias, slug] of aliases) {
@@ -230,9 +233,9 @@ test("sandhi registry and profiles", () => {
   assert.ok("meixian" in supported);
   assert.deepEqual(supported.meixian, ["standard", "traditional"]);
   assert.deepEqual(supported.changting, ["standard", "rao"]);
-  assert.ok("mcp:臺灣四縣腔" in supported);
-  assert.ok("mcp:臺灣南四縣腔" in supported);
-  assert.ok("mcp:臺灣海陸腔" in supported);
+  assert.ok("tw-sixian" in supported);
+  assert.ok("tw-nansixian" in supported);
+  assert.ok("tw-hailu" in supported);
   assert.ok("dabu-baihou" in supported);
   assert.ok(!("huiyang" in supported));
 

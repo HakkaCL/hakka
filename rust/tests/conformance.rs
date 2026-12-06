@@ -447,21 +447,21 @@ const CONVERT_CASES: &[ConvertCase] = &[
         input: "ngai2 he5 hag7 ga1 ngin2",
         src: "hpp",
         dst: "hpp_diacritic",
-        dialect: "mcp:臺灣四縣腔",
+        dialect: "tw-sixian",
         expected: "ngaiˇ he hagˋ gaˊ nginˇ",
     },
     ConvertCase {
         input: "ngaiˇ he hagˋ gaˊ nginˇ",
         src: "hpp_diacritic",
         dst: "hpp",
-        dialect: "mcp:臺灣四縣腔",
+        dialect: "tw-sixian",
         expected: "ngai2 he5 hag7 ga1 ngin2",
     },
     ConvertCase {
         input: "ngai2 he5 hag7 ga1 ngin2",
         src: "hpp",
         dst: "hpp_diacritic",
-        dialect: "mcp:臺灣海陸腔",
+        dialect: "tw-hailu",
         expected: "ngai heˇ hag gaˋ ngin",
     },
 ];
@@ -565,7 +565,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
     },
     SandhiCase {
         input: "san1 go1",
-        dialect: "mcp:臺灣四縣腔",
+        dialect: "tw-sixian",
         chars: "山歌",
         profile: "standard",
         expected_hpp: "san2 go1",
@@ -574,7 +574,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
     },
     SandhiCase {
         input: "san1 hau3",
-        dialect: "mcp:臺灣四縣腔",
+        dialect: "tw-sixian",
         chars: "山好",
         profile: "standard",
         expected_hpp: "san1 hau3",
@@ -583,7 +583,7 @@ const SANDHI_CASES: &[SandhiCase] = &[
     },
     SandhiCase {
         input: "hau3 siid8 fan5",
-        dialect: "mcp:臺灣海陸腔",
+        dialect: "tw-hailu",
         chars: "好食飯",
         profile: "standard",
         expected_hpp: "hau6 siid7 fan5",
@@ -650,13 +650,13 @@ fn sandhi_vectors_all_match() {
 }
 
 #[test]
-fn dialect_registry_has_229_varieties_and_859_aliases() {
+fn dialect_registry_has_229_varieties_and_871_aliases() {
     let dialects = list_dialects();
     assert_eq!(dialects.len(), 229);
-    assert_eq!(alias_count(), 859);
+    assert_eq!(alias_count(), 871);
 
     let alias_total: usize = dialects.iter().map(|dialect| dialect.aliases.len()).sum();
-    assert_eq!(alias_total, 859);
+    assert_eq!(alias_total, 871);
 
     let standard = dialects
         .iter()
@@ -666,13 +666,18 @@ fn dialect_registry_has_229_varieties_and_859_aliases() {
         .iter()
         .filter(|dialect| dialect.tier == "core")
         .count();
+    let taiwan = dialects
+        .iter()
+        .filter(|dialect| dialect.tier == "taiwan")
+        .count();
     let mcpdict = dialects
         .iter()
         .filter(|dialect| dialect.tier == "mcpdict")
         .count();
     assert_eq!(standard, 1);
     assert_eq!(core, 10);
-    assert_eq!(mcpdict, 218);
+    assert_eq!(taiwan, 6);
+    assert_eq!(mcpdict, 212);
 }
 
 #[test]
@@ -681,13 +686,12 @@ fn dialect_lookup_resolves_slugs_names_and_aliases() {
     assert_eq!(get_dialect("").unwrap().slug, "huiyang");
     assert_eq!(get_dialect("HUIYANG").unwrap().slug, "huiyang");
     assert_eq!(get_dialect("標準惠陽").unwrap().slug, "huiyang");
-    assert_eq!(get_dialect("sixian").unwrap().slug, "mcp:臺灣四縣腔");
-    assert_eq!(get_dialect("tw-dabu").unwrap().slug, "mcp:臺中東勢");
-    assert_eq!(get_dialect("臺灣大埔腔").unwrap().slug, "mcp:臺中東勢");
-    assert_eq!(
-        get_dialect("mcp:臺灣海陸腔").unwrap().slug,
-        "mcp:臺灣海陸腔"
-    );
+    assert_eq!(get_dialect("sixian").unwrap().slug, "tw-sixian");
+    assert_eq!(get_dialect("mcp:臺灣四縣腔").unwrap().slug, "tw-sixian");
+    assert_eq!(get_dialect("tw-dabu").unwrap().slug, "tw-dabu");
+    assert_eq!(get_dialect("臺灣大埔腔").unwrap().slug, "tw-dabu");
+    assert_eq!(get_dialect("臺中東勢").unwrap().slug, "tw-dabu");
+    assert_eq!(get_dialect("mcp:臺灣海陸腔").unwrap().slug, "tw-hailu");
     assert_eq!(get_dialect("梅縣話").unwrap().slug, "meixian");
     assert!(get_dialect("definitely-not-a-dialect").is_err());
 }
@@ -704,7 +708,7 @@ fn dialect_tone_lookups_are_exact() {
     assert_eq!(changting.tone_value_for("6"), "21");
     assert_eq!(changting.tone_value_for("8"), "");
 
-    let sixian = get_dialect("mcp:臺灣四縣腔").unwrap();
+    let sixian = get_dialect("tw-sixian").unwrap();
     assert_eq!(sixian.tone_value_for("1"), "24");
     assert_eq!(sixian.name_trad, "臺灣四縣腔");
 }

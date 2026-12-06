@@ -1,23 +1,25 @@
 {
   "schema_version": 2,
   "db_file": "hakka.sqlite3",
-  "db_bytes": 52617216,
-  "db_sha256": "92400c196fbfd7ea96e8d21286f46d87c313a938deb8fdac0def87705ae5012f",
+  "db_bytes": 51703808,
+  "db_sha256": "90451a26ebad5cf8793a23152168e790c4d8c99031adbbce2a39d3adfac76b55",
   "counts": {
     "standard_dialects": 1,
     "core_dialects": 10,
-    "mcpdict_dialects": 218,
+    "taiwan_dialects": 6,
+    "mcpdict_dialects": 212,
     "total_dialects": 229,
     "standard_char_rows": 12528,
     "standard_word_rows": 26634,
     "core_char_rows": 64859,
     "core_word_rows": 120202,
-    "mcpdict_char_rows": 628461,
+    "taiwan_char_rows": 22504,
     "taiwan_word_rows": 89489,
-    "total_char_rows": 705848,
+    "mcpdict_char_rows": 605097,
+    "total_char_rows": 704988,
     "total_word_rows": 236325,
     "simp_trad_pairs": 3316,
-    "aliases": 859
+    "aliases": 871
   },
   "sources": {
     "Standard-Huiyang": {
@@ -36,17 +38,18 @@
       "dialects": 9,
       "rows": 120202
     },
-    "MCPDict": {
-      "license": "MIT",
-      "dialects": 218,
-      "rows": 628461
-    },
     "MOE-Taiwan-Hakka-Dictionary": {
       "license": "CC BY-ND 3.0 TW",
       "url": "https://hakkadict.moe.edu.tw/resource_download/",
       "dialects": 6,
-      "rows": 89489,
-      "note": "Factual word-pronunciation pairs only (no definitions or examples)."
+      "char_rows": 22504,
+      "word_rows": 89489,
+      "note": "Factual character & word-pronunciation pairs only (no definitions or examples)."
+    },
+    "MCPDict": {
+      "license": "MIT",
+      "dialects": 212,
+      "rows": 605097
     }
   },
   "core_dialects": [
@@ -109,6 +112,44 @@
       "tier": "core",
       "char_rows": 12485,
       "word_rows": 26634
+    }
+  ],
+  "taiwan_dialects": [
+    {
+      "slug": "tw-sixian",
+      "tier": "taiwan",
+      "char_rows": 3856,
+      "word_rows": 14859
+    },
+    {
+      "slug": "tw-nansixian",
+      "tier": "taiwan",
+      "char_rows": 3807,
+      "word_rows": 15386
+    },
+    {
+      "slug": "tw-hailu",
+      "tier": "taiwan",
+      "char_rows": 3859,
+      "word_rows": 15052
+    },
+    {
+      "slug": "tw-dabu",
+      "tier": "taiwan",
+      "char_rows": 3832,
+      "word_rows": 14701
+    },
+    {
+      "slug": "tw-raoping",
+      "tier": "taiwan",
+      "char_rows": 3746,
+      "word_rows": 15135
+    },
+    {
+      "slug": "tw-zhaoan",
+      "tier": "taiwan",
+      "char_rows": 3404,
+      "word_rows": 14356
     }
   ]
 }

@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Extract factual word-pronunciation tables from MOE 《臺灣客語辭典》 ODS files.
+"""Extract factual char & word tables from MOE 《臺灣客語辭典》 ODS files.
 
 Strict copyright / CC BY-ND 3.0 TW hygiene:
   - Reads ONLY the factual lexical fields (`詞目`, `詞性`, `音讀`).
   - NEVER reads or outputs definitions (`釋義`), example sentences (`例句`),
     synonyms/antonyms, or editorial commentary.
   - Converts official MOE Taiwan Hakka Pinyin + Chao tone values into canonical
-    H++ (`hpp`) and IPA (`ipa`) for all six Taiwanese Hakka varieties:
-      四縣腔 (`mcp:臺灣四縣腔`)
-      南四縣腔 (`mcp:臺灣南四縣腔`)
-      海陸腔 (`mcp:臺灣海陸腔`)
-      大埔腔 (`mcp:臺中東勢`)
-      饒平腔 (`mcp:臺灣饒平腔`)
-      詔安腔 (`mcp:臺灣詔安腔`)
+    H++ (`hpp`) and IPA (`ipa`) for all six Taiwanese Hakka varieties (`tier="taiwan"`):
+      四縣腔 (`tw-sixian`)
+      南四縣腔 (`tw-nansixian`)
+      海陸腔 (`tw-hailu`)
+      大埔腔 (`tw-dabu`)
+      饒平腔 (`tw-raoping`)
+      詔安腔 (`tw-zhaoan`)
 """
 
 from __future__ import annotations
@@ -53,28 +53,28 @@ class VarietySpec:
 VARIETIES: tuple[VarietySpec, ...] = (
     VarietySpec(
         kind="四縣腔",
-        slug="mcp:臺灣四縣腔",
+        slug="tw-sixian",
         ods_name="四縣腔詞條詞目文字.ods",
         tsv_name="sixian.tsv",
         tone_map={"24": "1", "11": "2", "31": "3", "55": "5", "2": "7", "5": "8"},
     ),
     VarietySpec(
         kind="南四縣腔",
-        slug="mcp:臺灣南四縣腔",
+        slug="tw-nansixian",
         ods_name="南四縣腔詞條詞目文字.ods",
         tsv_name="nansixian.tsv",
         tone_map={"24": "1", "11": "2", "31": "3", "55": "5", "2": "7", "5": "8"},
     ),
     VarietySpec(
         kind="海陸腔",
-        slug="mcp:臺灣海陸腔",
+        slug="tw-hailu",
         ods_name="海陸腔詞條詞目文字.ods",
         tsv_name="hailu.tsv",
         tone_map={"53": "1", "55": "2", "24": "3", "11": "5", "33": "6", "5": "7", "2": "8"},
     ),
     VarietySpec(
         kind="大埔腔",
-        slug="mcp:臺中東勢",
+        slug="tw-dabu",
         ods_name="大埔腔詞條詞目文字.ods",
         tsv_name="dabu.tsv",
         tone_map={
@@ -89,14 +89,14 @@ VARIETIES: tuple[VarietySpec, ...] = (
     ),
     VarietySpec(
         kind="饒平腔",
-        slug="mcp:臺灣饒平腔",
+        slug="tw-raoping",
         ods_name="饒平腔詞條詞目文字.ods",
         tsv_name="raoping.tsv",
         tone_map={"11": "1", "55": "2", "53": "3", "24": "5", "2": "7", "5": "8"},
     ),
     VarietySpec(
         kind="詔安腔",
-        slug="mcp:臺灣詔安腔",
+        slug="tw-zhaoan",
         ods_name="詔安腔詞條詞目文字.ods",
         tsv_name="zhaoan.tsv",
         tone_map={"11": "1", "53": "2", "31": "3", "55": "5", "24": "7", "43": "8"},
@@ -156,7 +156,8 @@ def count_char_len(word: str) -> int:
 
 
 def clean_word(raw_word: str) -> str:
-    word = raw_word.replace("\ue76f", "𦢊")
+    # Normalize MOE PUA glyphs (`\ue76f` & `\U000ff545`) for U+2688A `𦢊`
+    word = raw_word.replace("\ue76f", "𦢊").replace("\U000ff545", "𦢊")
     word = word.replace("\xa0", "").replace("\u3000", "").strip()
     return word
 
@@ -277,83 +278,112 @@ def parse_pron_variants(
     return results
 
 
-def export_variety(ods_dir: Path, out_dir: Path, spec: VarietySpec) -> dict[str, int]:
+def export_variety(
+    ods_dir: Path,
+    chars_out_dir: Path,
+    words_out_dir: Path,
+    spec: VarietySpec,
+) -> dict[str, int]:
     rows = read_ods_rows(ods_dir / spec.ods_name)
     if not rows:
         raise ValueError(f"Empty ODS sheet: {spec.ods_name}")
     data_rows = rows[1:]
 
-    seen_readings: set[tuple[str, str]] = set()
-    output_lines = [
+    seen_chars: set[tuple[str, str]] = set()
+    char_lines = [
+        f"# dialect_slug\t{spec.slug}",
+        "# license\tCC BY-ND 3.0 TW",
+        "# source\t中華民國教育部《臺灣客語辭典》（僅提取客觀單字與讀音對照，不含釋義與例句）",
+        "char\thpp\tipa\tform\tsource\tnote",
+    ]
+    unique_char_set: set[str] = set()
+    emitted_chars = 0
+
+    seen_words: set[tuple[str, str]] = set()
+    word_lines = [
         f"# dialect_slug\t{spec.slug}",
         "# license\tCC BY-ND 3.0 TW",
         "# source\t中華民國教育部《臺灣客語辭典》（僅提取客觀詞條與讀音對照，不含釋義與例句）",
         "word\thpp\tipa\tchar_len\tentry_type\tsource\tnote",
     ]
-
-    word_set: set[str] = set()
-    skipped_single = 0
+    unique_word_set: set[str] = set()
+    emitted_words = 0
     skipped_square = 0
-    emitted = 0
 
     for row in data_rows:
         raw_word = row[1] if len(row) > 1 else ""
         pos = row[2] if len(row) > 2 else ""
         raw_pron = row[4] if len(row) > 4 else ""
 
-        word = clean_word(raw_word)
-        if not word or len(word) < 2:
-            skipped_single += 1
+        entry = clean_word(raw_word)
+        if not entry:
             continue
-        if "□" in word:
+        if "□" in entry:
             skipped_square += 1
             continue
 
-        char_len = count_char_len(word)
-        entry_type = classify_entry_type(word, pos)
-        variants = parse_pron_variants(word, raw_pron, spec)
-        for hpp, note in variants:
-            key = (word, hpp)
-            if key in seen_readings:
-                continue
-            seen_readings.add(key)
-            ipa = convert(hpp, src="hpp", dst="ipa", dialect=spec.slug)
-            output_lines.append(
-                f"{word}\t{hpp}\t{ipa}\t{char_len}\t{entry_type}\t臺灣客語辭典\t{note}"
-            )
-            word_set.add(word)
-            emitted += 1
+        variants = parse_pron_variants(entry, raw_pron, spec)
+        if len(entry) == 1:
+            for hpp, note in variants:
+                key = (entry, hpp)
+                if key in seen_chars:
+                    continue
+                seen_chars.add(key)
+                ipa = convert(hpp, src="hpp", dst="ipa", dialect=spec.slug)
+                char_lines.append(f"{entry}\t{hpp}\t{ipa}\t通\t臺灣客語辭典\t{note}")
+                unique_char_set.add(entry)
+                emitted_chars += 1
+        else:
+            char_len = count_char_len(entry)
+            entry_type = classify_entry_type(entry, pos)
+            for hpp, note in variants:
+                key = (entry, hpp)
+                if key in seen_words:
+                    continue
+                seen_words.add(key)
+                ipa = convert(hpp, src="hpp", dst="ipa", dialect=spec.slug)
+                word_lines.append(
+                    f"{entry}\t{hpp}\t{ipa}\t{char_len}\t{entry_type}\t臺灣客語辭典\t{note}"
+                )
+                unique_word_set.add(entry)
+                emitted_words += 1
 
-    out_path = out_dir / spec.tsv_name
-    out_path.write_text("\n".join(output_lines) + "\n", encoding="utf-8")
+    (chars_out_dir / spec.tsv_name).write_text("\n".join(char_lines) + "\n", encoding="utf-8")
+    (words_out_dir / spec.tsv_name).write_text("\n".join(word_lines) + "\n", encoding="utf-8")
     return {
         "raw_rows": len(data_rows),
-        "skipped_single": skipped_single,
+        "emitted_chars": emitted_chars,
+        "unique_chars": len(unique_char_set),
+        "emitted_words": emitted_words,
+        "unique_words": len(unique_word_set),
         "skipped_square": skipped_square,
-        "emitted_rows": emitted,
-        "unique_words": len(word_set),
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Extract factual word-reading TSVs from official MOE Taiwanese Hakka ODS files."
+        description="Extract factual char & word TSVs from official MOE Taiwanese Hakka ODS files."
     )
     parser.add_argument("--ods-dir", type=Path, default=DEFAULT_ODS_DIR)
-    parser.add_argument("--out-dir", type=Path, default=ROOT / "data/taiwan_words")
+    parser.add_argument("--chars-out-dir", type=Path, default=ROOT / "data/taiwan_chars")
+    parser.add_argument("--words-out-dir", type=Path, default=ROOT / "data/taiwan_words")
     args = parser.parse_args()
 
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    total_rows = 0
+    args.chars_out_dir.mkdir(parents=True, exist_ok=True)
+    args.words_out_dir.mkdir(parents=True, exist_ok=True)
+    total_chars = 0
+    total_words = 0
     for spec in VARIETIES:
-        stats = export_variety(args.ods_dir, args.out_dir, spec)
-        total_rows += stats["emitted_rows"]
+        stats = export_variety(args.ods_dir, args.chars_out_dir, args.words_out_dir, spec)
+        total_chars += stats["emitted_chars"]
+        total_words += stats["emitted_words"]
         print(
             f"{spec.kind} ({spec.slug} -> {spec.tsv_name}): "
-            f"rows={stats['emitted_rows']}, unique_words={stats['unique_words']}, "
-            f"skipped_single={stats['skipped_single']}, skipped_square={stats['skipped_square']}"
+            f"chars={stats['emitted_chars']} ({stats['unique_chars']} uniq), "
+            f"words={stats['emitted_words']} ({stats['unique_words']} uniq), "
+            f"skipped_square={stats['skipped_square']}"
         )
-    print(f"Total factual Taiwan word readings extracted: {total_rows}")
+    print(f"Total MOE Taiwan readings extracted: {total_chars} chars, {total_words} words")
 
 
 if __name__ == "__main__":

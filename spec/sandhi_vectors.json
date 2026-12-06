@@ -116,7 +116,7 @@
     },
     {
       "input": "san1 go1",
-      "dialect": "mcp:臺灣四縣腔",
+      "dialect": "tw-sixian",
       "chars": "山歌",
       "profile": "standard",
       "expected_hpp": "san2 go1",
@@ -130,7 +130,7 @@
     },
     {
       "input": "san1 hau3",
-      "dialect": "mcp:臺灣四縣腔",
+      "dialect": "tw-sixian",
       "chars": "山好",
       "profile": "standard",
       "expected_hpp": "san1 hau3",
@@ -142,7 +142,7 @@
     },
     {
       "input": "hau3 siid8 fan5",
-      "dialect": "mcp:臺灣海陸腔",
+      "dialect": "tw-hailu",
       "chars": "好食飯",
       "profile": "standard",
       "expected_hpp": "hau6 siid7 fan5",

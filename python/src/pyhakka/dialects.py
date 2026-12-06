@@ -30,7 +30,7 @@ class DialectInfo:
     slug: str
     name_trad: str
     name_simp: str
-    tier: str  # "standard" | "core" | "mcpdict"
+    tier: str  # "standard" | "core" | "taiwan" | "mcpdict"
     subgroup: str | None
     location: str | None
     lat: float | None
@@ -157,7 +157,7 @@ def list_dialects(
     sql = "SELECT * FROM dialects"
     if clauses:
         sql += " WHERE " + " AND ".join(clauses)
-    sql += " ORDER BY CASE tier WHEN 'standard' THEN 0 WHEN 'core' THEN 1 ELSE 2 END, id"
+    sql += " ORDER BY CASE tier WHEN 'standard' THEN 0 WHEN 'core' THEN 1 WHEN 'taiwan' THEN 2 ELSE 3 END, id"
 
     conn = get_connection()
     return [_row_to_dialect(r) for r in conn.execute(sql, params).fetchall()]

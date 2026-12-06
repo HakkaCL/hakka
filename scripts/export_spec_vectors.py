@@ -75,9 +75,9 @@ def main() -> None:
         ("zhu1", "hpp", "ipa", "wuhua"),
         ("tɕiʔ7 ɬam1 tʃye3 ʝa2 ʔiu1 hiũʔ7 ɣa2 tɕyn1", "ipa", "hpp", "huiyang"),
         ("jih7 slam1 zhye3 ra2 'iu1 hiunnh7 gha2 jyn1", "hpp", "ipa", "huiyang"),
-        ("ngai2 he5 hag7 ga1 ngin2", "hpp", "hpp_diacritic", "mcp:臺灣四縣腔"),
-        ("ngaiˇ he hagˋ gaˊ nginˇ", "hpp_diacritic", "hpp", "mcp:臺灣四縣腔"),
-        ("ngai2 he5 hag7 ga1 ngin2", "hpp", "hpp_diacritic", "mcp:臺灣海陸腔"),
+        ("ngai2 he5 hag7 ga1 ngin2", "hpp", "hpp_diacritic", "tw-sixian"),
+        ("ngaiˇ he hagˋ gaˊ nginˇ", "hpp_diacritic", "hpp", "tw-sixian"),
+        ("ngai2 he5 hag7 ga1 ngin2", "hpp", "hpp_diacritic", "tw-hailu"),
     ]
     converted = [
         {
@@ -104,9 +104,9 @@ def main() -> None:
         ("tiem2 tiem2 li3", "wuhua", "甜甜哩", "standard"),
         ("hau3 shii3", "changting", "好使", "standard"),
         ("da3 gi5", "changting", "打記", "rao"),
-        ("san1 go1", "mcp:臺灣四縣腔", "山歌", "standard"),
-        ("san1 hau3", "mcp:臺灣四縣腔", "山好", "standard"),
-        ("hau3 siid8 fan5", "mcp:臺灣海陸腔", "好食飯", "standard"),
+        ("san1 go1", "tw-sixian", "山歌", "standard"),
+        ("san1 hau3", "tw-sixian", "山好", "standard"),
+        ("hau3 siid8 fan5", "tw-hailu", "好食飯", "standard"),
         ("rhid7 ha5", "dabu-baihou", "一下", "standard"),
         ("gim1 ngid7", "huiyang", "今日", "standard"),
     ]

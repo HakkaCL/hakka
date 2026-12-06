@@ -462,7 +462,7 @@ static HONGKONG_NEWTERRITORIES_PROFILE: DialectPhonProfile = DialectPhonProfile 
 };
 
 static SIXIAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
-    slug: "mcp:臺灣四縣腔",
+    slug: "tw-sixian",
     sibilant_series: "postalveolar",
     o_ipa: "o",
     e_ipa: "e",
@@ -478,7 +478,7 @@ static SIXIAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
 };
 
 static NANSIXIAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
-    slug: "mcp:臺灣南四縣腔",
+    slug: "tw-nansixian",
     sibilant_series: "postalveolar",
     o_ipa: "o",
     e_ipa: "e",
@@ -494,7 +494,7 @@ static NANSIXIAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
 };
 
 static HAILU_PROFILE: DialectPhonProfile = DialectPhonProfile {
-    slug: "mcp:臺灣海陸腔",
+    slug: "tw-hailu",
     sibilant_series: "postalveolar",
     o_ipa: "o",
     e_ipa: "e",
@@ -510,7 +510,7 @@ static HAILU_PROFILE: DialectPhonProfile = DialectPhonProfile {
 };
 
 static DABU_TW_PROFILE: DialectPhonProfile = DialectPhonProfile {
-    slug: "mcp:臺中東勢",
+    slug: "tw-dabu",
     sibilant_series: "postalveolar",
     o_ipa: "o",
     e_ipa: "e",
@@ -526,7 +526,7 @@ static DABU_TW_PROFILE: DialectPhonProfile = DialectPhonProfile {
 };
 
 static RAOPING_PROFILE: DialectPhonProfile = DialectPhonProfile {
-    slug: "mcp:臺灣饒平腔",
+    slug: "tw-raoping",
     sibilant_series: "postalveolar",
     o_ipa: "o",
     e_ipa: "e",
@@ -542,7 +542,7 @@ static RAOPING_PROFILE: DialectPhonProfile = DialectPhonProfile {
 };
 
 static ZHAOAN_PROFILE: DialectPhonProfile = DialectPhonProfile {
-    slug: "mcp:臺灣詔安腔",
+    slug: "tw-zhaoan",
     sibilant_series: "postalveolar",
     o_ipa: "o",
     e_ipa: "e",
@@ -572,12 +572,12 @@ pub fn get_phon_profile(slug: &str) -> &'static DialectPhonProfile {
         "huidong-daling" => &HUIDONG_DALING_PROFILE,
         "shenzhen-baoan" => &SHENZHEN_BAOAN_PROFILE,
         "hongkong-newterritories" => &HONGKONG_NEWTERRITORIES_PROFILE,
-        "mcp:臺灣四縣腔" => &SIXIAN_PROFILE,
-        "mcp:臺灣南四縣腔" => &NANSIXIAN_PROFILE,
-        "mcp:臺灣海陸腔" => &HAILU_PROFILE,
-        "mcp:臺中東勢" => &DABU_TW_PROFILE,
-        "mcp:臺灣饒平腔" => &RAOPING_PROFILE,
-        "mcp:臺灣詔安腔" => &ZHAOAN_PROFILE,
+        "tw-sixian" | "mcp:臺灣四縣腔" => &SIXIAN_PROFILE,
+        "tw-nansixian" | "mcp:臺灣南四縣腔" => &NANSIXIAN_PROFILE,
+        "tw-hailu" | "mcp:臺灣海陸腔" => &HAILU_PROFILE,
+        "tw-dabu" | "mcp:臺中東勢" => &DABU_TW_PROFILE,
+        "tw-raoping" | "mcp:臺灣饒平腔" => &RAOPING_PROFILE,
+        "tw-zhaoan" | "mcp:臺灣詔安腔" => &ZHAOAN_PROFILE,
         _ => &DEFAULT_PHON_PROFILE,
     }
 }

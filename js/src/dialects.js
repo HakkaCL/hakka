@@ -150,7 +150,7 @@ export function getDialect(name = DEFAULT_DIALECT) {
 
 /**
  * @typedef {object} ListDialectsOptions
- * @property {string} [tier] Exact tier: `standard`, `core`, or `mcpdict`.
+ * @property {string} [tier] Exact tier: `standard`, `core`, `taiwan`, or `mcpdict`.
  * @property {string} [subgroup] Substring match against the dialect subgroup.
  * @property {boolean} [hasWords] Require (or exclude) dialects with word data.
  * @property {boolean} [has_words] Snake-case alias of `hasWords`.

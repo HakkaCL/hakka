@@ -193,7 +193,8 @@ def _cmd_info(args: argparse.Namespace) -> int:
     print(f"Schemes: {', '.join(CANONICAL_SCHEMES)}")
     print(
         f"Database: {counts.get('standard_dialects', 0)} standard + "
-        f"{counts['core_dialects']} curated core + "
+        f"{counts['core_dialects']} core + "
+        f"{counts.get('taiwan_dialects', 0)} taiwan + "
         f"{counts['mcpdict_dialects']} MCPDict = {counts['total_dialects']} total"
     )
     print(
@@ -233,7 +234,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_cmp = sub.add_parser("compare", help="Compare a character across multiple Hakka dialects")
     p_cmp.add_argument("char", help="Single character")
     p_cmp.add_argument("--dialects", default=None, help="Comma-separated dialect slugs/aliases")
-    p_cmp.add_argument("--tier", default="core", choices=("standard", "core", "mcpdict", "all"))
+    p_cmp.add_argument(
+        "--tier", default="core", choices=("standard", "core", "taiwan", "mcpdict", "all")
+    )
     p_cmp.add_argument("-s", "--scheme", default=DEFAULT_SCHEME, help="Output scheme")
     p_cmp.add_argument("--json", action="store_true", help="Output JSON")
     p_cmp.set_defaults(func=_cmd_compare)
@@ -262,7 +265,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     # dialects
     p_dl = sub.add_parser("dialects", help="List available Hakka varieties")
-    p_dl.add_argument("--tier", default=None, choices=("standard", "core", "mcpdict"))
+    p_dl.add_argument("--tier", default=None, choices=("standard", "core", "taiwan", "mcpdict"))
     p_dl.add_argument("--subgroup", default=None, help="Filter by subgroup substring")
     p_dl.add_argument("--with-words", action="store_true", help="Only dialects with word tables")
     p_dl.add_argument("--historical", action="store_true", help="Only historical varieties")

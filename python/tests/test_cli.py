@@ -24,6 +24,18 @@ def test_cli_info_and_dialects(capsys: pytest.CaptureFixture[str]) -> None:
     ds = json.loads(capsys.readouterr().out)
     assert len(ds) == 10
 
+    assert main(["dialects", "--tier", "taiwan", "--json"]) == 0
+    tw_ds = json.loads(capsys.readouterr().out)
+    assert len(tw_ds) == 6
+    assert {d["slug"] for d in tw_ds} == {
+        "tw-sixian",
+        "tw-nansixian",
+        "tw-hailu",
+        "tw-dabu",
+        "tw-raoping",
+        "tw-zhaoan",
+    }
+
 
 def test_cli_convert_lookup_compare_sandhi_search(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["convert", "tien1 ngin2", "--from", "hpp", "--to", "ipa"]) == 0

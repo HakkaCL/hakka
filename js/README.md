@@ -7,7 +7,8 @@ sandhi.
 - Pure ESM, zero runtime dependencies.
 - Node.js >= 18 and modern browsers/bundlers.
 - 229 bundled Hakka varieties: 1 standard default (`huiyang`), 10 curated core
-  dialects, and 218 MCPDict varieties (859 total aliases).
+  dialects, 6 MOE Taiwanese varieties (`tier: "taiwan"`), and 212 MCPDict
+  varieties (871 total aliases).
 - Hand-written TypeScript declarations.
 - Data is bundled with the package; no network or database access is required.
 
@@ -67,14 +68,15 @@ getDialect().slug;              // "huiyang"
 getDialect("梅縣").slug;        // "meixian"
 getDialect("梅县").slug;        // "meixian"
 getDialect("hk").slug;          // "hongkong-newterritories"
-getDialect("sixian").slug;      // "mcp:臺灣四縣腔"
-getDialect("tw-dabu").slug;     // "mcp:臺中東勢" (distinct from "dabu" -> Guangdong dabu-baihou)
+getDialect("sixian").slug;      // "tw-sixian"
+getDialect("tw-dabu").slug;     // "tw-dabu" (distinct from "dabu" -> Guangdong dabu-baihou)
 getDialect("1860新安").slug;    // "mcp:1860新安"
 
 listDialects().length;                          // 229
 listDialects({ tier: "standard" }).length;      // 1
 listDialects({ tier: "core" }).length;          // 10
-listDialects({ tier: "mcpdict" }).length;       // 218
+listDialects({ tier: "taiwan" }).length;        // 6
+listDialects({ tier: "mcpdict" }).length;       // 212
 listDialects({ hasWords: true }).length;        // 16 (standard + 9 core + 6 Taiwan)
 listDialects({ historicalOnly: true }).length;  // 4
 listDialects({ islandsOnly: true }).length;     // 96
@@ -164,10 +166,10 @@ applySandhi("pag8 sied7 sied7 li3", { dialect: "wuhua", chars: "白雪雪哩" })
 applySandhi("hau3 shii3", "changting").hpp;
 // "hau2 shii3"
 
-applySandhi("san1 go1", "mcp:臺灣四縣腔").hpp;
+applySandhi("san1 go1", "tw-sixian").hpp;
 // "san2 go1"
 
-applySandhi("hau3 siid8 fan5", "mcp:臺灣海陸腔").hpp;
+applySandhi("hau3 siid8 fan5", "tw-hailu").hpp;
 // "hau6 siid7 fan5"
 ```
 
@@ -178,9 +180,9 @@ Supported profiles:
 | `meixian` | `standard`, `traditional` | 陰平 44 → 45 before 陽平/上聲/陰入; traditional 去聲 52 → 55 |
 | `wuhua` | `standard` | Suffix 哩 progressive assimilation and 3 → 1 (55) |
 | `changting` | `standard`, `rao` | 上聲 3 + 3 → 2; optional 饒長溶 profiles |
-| `mcp:臺灣四縣腔` | `standard` | 陰平 1 → 2 before 1/2/7 |
-| `mcp:臺灣南四縣腔` | `standard` | 陰平 1 → 2 before 1/2/7 |
-| `mcp:臺灣海陸腔` | `standard` | 上聲 3 → 6 and 陽入 8 → 7 non-finally |
+| `tw-sixian` | `standard` | 陰平 1 → 2 before 1/2/7 |
+| `tw-nansixian` | `standard` | 陰平 1 → 2 before 1/2/7 |
+| `tw-hailu` | `standard` | 上聲 3 → 6 and 陽入 8 → 7 non-finally |
 | `dabu-baihou` | `standard` | Explicit no-sandhi pass-through |
 
 All other dialects, including the default `huiyang`, pass through unchanged.
@@ -209,7 +211,7 @@ A `SandhiResult` contains `syllables`, `changes` (each with `index`, `char`,
 
 ## License
 
-MIT. Bundled dialect metadata derives from HakkaCL curated tables (CC BY 4.0),
-MCPDict (MIT), and word-count/license references for six Taiwanese varieties from
-the MOE Taiwan Hakka Dictionary (CC BY-ND 3.0 TW); see each record's `license`
-and `reference` fields as well as [`NOTICE.md`](https://github.com/HakkaCL/hakka/blob/main/NOTICE.md).
+MIT for code. Bundled dialect metadata derives from HakkaCL curated tables
+(`standard`/`core`, CC BY 4.0), direct MOE Taiwan Hakka Dictionary metadata
+(`taiwan`, CC BY-ND 3.0 TW), and MCPDict (`mcpdict`, MIT); see each record's
+`license` and `reference` fields as well as [`NOTICE.md`](https://github.com/HakkaCL/hakka/blob/main/NOTICE.md).

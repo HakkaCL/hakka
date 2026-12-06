@@ -10,10 +10,12 @@ def test_dialect_registry_and_aliases() -> None:
     all_d = pyhakka.list_dialects()
     std_d = pyhakka.list_dialects(tier="standard")
     core_d = pyhakka.list_dialects(tier="core")
+    tw_d = pyhakka.list_dialects(tier="taiwan")
     mcp_d = pyhakka.list_dialects(tier="mcpdict")
     assert len(std_d) == 1
     assert len(core_d) == 10
-    assert len(mcp_d) == 218
+    assert len(tw_d) == 6
+    assert len(mcp_d) == 212
     assert len(all_d) == 229
 
     # Default is Standard Huiyang
@@ -26,8 +28,10 @@ def test_dialect_registry_and_aliases() -> None:
     assert pyhakka.get_dialect("梅縣").slug == "meixian"
     assert pyhakka.get_dialect("长汀").slug == "changting"
     assert pyhakka.get_dialect("hk").slug == "hongkong-newterritories"
-    assert pyhakka.get_dialect("sixian").slug == "mcp:臺灣四縣腔"
-    assert pyhakka.get_dialect("台湾海陆").slug == "mcp:臺灣海陸腔"
+    assert pyhakka.get_dialect("sixian").slug == "tw-sixian"
+    assert pyhakka.get_dialect("mcp:臺灣四縣腔").slug == "tw-sixian"
+    assert pyhakka.get_dialect("台湾海陆").slug == "tw-hailu"
+    assert pyhakka.get_dialect("tw-dabu").slug == "tw-dabu"
     assert pyhakka.get_dialect("1860新安").slug == "mcp:1860新安"
 
     hist = pyhakka.list_dialects(historical_only=True)
@@ -128,7 +132,7 @@ def test_compare_dialects() -> None:
         "meixian",
         "changting",
         "hongkong-newterritories",
-        "mcp:臺灣四縣腔",
+        "tw-sixian",
         "mcp:1860新安",
     ]
     assert all(len(v) >= 1 for v in custom.values())

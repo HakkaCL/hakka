@@ -298,35 +298,70 @@ export const DIALECT_PHON_PROFILES = Object.freeze({
     e_ipa: "e",
     hpp_diacritics: DEFAULT_HPP_DIACRITICS,
   }),
-  "mcp:臺灣四縣腔": profile("mcp:臺灣四縣腔", {
+  "tw-sixian": profile("tw-sixian", {
     o_ipa: "o",
     e_ipa: "e",
     ii_closed_as_schwa: true,
     hpp_diacritics: SIXIAN_DIACRITICS,
   }),
-  "mcp:臺灣南四縣腔": profile("mcp:臺灣南四縣腔", {
+  "tw-nansixian": profile("tw-nansixian", {
     o_ipa: "o",
     e_ipa: "e",
     ii_closed_as_schwa: true,
     hpp_diacritics: SIXIAN_DIACRITICS,
   }),
-  "mcp:臺灣海陸腔": profile("mcp:臺灣海陸腔", {
+  "tw-hailu": profile("tw-hailu", {
     sibilant_series: "postalveolar",
     o_ipa: "o",
     e_ipa: "e",
     hpp_diacritics: HAILU_DIACRITICS,
   }),
-  "mcp:臺中東勢": profile("mcp:臺中東勢", {
+  "tw-dabu": profile("tw-dabu", {
     o_ipa: "o",
     e_ipa: "e",
     hpp_diacritics: DABU_TW_DIACRITICS,
   }),
-  "mcp:臺灣饒平腔": profile("mcp:臺灣饒平腔", {
+  "tw-raoping": profile("tw-raoping", {
     o_ipa: "o",
     e_ipa: "e",
     hpp_diacritics: RAOPING_DIACRITICS,
   }),
-  "mcp:臺灣詔安腔": profile("mcp:臺灣詔安腔", {
+  "tw-zhaoan": profile("tw-zhaoan", {
+    o_ipa: "o",
+    e_ipa: "e",
+    ee_ipa: "ɛ",
+    o_oo_contrast: true,
+    hpp_diacritics: ZHAOAN_DIACRITICS,
+  }),
+  "mcp:臺灣四縣腔": profile("tw-sixian", {
+    o_ipa: "o",
+    e_ipa: "e",
+    ii_closed_as_schwa: true,
+    hpp_diacritics: SIXIAN_DIACRITICS,
+  }),
+  "mcp:臺灣南四縣腔": profile("tw-nansixian", {
+    o_ipa: "o",
+    e_ipa: "e",
+    ii_closed_as_schwa: true,
+    hpp_diacritics: SIXIAN_DIACRITICS,
+  }),
+  "mcp:臺灣海陸腔": profile("tw-hailu", {
+    sibilant_series: "postalveolar",
+    o_ipa: "o",
+    e_ipa: "e",
+    hpp_diacritics: HAILU_DIACRITICS,
+  }),
+  "mcp:臺中東勢": profile("tw-dabu", {
+    o_ipa: "o",
+    e_ipa: "e",
+    hpp_diacritics: DABU_TW_DIACRITICS,
+  }),
+  "mcp:臺灣饒平腔": profile("tw-raoping", {
+    o_ipa: "o",
+    e_ipa: "e",
+    hpp_diacritics: RAOPING_DIACRITICS,
+  }),
+  "mcp:臺灣詔安腔": profile("tw-zhaoan", {
     o_ipa: "o",
     e_ipa: "e",
     ee_ipa: "ɛ",

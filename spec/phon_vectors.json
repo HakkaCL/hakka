@@ -432,21 +432,21 @@
       "input": "ngai2 he5 hag7 ga1 ngin2",
       "src": "hpp",
       "dst": "hpp_diacritic",
-      "dialect": "mcp:臺灣四縣腔",
+      "dialect": "tw-sixian",
       "expected": "ngaiˇ he hagˋ gaˊ nginˇ"
     },
     {
       "input": "ngaiˇ he hagˋ gaˊ nginˇ",
       "src": "hpp_diacritic",
       "dst": "hpp",
-      "dialect": "mcp:臺灣四縣腔",
+      "dialect": "tw-sixian",
       "expected": "ngai2 he5 hag7 ga1 ngin2"
     },
     {
       "input": "ngai2 he5 hag7 ga1 ngin2",
       "src": "hpp",
       "dst": "hpp_diacritic",
-      "dialect": "mcp:臺灣海陸腔",
+      "dialect": "tw-hailu",
       "expected": "ngai heˇ hag gaˋ ngin"
     }
   ]

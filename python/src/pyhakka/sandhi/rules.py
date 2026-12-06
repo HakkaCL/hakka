@@ -56,9 +56,9 @@ SUPPORTED_SANDHI: dict[str, tuple[str, ...]] = {
     "meixian": ("standard", "traditional"),
     "wuhua": ("standard",),
     "changting": ("standard", "rao"),
-    "mcp:臺灣四縣腔": ("standard",),
-    "mcp:臺灣南四縣腔": ("standard",),
-    "mcp:臺灣海陸腔": ("standard",),
+    "tw-sixian": ("standard",),
+    "tw-nansixian": ("standard",),
+    "tw-hailu": ("standard",),
     "dabu-baihou": ("standard",),
 }
 
@@ -352,9 +352,9 @@ def apply_sandhi(
         out, changes = _apply_wuhua(syl_list, char_list, profile)
     elif slug == "changting":
         out, changes = _apply_changting(syl_list, char_list, profile)
-    elif slug in ("mcp:臺灣四縣腔", "mcp:臺灣南四縣腔"):
+    elif slug in ("tw-sixian", "tw-nansixian", "mcp:臺灣四縣腔", "mcp:臺灣南四縣腔"):
         out, changes = _apply_sixian(syl_list, char_list, profile)
-    elif slug == "mcp:臺灣海陸腔":
+    elif slug in ("tw-hailu", "mcp:臺灣海陸腔"):
         out, changes = _apply_hailu(syl_list, char_list, profile)
     elif slug == "dabu-baihou":
         out, changes = syl_list, []

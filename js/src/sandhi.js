@@ -26,9 +26,9 @@ export const SUPPORTED_SANDHI = Object.freeze({
   meixian: Object.freeze(["standard", "traditional"]),
   wuhua: Object.freeze(["standard"]),
   changting: Object.freeze(["standard", "rao"]),
-  "mcp:臺灣四縣腔": Object.freeze(["standard"]),
-  "mcp:臺灣南四縣腔": Object.freeze(["standard"]),
-  "mcp:臺灣海陸腔": Object.freeze(["standard"]),
+  "tw-sixian": Object.freeze(["standard"]),
+  "tw-nansixian": Object.freeze(["standard"]),
+  "tw-hailu": Object.freeze(["standard"]),
   "dabu-baihou": Object.freeze(["standard"]),
 });
 
@@ -384,9 +384,14 @@ export function applySandhi(syllables, dialectOrOptions = DEFAULT_DIALECT, optio
     [out, changes] = applyWuhua(syllableList, chars, profileName);
   } else if (slug === "changting") {
     [out, changes] = applyChangting(syllableList, chars, profileName);
-  } else if (slug === "mcp:臺灣四縣腔" || slug === "mcp:臺灣南四縣腔") {
+  } else if (
+    slug === "tw-sixian" ||
+    slug === "tw-nansixian" ||
+    slug === "mcp:臺灣四縣腔" ||
+    slug === "mcp:臺灣南四縣腔"
+  ) {
     [out, changes] = applySixian(syllableList, chars, profileName);
-  } else if (slug === "mcp:臺灣海陸腔") {
+  } else if (slug === "tw-hailu" || slug === "mcp:臺灣海陸腔") {
     [out, changes] = applyHailu(syllableList, chars, profileName);
   } else {
     // Dabu Baihou and dialects without encoded rules pass through unchanged.

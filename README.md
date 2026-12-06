@@ -37,11 +37,11 @@ cargo add hakka
 ## 核心能力
 
 - **多方案記音解析與無損互轉（`phon`）**：以 **Hakka Pinyin Plus (H++)**（中文稱**擴展客家語拼音方案**／**擴展客拼**；scheme：`hpp`）為標準中間層，支援與國際音標（`ipa` / `ipa_value` / `ipa_chao`）、聲調符號版（`hpp_diacritic`）、廣東客家話拼音（`gd`）、香港本土語言保育協會羅馬字（`hkilang`）之間雙向互轉與聲韻調切分。規範詳見 [docs/hpp-spec.md](docs/hpp-spec.md)。
-- **229 個客家方言點覆蓋（`dialects` / `lexicon`）**：按字表來源分為 3 個 `tier`，另以 `has_words` 標記是否具備整詞詞庫（合計 **16 點具整詞詞庫**、**705,848 字條**、**236,325 詞條**）：
+- **229 個客家方言點覆蓋（`dialects` / `lexicon`）**：按來源劃分為 4 個純淨 `tier`，另以 `has_words` 標記是否具備整詞詞庫（合計 **16 點具整詞詞庫**、**704,988 字條**、**236,325 詞條**、**871 個別名**）：
   - **標準點（`tier="standard"`，1 點）**：`huiyang`（標準惠陽腔，六調 `44/11/31/53/1/5`，12,528 字／26,634 詞，預設腔調）；
   - **核心精校點（`tier="core"`，10 點）**：梅縣、長汀、興寧、五華、大埔百侯、惠陽淡水、惠陽 1987、惠東大嶺、深圳寶安、香港新界（源自 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) 64,859 字條 ＋ [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) 9 點共 120,202 詞條）；
-  - **擴展方言點（`tier="mcpdict"`，218 點）**：單字表源自 [MCPDict](https://github.com/osfans/MCPDict) 客家話板塊（628,461 字條），含臺灣六腔、閩西、贛南、粵北、方言島、16 點畬話及 4 個歷史音系斷面；
-  - **臺灣六腔整詞資料（`has_words=True`，附於 `tier="mcpdict"` 之臺灣六腔）**：四縣、南四縣、海陸、大埔（臺中東勢）、饒平、詔安另收錄源自中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW）之 89,489 筆客觀「詞目—讀音」對照（不含釋義／例句）；
+  - **臺灣官方六腔（`tier="taiwan"`，6 點，`has_words=True`）**：四縣、南四縣、海陸、大埔（臺中東勢）、饒平、詔安；單字與整詞皆**直接提取自中華民國教育部《臺灣客語辭典》官方 `.ods`**（CC BY-ND 3.0 TW，共 **22,504 字條／89,489 詞條**客觀字詞讀音對照，不含釋義／例句）；
+  - **擴展方言點（`tier="mcpdict"`，212 點）**：源自 [MCPDict](https://github.com/osfans/MCPDict) 客家話板塊（605,097 字條，MIT），涵蓋閩西、贛南、粵北、方言島、16 點畬話及 4 個歷史音系斷面；
   - 內置確定性簡繁橋接（3,316 組對映），繁體與簡體皆可直接查字、查詞、同音反查與跨點對比。
 - **連讀變調與音段同化引擎（`sandhi`）**：內置梅縣（`standard` / `traditional`）、五華（「哩」字六類韻尾順同化與變調）、長汀（`standard` / `rao`）、臺灣四縣／南四縣、臺灣海陸與大埔百侯規則。詳見 [docs/sandhi-rules.md](docs/sandhi-rules.md)。
 
@@ -49,14 +49,14 @@ cargo add hakka
 
 ## 臺灣六腔別名速查（注意區分 `dabu` 與 `tw-dabu`）
 
-| 腔調 | 資料庫 `slug` | 常用別名 | 字條／詞條 | 調類重點／注意事項 |
+| 腔調 | 資料庫 `slug` | 常用別名（含舊相容名） | 字條／詞條 | 調類重點／注意事項 |
 |---|---|---|---:|---|
-| 臺灣四縣腔 | `mcp:臺灣四縣腔` | `sixian`、`tw-sixian`、`四縣` | 3,960 / 14,859 | 陰平 `24`、支持四縣連讀變調 |
-| 臺灣南四縣腔 | `mcp:臺灣南四縣腔` | `nansixian`、`tw-nansixian`、`南四縣` | 3,903 / 15,386 | 支持四縣連讀變調 |
-| 臺灣海陸腔 | `mcp:臺灣海陸腔` | `hailu`、`tw-hailu`、`海陸` | 3,968 / 15,052 | 7 調含陽去 `6` (`33`)、支持海陸連讀變調 |
-| 臺灣大埔腔 | `mcp:臺中東勢` | `tw-dabu`、`dongshi`、`東勢`、`臺灣大埔` | 3,923 / 14,701 | 含超陰平 **`1c`（35，調符 `ˊ`）**；**切勿誤用 `dabu`（廣東大埔百侯）** |
-| 臺灣饒平腔 | `mcp:臺灣饒平腔` | `raoping`、`tw-raoping`、`饒平` | 3,928 / 15,135 | 舌葉音 `zh/ch/sh/rh`、6 調 |
-| 臺灣詔安腔 | `mcp:臺灣詔安腔` | `zhaoan`、`tw-zhaoan`、`詔安` | 3,682 / 14,356 | 分 `o`/`oo`，含 `-bnn/-dnn` 鼻化入聲與開放尾入聲調 |
+| 臺灣四縣腔 | `tw-sixian` | `sixian`、`四縣`、`mcp:臺灣四縣腔` | 3,856 / 14,859 | 陰平 `24`、支持四縣連讀變調 |
+| 臺灣南四縣腔 | `tw-nansixian` | `nansixian`、`南四縣`、`mcp:臺灣南四縣腔` | 3,807 / 15,386 | 陰平依官方為 `24`、支持四縣連讀變調 |
+| 臺灣海陸腔 | `tw-hailu` | `hailu`、`海陸`、`mcp:臺灣海陸腔` | 3,859 / 15,052 | 7 調含陽去 `6` (`33`)、支持海陸連讀變調 |
+| 臺灣大埔腔 | `tw-dabu` | `dongshi`、`東勢`、`臺灣大埔`、`mcp:臺中東勢` | 3,832 / 14,701 | 含超陰平 **`1c`（35，調符 `ˊ`）**；**切勿誤用 `dabu`（廣東大埔百侯）** |
+| 臺灣饒平腔 | `tw-raoping` | `raoping`、`饒平`、`mcp:臺灣饒平腔` | 3,746 / 15,135 | 舌葉音 `zh/ch/sh/rh`、6 調 |
+| 臺灣詔安腔 | `tw-zhaoan` | `zhaoan`、`詔安`、`mcp:臺灣詔安腔` | 3,404 / 14,356 | 分 `o`/`oo`，含 `-bnn/-dnn` 鼻化入聲與開放尾入聲調 |
 
 > 提醒：`dabu` 與 `大埔` 指向廣東梅州 [`dabu-baihou`](https://github.com/HakkaCL/Hakka-Word-Tables)（大埔百侯）；查詢臺灣教育部大埔腔（臺中東勢）請務必使用 `tw-dabu`、`dongshi` 或 `臺灣大埔`。
 
@@ -94,7 +94,7 @@ import { convert, parseSyllable, applySandhi, getDialect } from "@hakkacl/hakka"
 convert("tien1 ngin2 eu1", { src: "hpp", dst: "ipa_value" }); // 'tʰien⁴⁴ ŋin¹¹ eu⁴⁴'
 parseSyllable("liu1c", { dialect: "tw-dabu" });
 applySandhi("hau3 shii3", { dialect: "changting" }).hpp;       // 'hau2 shii3'
-getDialect("tw-dabu").slug;                                    // 'mcp:臺中東勢'
+getDialect("tw-dabu").slug;                                    // 'tw-dabu'
 ```
 
 ### Rust (`hakka`)
@@ -105,13 +105,14 @@ use hakka::{apply_sandhi, convert, get_dialect};
 let ipa = convert("tien1 ngin2 eu1", "hpp", "ipa_value", "huiyang").unwrap();
 let res = apply_sandhi("hau3 shii3", "changting", None, "standard", "hpp").unwrap();
 let d = get_dialect("tw-dabu").unwrap();
-assert_eq!(d.slug, "mcp:臺中東勢");
+assert_eq!(d.slug, "tw-dabu");
 ```
 
 ### CLI（`pyhakka`）
 
 ```bash
 pyhakka info
+pyhakka dialects --tier taiwan
 pyhakka dialects --with-words
 pyhakka convert "liu1c shu5" -d tw-dabu --to hpp_diacritic
 pyhakka lookup 日頭
@@ -126,7 +127,7 @@ pyhakka sandhi "hau3 shii3" -d changting
 ## 資料庫與跨語言測試向量重建
 
 ```bash
-# （可選）若需重新從教育部官網 .ods 原始檔抽取臺灣六腔客觀詞音 TSV 至 data/taiwan_words/
+# （可選）若需重新從教育部官網 .ods 原始檔抽取臺灣六腔單字與整詞 TSV 至 data/taiwan_chars/ 與 data/taiwan_words/
 python3 scripts/import_moe_taiwan.py --ods-dir /path/to/moe_ods
 
 # 重建 SQLite 資料庫、manifest.json，並同步 spec/dialects.json、js/data/dialects.json 與 rust/data/dialects.tsv
@@ -141,4 +142,4 @@ python3 scripts/export_spec_vectors.py
 ## 授權
 
 - **程式碼**：[MIT License](LICENSE)
-- **內置語言學資料**：詳見 [NOTICE.md](NOTICE.md)（涵蓋 `CC BY 4.0`、`MIT` 與臺灣六腔詞表 `CC BY-ND 3.0 TW` 邊界說明）
+- **內置語言學資料**：詳見 [NOTICE.md](NOTICE.md)（`tier="standard"/"core"` 為 `CC BY 4.0`、`tier="taiwan"` 為 `CC BY-ND 3.0 TW`、`tier="mcpdict"` 為 `MIT`）

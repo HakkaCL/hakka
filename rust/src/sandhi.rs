@@ -55,9 +55,9 @@ pub const SUPPORTED_SANDHI: &[(&str, &[&str])] = &[
     ("meixian", MEIXIAN_PROFILES),
     ("wuhua", WUHUA_PROFILES),
     ("changting", CHANGTING_PROFILES),
-    ("mcp:臺灣四縣腔", SIXIAN_PROFILES),
-    ("mcp:臺灣南四縣腔", SIXIAN_PROFILES),
-    ("mcp:臺灣海陸腔", HAILU_PROFILES),
+    ("tw-sixian", SIXIAN_PROFILES),
+    ("tw-nansixian", SIXIAN_PROFILES),
+    ("tw-hailu", HAILU_PROFILES),
     ("dabu-baihou", DABU_PROFILES),
     ("huiyang", HUIYANG_PROFILES),
 ];
@@ -396,8 +396,10 @@ fn apply_owned(
         "meixian" => apply_meixian(syllables, chars, profile),
         "wuhua" => apply_wuhua(syllables, chars, profile),
         "changting" => apply_changting(syllables, chars, profile),
-        "mcp:臺灣四縣腔" | "mcp:臺灣南四縣腔" => apply_sixian(syllables, chars, profile),
-        "mcp:臺灣海陸腔" => apply_hailu(syllables, chars, profile),
+        "tw-sixian" | "tw-nansixian" | "mcp:臺灣四縣腔" | "mcp:臺灣南四縣腔" => {
+            apply_sixian(syllables, chars, profile)
+        }
+        "tw-hailu" | "mcp:臺灣海陸腔" => apply_hailu(syllables, chars, profile),
         "dabu-baihou" => (syllables, Vec::new()),
         "huiyang" => (syllables, Vec::new()),
         _ => (syllables, Vec::new()),

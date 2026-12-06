@@ -139,16 +139,19 @@ def test_validate_syllable() -> None:
 
 
 def test_full_core_char_table_hpp_and_ipa_roundtrip() -> None:
-    """Every single standard + curated core char row (77,387 rows) must parse losslessly."""
+    """Every char row across standard, core, and taiwan (~99.9k rows) must parse losslessly."""
     conn = get_connection()
     id2slug = {
         r["id"]: r["slug"]
-        for r in conn.execute("SELECT id, slug FROM dialects WHERE tier IN ('standard', 'core')")
+        for r in conn.execute(
+            "SELECT id, slug FROM dialects WHERE tier IN ('standard', 'core', 'taiwan')"
+        )
     }
+    assert len(id2slug) == 17
     rows = conn.execute(
         "SELECT dialect_id, hpp, ipa FROM char_readings WHERE hpp IS NOT NULL"
     ).fetchall()
-    assert len(rows) >= 77000
+    assert len(rows) >= 99000
     for r in rows:
         slug = id2slug[r["dialect_id"]]
         s = parse_syllable(r["hpp"], scheme="hpp", dialect=slug)

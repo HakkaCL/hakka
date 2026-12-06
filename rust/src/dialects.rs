@@ -1,4 +1,4 @@
-//! Dialect registry with metadata for 229 Hakka varieties and 859 aliases.
+//! Dialect registry with metadata for 229 Hakka varieties and 871 aliases.
 //!
 //! The registry is embedded at compile time from `data/dialects.tsv` and parsed
 //! lazily on first use with [`std::sync::OnceLock`].
@@ -45,7 +45,7 @@ pub struct DialectInfo {
     pub name_trad: String,
     /// Simplified-Chinese name.
     pub name_simp: String,
-    /// `"standard"`, `"core"`, or `"mcpdict"`.
+    /// `"standard"`, `"core"`, `"taiwan"`, or `"mcpdict"`.
     pub tier: String,
     /// Dialect-group classification.
     pub subgroup: String,
@@ -99,7 +99,7 @@ static REGISTRY: OnceLock<Registry> = OnceLock::new();
 fn parse_registry() -> Registry {
     let source = include_str!("../data/dialects.tsv");
     let mut dialects: Vec<DialectInfo> = Vec::with_capacity(229);
-    let mut aliases: HashMap<String, usize> = HashMap::with_capacity(859);
+    let mut aliases: HashMap<String, usize> = HashMap::with_capacity(871);
 
     for line in source.lines() {
         if line.trim().is_empty() {

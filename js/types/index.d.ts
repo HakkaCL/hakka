@@ -68,7 +68,7 @@ export interface ToneSpec {
   readonly value: string;
 }
 
-/** Metadata record for a standard, curated core, or MCPDict Hakka variety. */
+/** Metadata record for a standard, curated core, Taiwan MOE, or MCPDict Hakka variety. */
 export interface DialectInfo {
   /** Stable numeric registry id (1-based). */
   readonly id: number;
@@ -80,7 +80,7 @@ export interface DialectInfo {
   readonly name_simp: string;
   readonly nameTrad: string;
   readonly nameSimp: string;
-  /** Registry tier: `"standard"`, `"core"`, or `"mcpdict"`. */
+  /** Registry tier: `"standard"`, `"core"`, `"taiwan"`, or `"mcpdict"`. */
   readonly tier: string;
   /** Dialect-group path, or `null`. */
   readonly subgroup: string | null;
@@ -229,7 +229,7 @@ export interface ConvertOptions {
 
 /** Filters accepted by {@link listDialects}. */
 export interface ListDialectsOptions {
-  /** Exact tier: `"standard"`, `"core"`, or `"mcpdict"`. */
+  /** Exact tier: `"standard"`, `"core"`, `"taiwan"`, or `"mcpdict"`. */
   tier?: string;
   /** Case-insensitive substring match against the dialect subgroup. */
   subgroup?: string;

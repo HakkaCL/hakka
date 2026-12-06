@@ -104,7 +104,7 @@ H++ spelling.
 
 ## Dialect registry
 
-The registry contains 229 varieties (1 standard, 10 core, 218 MCPDict) and 859
+The registry contains 229 varieties (1 standard, 10 core, 6 taiwan, 212 MCPDict) and 871
 aliases covering slugs, abbreviations, and traditional/simplified Chinese names.
 
 ```rust
@@ -114,17 +114,19 @@ fn main() -> Result<(), hakka::HakkaError> {
     assert_eq!(list_dialects().len(), 229);
 
     let sixian = get_dialect("sixian")?;
-    assert_eq!(sixian.slug, "mcp:臺灣四縣腔");
+    assert_eq!(sixian.slug, "tw-sixian");
     assert_eq!(sixian.tone_value_for("1"), "24");
     assert_eq!(sixian.tone_class_for_value("11"), "2");
 
     // Taiwan Dabu uses "tw-dabu" (distinct from "dabu" -> Guangdong dabu-baihou)
     let tw_dabu = get_dialect("tw-dabu")?;
-    assert_eq!(tw_dabu.slug, "mcp:臺中東勢");
+    assert_eq!(tw_dabu.slug, "tw-dabu");
     assert_eq!(tw_dabu.tone_value_for("1c"), "35");
 
     let core = list_dialects_filtered(Some("core"), None, false, false);
     assert_eq!(core.len(), 10);
+    let taiwan = list_dialects_filtered(Some("taiwan"), None, false, false);
+    assert_eq!(taiwan.len(), 6);
     Ok(())
 }
 ```
@@ -203,9 +205,9 @@ Supported dialect/profile pairs:
 | `meixian` | `standard`, `traditional` | 陰平 44 → 45 before low onsets; traditional adds 去聲 52 → 55 |
 | `wuhua` | `standard` | `哩` coda assimilation and 上聲 31 → 55 |
 | `changting` | `standard`, `rao` | 上聲 + 上聲 → 24 + 上聲; `rao` adds the two-syllable system |
-| `mcp:臺灣四縣腔` | `standard` | 陰平 24 → 11 before 1/2/7 |
-| `mcp:臺灣南四縣腔` | `standard` | 陰平 24 → 11 before 1/2/7 |
-| `mcp:臺灣海陸腔` | `standard` | 上聲 24 → 33 and 陽入 2 → 5 non-finally |
+| `tw-sixian` | `standard` | 陰平 24 → 11 before 1/2/7 |
+| `tw-nansixian` | `standard` | 陰平 24 → 11 before 1/2/7 |
+| `tw-hailu` | `standard` | 上聲 24 → 33 and 陽入 2 → 5 non-finally |
 | `dabu-baihou` | `standard` | identity (no systematic sandhi) |
 | `huiyang` | `standard` | identity |
 
@@ -238,6 +240,7 @@ external data files required at run time.
 ## License
 
 MIT for crate code. Bundled dialect metadata in `data/dialects.tsv` derives from
-HakkaCL curated tables (CC BY 4.0) and MCPDict (MIT); see the repository
+HakkaCL curated tables (`standard`/`core`, CC BY 4.0), MOE Taiwan Hakka Dictionary
+(`taiwan`, CC BY-ND 3.0 TW), and MCPDict (`mcpdict`, MIT); see the repository
 [`NOTICE.md`](https://github.com/HakkaCL/hakka/blob/main/NOTICE.md) for full
 attribution.
