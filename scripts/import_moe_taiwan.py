@@ -293,7 +293,7 @@ def export_variety(
     char_lines = [
         f"# dialect_slug\t{spec.slug}",
         "# license\tCC BY-ND 3.0 TW",
-        "# source\t中華民國教育部《臺灣客語辭典》（僅提取客觀單字與讀音對照，不含釋義與例句）",
+        "# source\t臺灣教育部《臺灣客語辭典》（僅提取客觀單字與讀音對照，不含釋義與例句）",
         "char\thpp\tipa\tform\tsource\tnote",
     ]
     unique_char_set: set[str] = set()
@@ -303,7 +303,7 @@ def export_variety(
     word_lines = [
         f"# dialect_slug\t{spec.slug}",
         "# license\tCC BY-ND 3.0 TW",
-        "# source\t中華民國教育部《臺灣客語辭典》（僅提取客觀詞條與讀音對照，不含釋義與例句）",
+        "# source\t臺灣教育部《臺灣客語辭典》（僅提取客觀詞條與讀音對照，不含釋義與例句）",
         "word\thpp\tipa\tchar_len\tentry_type\tsource\tnote",
     ]
     unique_word_set: set[str] = set()

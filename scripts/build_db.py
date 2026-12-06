@@ -337,7 +337,7 @@ TAIWAN_DIALECTS: list[dict[str, Any]] = [
             "mcp:臺灣四縣腔",
             "mcp:台湾四县腔",
         ],
-        "reference": "中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
+        "reference": "臺灣教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
         "license": "CC BY-ND 3.0 TW",
     },
     {
@@ -373,7 +373,7 @@ TAIWAN_DIALECTS: list[dict[str, Any]] = [
             "mcp:臺灣南四縣腔",
             "mcp:台湾南四县腔",
         ],
-        "reference": "中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
+        "reference": "臺灣教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
         "license": "CC BY-ND 3.0 TW",
     },
     {
@@ -410,7 +410,7 @@ TAIWAN_DIALECTS: list[dict[str, Any]] = [
             "mcp:臺灣海陸腔",
             "mcp:台湾海陆腔",
         ],
-        "reference": "中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
+        "reference": "臺灣教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
         "license": "CC BY-ND 3.0 TW",
     },
     {
@@ -449,7 +449,7 @@ TAIWAN_DIALECTS: list[dict[str, Any]] = [
             "mcp:臺中東勢",
             "mcp:台中东势",
         ],
-        "reference": "中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
+        "reference": "臺灣教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
         "license": "CC BY-ND 3.0 TW",
     },
     {
@@ -485,7 +485,7 @@ TAIWAN_DIALECTS: list[dict[str, Any]] = [
             "mcp:臺灣饒平腔",
             "mcp:台湾饶平腔",
         ],
-        "reference": "中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
+        "reference": "臺灣教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
         "license": "CC BY-ND 3.0 TW",
     },
     {
@@ -521,7 +521,7 @@ TAIWAN_DIALECTS: list[dict[str, Any]] = [
             "mcp:臺灣詔安腔",
             "mcp:台湾诏安腔",
         ],
-        "reference": "中華民國教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
+        "reference": "臺灣教育部《臺灣客語辭典》（CC BY-ND 3.0 TW，僅提取客觀字詞與讀音對照）",
         "license": "CC BY-ND 3.0 TW",
     },
 ]

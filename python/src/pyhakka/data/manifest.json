@@ -2,7 +2,7 @@
   "schema_version": 2,
   "db_file": "hakka.sqlite3",
   "db_bytes": 51703808,
-  "db_sha256": "90451a26ebad5cf8793a23152168e790c4d8c99031adbbce2a39d3adfac76b55",
+  "db_sha256": "58686bd9e26d637cb42a786035f1f42d28195030784a64f774d3084b247d38f3",
   "counts": {
     "standard_dialects": 1,
     "core_dialects": 10,

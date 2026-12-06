@@ -1,6 +1,6 @@
 # dialect_slug	tw-sixian
 # license	CC BY-ND 3.0 TW
-# source	中華民國教育部《臺灣客語辭典》（僅提取客觀單字與讀音對照，不含釋義與例句）
+# source	臺灣教育部《臺灣客語辭典》（僅提取客觀單字與讀音對照，不含釋義與例句）
 char	hpp	ipa	form	source	note
 阿	a1	a1	通	臺灣客語辭典	
 亞	a3	a3	通	臺灣客語辭典	
