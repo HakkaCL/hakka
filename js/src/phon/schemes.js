@@ -47,7 +47,7 @@ export const TONE_6_TO_8 = Object.freeze({
   5: "7",
   6: "8",
   0: "0",
-  "1c": "1",
+  "01": "1",
   "": "",
 });
 
@@ -62,7 +62,7 @@ export const TONE_8_TO_6 = Object.freeze({
   7: "5",
   8: "6",
   0: "0",
-  "1c": "1",
+  "01": "1",
   "": "",
 });
 
@@ -142,7 +142,7 @@ export const HAILU_DIACRITICS = Object.freeze({
 
 export const DABU_TW_DIACRITICS = Object.freeze({
   1: "+",
-  "1c": "ˊ",
+  "01": "ˊ",
   2: "ˇ",
   3: "^",
   5: "ˋ",

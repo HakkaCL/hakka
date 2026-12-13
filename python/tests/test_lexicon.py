@@ -120,7 +120,7 @@ def test_compare_dialects() -> None:
 
     fish_cmp = pyhakka.compare_dialects("魚", tier="core")
     assert len(fish_cmp) >= 8
-    assert any(r.hpp == "n2" for r in fish_cmp["meixian"])
+    assert any(r.hpp == "ng2" for r in fish_cmp["meixian"])
     assert any(r.hpp == "ng2" for r in fish_cmp["wuhua"])
     assert any(r.hpp == "nge2" for r in fish_cmp["changting"])
 

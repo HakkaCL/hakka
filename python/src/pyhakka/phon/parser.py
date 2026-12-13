@@ -23,9 +23,23 @@ from pyhakka.phon.syllable import (
 
 READING_MARKS = frozenset("-=+*@?")
 
-# Trailing tone extractor (digits or Chao tone letters)
-_TRAILING_TONE_RE = re.compile(r"([0-9]+[a-c]?|[˩˨˧˦˥]+)$")
+# Trailing tone extractor (pure-numeric digits with optional *sandhi, or Chao tone letters)
+_TRAILING_TONE_RE = re.compile(r"([0-9]+(?:\*[0-9]*)?|[˩˨˧˦˥]+)$")
+# IPA parser additionally accepts legacy MCPDict lettered tones (e.g. `6a`, `7b`)
+_IPA_TRAILING_TONE_RE = re.compile(r"([0-9]+(?:\*[0-9]*)?|[0-9]+[a-c]?|[˩˨˧˦˥]+)$")
 _HPP_DIACRITIC_RE = re.compile(r"([ˊˇˋ+^])$")
+
+
+def _strip_reading_marks(text: str) -> tuple[str, str]:
+    """Strip trailing reading marks (`-=+@?`), keeping `*` attached after a tone digit for sandhi."""
+    work = text
+    mark = ""
+    while work and work[-1] in READING_MARKS:
+        if work[-1] == "*" and len(work) >= 2 and work[-2].isdigit():
+            break
+        mark = work[-1] + mark
+        work = work[:-1]
+    return work, mark
 
 # Ordered IPA onset table: (ipa_prefix, hpp_onset)
 _IPA_ONSETS: tuple[tuple[str, str], ...] = (
@@ -216,7 +230,30 @@ def _resolve_tone_pair(
     if not raw_tone:
         return "", ""
 
-    is_val = force_tone_value or (raw_tone.isdigit() and len(raw_tone) >= 2)
+    # Tone sandhi notation: `X*` (unmapped sandhi from tone X) or `X*Y` (tone X -> tone Y)
+    if "*" in raw_tone:
+        base_t, target_t = raw_tone.split("*", 1)
+        lookup_t = target_t or base_t
+        _, tone_val = _resolve_tone_pair(
+            lookup_t,
+            is_checked,
+            dialect_info,
+            force_tone_value=False,
+            allow_dialect_tone_value=False,
+        )
+        return raw_tone, tone_val
+
+    # `0`-prefixed multi-digit codes (e.g. `01` 超陰平) are always tone classes (Chao values use 1-5).
+    is_zero_prefixed_class = len(raw_tone) >= 2 and raw_tone[0] == "0" and raw_tone.isdigit()
+    is_known_class = (
+        not force_tone_value and dialect_info is not None and raw_tone in dialect_info.tones
+    )
+    is_val = force_tone_value or (
+        raw_tone.isdigit()
+        and len(raw_tone) >= 2
+        and not is_zero_prefixed_class
+        and not is_known_class
+    )
     if not is_val and allow_dialect_tone_value and dialect_info is not None and dialect_info.use_tone_value:
         is_val = True
 
@@ -255,11 +292,7 @@ def _parse_hpp(
     if not raw:
         raise ValueError("Empty syllable token")
 
-    work = raw
-    mark = ""
-    while work and work[-1] in READING_MARKS:
-        mark = work[-1] + mark
-        work = work[:-1]
+    work, mark = _strip_reading_marks(raw)
 
     work = work.translate(FROM_SUPERSCRIPT_DIGITS)
     tone_str = ""
@@ -519,18 +552,15 @@ def _parse_ipa(
     work = raw.strip("[]/ ")
     work = work.replace("`", "")
 
-    # Strip trailing reading marks (- = + * @ ?)
-    mark = ""
-    while work and work[-1] in READING_MARKS:
-        mark = work[-1] + mark
-        work = work[:-1]
+    # Strip trailing reading marks (- = + * @ ?), keeping `*` when it marks tone sandhi
+    work, mark = _strip_reading_marks(work)
 
     # Superscript digits in IPA convention (e.g. ŋin¹¹, it¹) signify 5-level tone values
     had_superscript = any(c in "⁰¹²³⁴⁵⁶⁷⁸⁹" for c in work)
     work = work.translate(FROM_SUPERSCRIPT_DIGITS)
     tone_str = ""
     force_val = force_tone_value or had_superscript
-    m = _TRAILING_TONE_RE.search(work)
+    m = _IPA_TRAILING_TONE_RE.search(work)
     if m:
         tone_str = m.group(1)
         if any(c in "˩˨˧˦˥" for c in tone_str):

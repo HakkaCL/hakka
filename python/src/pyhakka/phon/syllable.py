@@ -88,7 +88,7 @@ class Syllable:
       - `nucleus`: main vowel (`a/e/ee/ae/i/ii/o/oo/u/y/oe/er`) or syllabic consonant (`m/n/ng/v`)
       - `coda`: ending (`""`, `"i"`, `"u"`, `"m"`, `"n"`, `"ng"`, `"b"`, `"d"`, `"g"`, `"h"`)
       - `nasalized`: True if the vowel is nasalized (`-nn` in H++, `̃` in IPA)
-      - `tone`: canonical 4-tone × yin/yang class (`"1"`..`"8"`, `"0"` neutral, or `""`)
+      - `tone`: canonical 4-tone × yin/yang class (`"1"`..`"8"`, `"0"` neutral, `0`-prefixed non-traditional classes like `"01"`, sandhi `"1*"`/`"1*2"`, or `""`)
       - `tone_value`: optional 5-level Chao tone contour (e.g. `"44"`, `"45"`, `"31"`, `"1"`)
       - `reading_mark`: optional literary/colloquial mark (`-`, `=`, `+`, `*`, `@`, `?`)
       - `raw`: original input token before parsing

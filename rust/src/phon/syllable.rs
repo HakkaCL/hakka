@@ -53,7 +53,7 @@ pub fn is_hpp_onset(onset: &str) -> bool {
 /// - `nucleus`: main vowel or syllabic consonant
 /// - `coda`: ending (`""`, `"i"`, `"u"`, `"m"`, `"n"`, `"ng"`, `"b"`, `"d"`, `"g"`, `"h"`)
 /// - `nasalized`: whether the rime carries `-nn`
-/// - `tone`: canonical tone class (`"1"`..`"8"`, `"0"`, or `""`)
+/// - `tone`: canonical tone class (`"1"`..`"8"`, `"0"`, `0`-prefixed classes like `"01"`, sandhi `"1*"`/`"1*2"`, or `""`)
 /// - `tone_value`: optional five-level Chao contour
 /// - `reading_mark`: optional literary/colloquial mark
 /// - `raw`: original input token

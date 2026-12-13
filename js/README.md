@@ -91,7 +91,7 @@ Tone values are available through `toneValueFor(toneClass)` and
 
 | Canonical name | Aliases | Description |
 | --- | --- | --- |
-| `hpp` | `hakka_pinyin`, `pinyin` | Canonical Hakka Pinyin Plus (H++) with tone classes 1–8 (and `1c`) |
+| `hpp` | `hakka_pinyin`, `pinyin` | Canonical Hakka Pinyin Plus (H++) with pure-numeric tone classes `1–8`, `0`, `01`, and `*` sandhi |
 | `hpp_diacritic` | `diacritic` | H++ with tone diacritics |
 | `ipa` | — | IPA segments with tone class |
 | `ipa_value` | `ipa-value`, `ipa_numeric` | IPA with superscript Chao tone values |
@@ -106,7 +106,7 @@ convert("ngit5 teu2 ngiet6 gong1 sia4", "hkilang", "hpp", "hk");
 convert("id7 iu1 ia2 ien1 iung5 'iu1", "hpp", "hkilang", "hk");
 // "yit5 yiu1 ya2 yen1 yung4 iu1"
 
-convert("liu1c shu5", "hpp", "hpp_diacritic", "tw-dabu");
+convert("liu01 shu5", "hpp", "hpp_diacritic", "tw-dabu");
 // "liuˊ shuˋ"
 
 convert("tʃæn1 kœŋ3", "ipa", "hpp", "huiyang");

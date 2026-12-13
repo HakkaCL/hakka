@@ -52,24 +52,27 @@ def validate_syllable(
         errors.append(f"Non-canonical nucleus {syl.nucleus!r}")
 
     # Checked tone / coda consistency check (入聲韻尾與入聲調一致性)
-    if syl.tone:
-        if syl.is_checked and syl.tone not in ("7", "8", "0"):
+    base_tone, _, sandhi_target = syl.tone.partition("*")
+    if base_tone:
+        if syl.is_checked and base_tone not in ("7", "8", "0"):
             warnings.append(
-                f"Checked coda -{syl.coda} paired with non-checked tone class {syl.tone}"
+                f"Checked coda -{syl.coda} paired with non-checked tone class {base_tone}"
             )
-        elif not syl.is_checked and syl.tone in ("7", "8"):
+        elif not syl.is_checked and base_tone in ("7", "8"):
             # Note: Changting/some varieties have lost stop codas, so warn rather than error
             warnings.append(
-                f"Open/nasal rime {syl.final!r} paired with checked tone class {syl.tone}"
+                f"Open/nasal rime {syl.final!r} paired with checked tone class {base_tone}"
             )
 
     if dialect:
         dinfo = get_dialect(dialect)
-        if syl.tone and syl.tone != "0" and dinfo.tones and syl.tone not in dinfo.tones:
-            warnings.append(
-                f"Tone class {syl.tone!r} is not in {dinfo.slug}'s tone inventory "
-                f"({sorted(dinfo.tones.keys())})"
-            )
+        if dinfo.tones:
+            for t_part in (base_tone, sandhi_target):
+                if t_part and t_part != "0" and t_part not in dinfo.tones:
+                    warnings.append(
+                        f"Tone class {t_part!r} is not in {dinfo.slug}'s tone inventory "
+                        f"({sorted(dinfo.tones.keys())})"
+                    )
 
     return ValidationResult(
         valid=len(errors) == 0,

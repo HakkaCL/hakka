@@ -189,8 +189,24 @@ function formatIpaSegments(syllable, dialectSlug) {
   return `${onsetIpa}${medialIpa}${nucleusIpa}${codaIpa}`;
 }
 
+function mapTone8To6(tone) {
+  if (tone.includes("*")) {
+    const starIdx = tone.indexOf("*");
+    const baseTone = tone.slice(0, starIdx);
+    const targetTone = tone.slice(starIdx + 1);
+    const mappedBase = hasOwn(TONE_8_TO_6, baseTone) ? TONE_8_TO_6[baseTone] : baseTone;
+    const mappedTarget = targetTone
+      ? hasOwn(TONE_8_TO_6, targetTone)
+        ? TONE_8_TO_6[targetTone]
+        : targetTone
+      : "";
+    return `${mappedBase}*${mappedTarget}`;
+  }
+  return hasOwn(TONE_8_TO_6, tone) ? TONE_8_TO_6[tone] : tone;
+}
+
 function formatGd(syllable) {
-  const tone6 = hasOwn(TONE_8_TO_6, syllable.tone) ? TONE_8_TO_6[syllable.tone] : syllable.tone;
+  const tone6 = mapTone8To6(syllable.tone);
   if (isSyllabicConsonant(syllable)) {
     return `${syllable.nucleus}${tone6}`;
   }
@@ -227,7 +243,7 @@ function formatGd(syllable) {
 }
 
 function formatHkilang(syllable) {
-  const tone6 = hasOwn(TONE_8_TO_6, syllable.tone) ? TONE_8_TO_6[syllable.tone] : syllable.tone;
+  const tone6 = mapTone8To6(syllable.tone);
   if (isSyllabicConsonant(syllable)) {
     return `${syllable.nucleus}${tone6}`;
   }
@@ -254,7 +270,14 @@ function formatHkilang(syllable) {
 function formatHpsDiacritic(syllable, dialectSlug) {
   const phonProfile = getPhonProfile(dialectSlug);
   const diacriticMap = phonProfile.hpp_diacritics ?? DEFAULT_HPP_DIACRITICS;
-  const diacritic = hasOwn(diacriticMap, syllable.tone) ? diacriticMap[syllable.tone] : "";
+  let lookupTone = syllable.tone;
+  if (lookupTone.includes("*")) {
+    const starIdx = lookupTone.indexOf("*");
+    const baseTone = lookupTone.slice(0, starIdx);
+    const targetTone = lookupTone.slice(starIdx + 1);
+    lookupTone = targetTone || baseTone;
+  }
+  const diacritic = hasOwn(diacriticMap, lookupTone) ? diacriticMap[lookupTone] : "";
   return `${baseOf(syllable)}${diacritic}`;
 }
 
@@ -308,9 +331,17 @@ export function formatSyllable(syllable, scheme = "hpp", dialect = DEFAULT_DIALE
   }
 
   // Tone-value lookup: an explicit tone_value takes precedence (e.g. sandhi).
-  const toneValue =
-    normalized.tone_value ||
-    (dialectInfo && normalized.tone ? dialectInfo.toneValueFor(normalized.tone) : "");
+  let toneValue = normalized.tone_value;
+  if (!toneValue && dialectInfo && normalized.tone) {
+    if (normalized.tone.includes("*")) {
+      const starIdx = normalized.tone.indexOf("*");
+      const baseTone = normalized.tone.slice(0, starIdx);
+      const targetTone = normalized.tone.slice(starIdx + 1);
+      toneValue = dialectInfo.toneValueFor(targetTone || baseTone);
+    } else {
+      toneValue = dialectInfo.toneValueFor(normalized.tone);
+    }
+  }
 
   if (canonicalScheme === "ipa_value") {
     const superscript = toneValue

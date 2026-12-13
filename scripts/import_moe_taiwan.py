@@ -79,7 +79,7 @@ VARIETIES: tuple[VarietySpec, ...] = (
         tsv_name="dabu.tsv",
         tone_map={
             "33": "1",
-            "35": "1c",
+            "35": "01",
             "113": "2",
             "31": "3",
             "53": "5",

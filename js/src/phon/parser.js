@@ -21,7 +21,8 @@ import {
 
 export const READING_MARKS = new Set(["-", "=", "+", "*", "@", "?"]);
 
-const TRAILING_TONE_RE = /([0-9]+[a-c]?|[˩˨˧˦˥]+)$/u;
+const TRAILING_TONE_RE = /([0-9]+(?:\*[0-9]*)?|[˩˨˧˦˥]+)$/u;
+const IPA_TRAILING_TONE_RE = /([0-9]+(?:\*[0-9]*)?|[0-9]+[a-c]?|[˩˨˧˦˥]+)$/u;
 const HPP_DIACRITIC_RE = /([ˊˇˋ+^])$/u;
 
 /** Ordered IPA onset table: [ipa_prefix, hpp_onset]. */
@@ -182,6 +183,9 @@ function stripTrailingReadingMarks(text) {
   let work = text;
   let mark = "";
   while (work && READING_MARKS.has(work.at(-1))) {
+    if (work.at(-1) === "*" && work.length >= 2 && /[0-9]/.test(work.at(-2))) {
+      break;
+    }
     mark = work.at(-1) + mark;
     work = work.slice(0, -1);
   }
@@ -329,7 +333,30 @@ export function resolveTonePair(
     return ["", ""];
   }
 
-  let isValue = forceToneValue || (/^[0-9]+$/.test(rawTone) && rawTone.length >= 2);
+  // Tone sandhi notation: `X*` (unmapped sandhi from tone X) or `X*Y` (tone X -> tone Y).
+  if (rawTone.includes("*")) {
+    const starIdx = rawTone.indexOf("*");
+    const baseTone = rawTone.slice(0, starIdx);
+    const targetTone = rawTone.slice(starIdx + 1);
+    const lookupTone = targetTone || baseTone;
+    const [, toneValue] = resolveTonePair(lookupTone, isChecked, dialectInfo, false, false);
+    return [rawTone, toneValue];
+  }
+
+  // `0`-prefixed multi-digit codes (e.g. `01` 超陰平) are always tone classes (Chao values use 1-5).
+  const isZeroPrefixedClass =
+    rawTone.length >= 2 && rawTone[0] === "0" && /^[0-9]+$/.test(rawTone);
+  const isKnownClass =
+    !forceToneValue &&
+    dialectInfo !== null &&
+    dialectInfo !== undefined &&
+    hasOwn(dialectInfo.tones, rawTone);
+  let isValue =
+    forceToneValue ||
+    (/^[0-9]+$/.test(rawTone) &&
+      rawTone.length >= 2 &&
+      !isZeroPrefixedClass &&
+      !isKnownClass);
   if (
     !isValue &&
     allowDialectToneValue &&
@@ -721,7 +748,7 @@ function parseIpa(token, dialectInfo, forceToneValue = false) {
 
   let toneString = "";
   let forceValue = forceToneValue || hadSuperscript;
-  const toneMatch = TRAILING_TONE_RE.exec(work);
+  const toneMatch = IPA_TRAILING_TONE_RE.exec(work);
   if (toneMatch) {
     toneString = toneMatch[1];
     if (containsChaoLetter(toneString)) {

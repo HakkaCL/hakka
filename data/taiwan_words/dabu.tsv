@@ -342,8 +342,8 @@ word	hpp	ipa	char_len	entry_type	source	note
 落價	log8 ga5	lok8 ka5	2	詞	臺灣客語辭典	
 落霜	log8 song1	lok8 soŋ1	2	詞	臺灣客語辭典	
 來去	loi2 ki5	loi2 kʰi5	2	詞	臺灣客語辭典	
-來去	li1c	li1c	2	詞	臺灣客語辭典	合音
-來去	loi1c	loi1c	2	詞	臺灣客語辭典	合音
+來去	li01	li01	2	詞	臺灣客語辭典	合音
+來去	loi01	loi01	2	詞	臺灣客語辭典	合音
 來臺祖	loi2 toi2 zu3	loi2 tʰoi2 tsu3	3	詞	臺灣客語辭典	
 卵殼	lon3 kog7	lon3 kʰok7	2	詞	臺灣客語辭典	
 卵白	lon3 pag8	lon3 pʰak8	2	詞	臺灣客語辭典	
@@ -1408,7 +1408,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 皮膚科	pi2 fu1 ko1	pʰi2 fu1 kʰo1	3	詞	臺灣客語辭典	
 皮膚病	pi2 fu1 piang5	pʰi2 fu1 pʰiaŋ5	3	詞	臺灣客語辭典	
 皮箱	pi2 siong1	pʰi2 sioŋ1	2	詞	臺灣客語辭典	
-皮箱	pi2 siong1c	pʰi2 sioŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+皮箱	pi2 siong01	pʰi2 sioŋ01	2	詞	臺灣客語辭典	小稱變調讀
 目的	mug7 did7	muk7 tit7	2	詞	臺灣客語辭典	
 目標	mug7 piau1	muk7 pʰiau1	2	詞	臺灣客語辭典	
 目前	mug7 cien2	muk7 tsʰien2	2	詞	臺灣客語辭典	
@@ -1830,7 +1830,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 困難	kun5 nan2	kʰun5 nan2	2	詞	臺灣客語辭典	
 困苦	kun5 ku3	kʰun5 kʰu3	2	詞	臺灣客語辭典	
 坐車	co1 cha1	tsʰo1 tʃʰa1	2	詞	臺灣客語辭典	
-坐車	co1 cha1c	tsʰo1 tʃʰa1c	2	詞	臺灣客語辭典	小稱變調讀
+坐車	co1 cha01	tsʰo1 tʃʰa01	2	詞	臺灣客語辭典	小稱變調讀
 坐桌	co1 zog7	tsʰo1 tsok7	2	詞	臺灣客語辭典	
 坐橫桌	co1 vang2 zog7	tsʰo1 vaŋ2 tsok7	3	詞	臺灣客語辭典	
 妖怪	rheu1 guai5	ʒeu1 kuai5	2	詞	臺灣客語辭典	
@@ -2285,7 +2285,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 阿不倒	a1 bud8 do5	a1 put8 to5	3	詞	臺灣客語辭典	特音
 阿哥	a1 go1	a1 ko1	2	詞	臺灣客語辭典	
 阿姑	a1 gu1	a1 ku1	2	詞	臺灣客語辭典	
-阿姑	a1 gu1c	a1 ku1c	2	詞	臺灣客語辭典	俗音
+阿姑	a1 gu01	a1 ku01	2	詞	臺灣客語辭典	俗音
 阿公	a1 gung1	a1 kuŋ1	2	詞	臺灣客語辭典	
 阿公	a1 gung5	a1 kuŋ5	2	詞	臺灣客語辭典	俗音
 阿姨	a1 rhi2	a1 ʒi2	2	詞	臺灣客語辭典	
@@ -2296,7 +2296,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 阿姆	a1 me1	a1 me1	2	詞	臺灣客語辭典	
 阿妹	a1 moi5	a1 moi5	2	詞	臺灣客語辭典	
 阿嬭	a1 nai1	a1 nai1	2	詞	臺灣客語辭典	
-阿嬭	a1 nai1c	a1 nai1c	2	詞	臺灣客語辭典	小稱變調讀
+阿嬭	a1 nai01	a1 nai01	2	詞	臺灣客語辭典	小稱變調讀
 阿婆	a1 po2	a1 pʰo2	2	詞	臺灣客語辭典	
 阿嫂	a1 so3	a1 so3	2	詞	臺灣客語辭典	
 阿叔	a1 shug7	a1 ʃuk7	2	詞	臺灣客語辭典	
@@ -2370,7 +2370,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 長命	chong2 miang5	tʃʰoŋ2 miaŋ5	2	詞	臺灣客語辭典	
 長錢	chong2 cien2	tʃʰoŋ2 tsʰien2	2	詞	臺灣客語辭典	
 長山	chong2 san1	tʃʰoŋ2 san1	2	詞	臺灣客語辭典	
-長山	chong2 san1c	tʃʰoŋ2 san1c	2	詞	臺灣客語辭典	小稱變調讀
+長山	chong2 san01	tʃʰoŋ2 san01	2	詞	臺灣客語辭典	小稱變調讀
 長壽	chong2 shiu5	tʃʰoŋ2 ʃiu5	2	詞	臺灣客語辭典	
 長錢	diong2 cien2	tioŋ2 tsʰien2	2	詞	臺灣客語辭典	特音
 長官	zhong3 guan1	tʃoŋ3 kuan1	2	詞	臺灣客語辭典	
@@ -2443,7 +2443,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 城隍廟	shang2 fong2 miau5	ʃaŋ2 foŋ2 miau5	3	詞	臺灣客語辭典	
 契約	kie5 rhog7	kʰie5 ʒok7	2	詞	臺灣客語辭典	
 姨丈	rhi2 chong1	ʒi2 tʃʰoŋ1	2	詞	臺灣客語辭典	
-姨丈	rhi2 chong1c	ʒi2 tʃʰoŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+姨丈	rhi2 chong01	ʒi2 tʃʰoŋ01	2	詞	臺灣客語辭典	小稱變調讀
 姪嫂	chid8 so3	tʃʰit8 so3	2	詞	臺灣客語辭典	
 姪女	chid8 ng3	tʃʰit8 ŋ̍3	2	詞	臺灣客語辭典	
 姻緣	rhim1 rhen2	ʒim1 ʒen2	2	詞	臺灣客語辭典	特音
@@ -2470,7 +2470,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 後門	heu5 mun2	heu5 mun2	2	詞	臺灣客語辭典	
 後年	heu1 ngien2	heu1 ŋien2	2	詞	臺灣客語辭典	
 後生	heu5 sang1	heu5 saŋ1	2	詞	臺灣客語辭典	
-後生	heu5 sang1c	heu5 saŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+後生	heu5 sang01	heu5 saŋ01	2	詞	臺灣客語辭典	小稱變調讀
 後代	heu5 toi5	heu5 tʰoi5	2	詞	臺灣客語辭典	
 思考	sii1 kau3	sɿ1 kʰau3	2	詞	臺灣客語辭典	
 思念	sii1 ngiam5	sɿ1 ŋiam5	2	詞	臺灣客語辭典	
@@ -2518,7 +2518,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 某人	meu1 ngin2	meu1 ŋin2	2	詞	臺灣客語辭典	
 某時某日	meu1 shi2 meu1 ngid7	meu1 ʃi2 meu1 ŋit7	4	詞	臺灣客語辭典	
 染色	ngiam5 sed7	ŋiam5 set7	2	詞	臺灣客語辭典	
-柳樹	liu1c shu5	liu1c ʃu5	2	詞	臺灣客語辭典	
+柳樹	liu01 shu5	liu01 ʃu5	2	詞	臺灣客語辭典	
 毒計	tug8 gie5	tʰuk8 kie5	2	詞	臺灣客語辭典	
 毒氣	tug8 ki5	tʰuk8 kʰi5	2	詞	臺灣客語辭典	
 毒藥	tug8 rhog8	tʰuk8 ʒok8	2	詞	臺灣客語辭典	
@@ -2547,8 +2547,8 @@ word	hpp	ipa	char_len	entry_type	source	note
 炸彈	za5 tan2	tsa5 tʰan2	2	詞	臺灣客語辭典	
 玻璃	bo1 li2	po1 li2	2	詞	臺灣客語辭典	
 玻璃	bo1 le2	po1 le2	2	詞	臺灣客語辭典	俗音
-玻璃盎	bo1 li2 ang1c	po1 li2 aŋ1c	3	詞	臺灣客語辭典	特音
-玻璃盎	bo1 le2 ang1c	po1 le2 aŋ1c	3	詞	臺灣客語辭典	又俗音
+玻璃盎	bo1 li2 ang01	po1 li2 aŋ01	3	詞	臺灣客語辭典	特音
+玻璃盎	bo1 le2 ang01	po1 le2 aŋ01	3	詞	臺灣客語辭典	又俗音
 玻璃珠	bo1 li2 zhu1	po1 li2 tʃu1	3	詞	臺灣客語辭典	
 玻璃珠	bo1 le2 zhu1	po1 le2 tʃu1	3	詞	臺灣客語辭典	俗音
 皇帝	fong2 di5	foŋ2 ti5	2	詞	臺灣客語辭典	
@@ -2752,7 +2752,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 員工	rhen2 gung1	ʒen2 kuŋ1	2	詞	臺灣客語辭典	
 員外	rhen2 nguai5	ʒen2 ŋuai5	2	詞	臺灣客語辭典	
 哪兜	ne5 deu1	ne5 teu1	2	詞	臺灣客語辭典	
-哪兜	ne5 deu1c	ne5 teu1c	2	詞	臺灣客語辭典	小稱變調讀
+哪兜	ne5 deu01	ne5 teu01	2	詞	臺灣客語辭典	小稱變調讀
 哪個	ne5 gai5	ne5 kai5	2	詞	臺灣客語辭典	
 哪係	ne5 he5	ne5 he5	2	詞	臺灣客語辭典	
 哪有	ne5 rhiu1	ne5 ʒiu1	2	詞	臺灣客語辭典	
@@ -2944,7 +2944,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 粉筆	fun3 bid7	fun3 pit7	2	詞	臺灣客語辭典	
 粉腸	fun3 chong2	fun3 tʃʰoŋ2	2	詞	臺灣客語辭典	
 粉圓	fun3 rhen2	fun3 ʒen2	2	詞	臺灣客語辭典	
-粉圓	fun1c ni2	fun1c ni2	2	詞	臺灣客語辭典	俗音
+粉圓	fun01 ni2	fun01 ni2	2	詞	臺灣客語辭典	俗音
 納稅	nab8 shoi5	nap8 ʃoi5	2	詞	臺灣客語辭典	
 純良	shun2 liong2	ʃun2 lioŋ2	2	詞	臺灣客語辭典	
 紗窗	sa1 cung1	sa1 tsʰuŋ1	2	詞	臺灣客語辭典	
@@ -2991,7 +2991,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 荒地	fong1 ti5	foŋ1 tʰi5	2	詞	臺灣客語辭典	
 虔誠	kien2 shin2	kʰien2 ʃin2	2	詞	臺灣客語辭典	
 蚊香	mun1 hiong1	mun1 hioŋ1	2	詞	臺灣客語辭典	
-蚊香	mun1c hiong1	mun1c hioŋ1	2	詞	臺灣客語辭典	小稱變調讀
+蚊香	mun01 hiong1	mun01 hioŋ1	2	詞	臺灣客語辭典	小稱變調讀
 衰漦	soi1 siau2	soi1 siau2	2	詞	臺灣客語辭典	特音
 討論	to3 lun5	tʰo3 lun5	2	詞	臺灣客語辭典	
 討債	to3 zai5	tʰo3 tsai5	2	詞	臺灣客語辭典	
@@ -3318,7 +3318,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 這個	lia3 gai5	lia3 kai5	2	詞	臺灣客語辭典	特音
 這下	lia3 ha5	lia3 ha5	2	詞	臺灣客語辭典	特音
 這滿	lia3 man1	lia3 man1	2	詞	臺灣客語辭典	特音
-這滿	lia3 man1c	lia3 man1c	2	詞	臺灣客語辭典	小稱變調讀
+這滿	lia3 man01	lia3 man01	2	詞	臺灣客語辭典	小稱變調讀
 這片	lia3 pien3	lia3 pʰien3	2	詞	臺灣客語辭典	特音
 這位	lia3 vui5	lia3 vui5	2	詞	臺灣客語辭典	特音
 通知	tung1 di1	tʰuŋ1 ti1	2	詞	臺灣客語辭典	
@@ -3981,7 +3981,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 滷鹽	lu1 rham2	lu1 ʒam2	2	詞	臺灣客語辭典	
 滾水	gun3 shui3	kun3 ʃui3	2	詞	臺灣客語辭典	
 滿姑	man1 gu1	man1 ku1	2	詞	臺灣客語辭典	
-滿姑	man1 gu1c	man1 ku1c	2	詞	臺灣客語辭典	小稱變調讀
+滿姑	man1 gu01	man1 ku01	2	詞	臺灣客語辭典	小稱變調讀
 滿意	man1 rhi5	man1 ʒi5	2	詞	臺灣客語辭典	
 滿女	man1 ng3	man1 ŋ̍3	2	詞	臺灣客語辭典	
 滿月	man1 ngied8	man1 ŋiet8	2	詞	臺灣客語辭典	
@@ -4096,7 +4096,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 天狗食日	tien1 gieu3 shid8 ngid7	tʰien1 kieu3 ʃit8 ŋit7	4	詞	臺灣客語辭典	
 天狗食月	tien1 gieu3 shid8 ngied8	tʰien1 kieu3 ʃit8 ŋiet8	4	詞	臺灣客語辭典	
 天光	tien1 gong1	tʰien1 koŋ1	2	詞	臺灣客語辭典	
-天光	tien1 gong1c	tʰien1 koŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+天光	tien1 gong01	tʰien1 koŋ01	2	詞	臺灣客語辭典	小稱變調讀
 天公	tien1 gung1	tʰien1 kuŋ1	2	詞	臺灣客語辭典	
 天公地當	tien1 gung1 ti5 dong5	tʰien1 kuŋ1 tʰi5 toŋ5	4	詞	臺灣客語辭典	
 天河	tien1 ho2	tʰien1 ho2	2	詞	臺灣客語辭典	
@@ -4142,7 +4142,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 相打	siong1 da3	sioŋ1 ta3	2	詞	臺灣客語辭典	
 長豆	chong2 teu5	tʃʰoŋ2 tʰeu5	2	詞	臺灣客語辭典	
 花盎	fa1 ang1	fa1 aŋ1	2	詞	臺灣客語辭典	
-花盎	fa1 ang1c	fa1 aŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+花盎	fa1 ang01	fa1 aŋ01	2	詞	臺灣客語辭典	小稱變調讀
 冷著	len1 do3	len1 to3	2	詞	臺灣客語辭典	
 外衫	nguai5 sam1	ŋuai5 sam1	2	詞	臺灣客語辭典	
 糯米飯	no5 mi3 pon5	no5 mi3 pʰon5	3	詞	臺灣客語辭典	
@@ -4176,7 +4176,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 早知	zo3 di1	tso3 ti1	2	詞	臺灣客語辭典	
 早禾	zo3 vo2	tso3 vo2	2	詞	臺灣客語辭典	
 竹馬	zhug7 ma1	tʃuk7 ma1	2	詞	臺灣客語辭典	
-竹馬	zhug7 ma1c	tʃuk7 ma1c	2	詞	臺灣客語辭典	小稱變調讀
+竹馬	zhug7 ma01	tʃuk7 ma01	2	詞	臺灣客語辭典	小稱變調讀
 竹筧	zhug7 gien3	tʃuk7 kien3	2	詞	臺灣客語辭典	
 耳背背	ngi3 poi5 poi5	ŋi3 pʰoi5 pʰoi5	3	詞	臺灣客語辭典	
 舌㐁㐁	shed8 le2 le2	ʃet8 le2 le2	3	詞	臺灣客語辭典	特音
@@ -4185,7 +4185,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 和和	fo2 fo2	fo2 fo2	2	詞	臺灣客語辭典	
 夜市	rha5 shi5	ʒa5 ʃi5	2	詞	臺灣客語辭典	
 泥沙	ne2 sa1	ne2 sa1	2	詞	臺灣客語辭典	
-泥沙	ne2 sa1c	ne2 sa1c	2	詞	臺灣客語辭典	小稱變調讀
+泥沙	ne2 sa01	ne2 sa01	2	詞	臺灣客語辭典	小稱變調讀
 狐狸	fu2 li2	fu2 li2	2	詞	臺灣客語辭典	
 肥卒卒	pui2 zud8 zud8	pʰui2 tsut8 tsut8	3	詞	臺灣客語辭典	
 花缽	fa1 bad7	fa1 pat7	2	詞	臺灣客語辭典	
@@ -4202,31 +4202,31 @@ word	hpp	ipa	char_len	entry_type	source	note
 旅社	li3 sha1	li3 ʃa1	2	詞	臺灣客語辭典	
 時錶	shi2 biau3	ʃi2 piau3	2	詞	臺灣客語辭典	
 時鐘	shi2 zhung1	ʃi2 tʃuŋ1	2	詞	臺灣客語辭典	
-時鐘	shi2 zhung1c	ʃi2 tʃuŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+時鐘	shi2 zhung01	ʃi2 tʃuŋ01	2	詞	臺灣客語辭典	小稱變調讀
 書包	shu1 bau1	ʃu1 pau1	2	詞	臺灣客語辭典	
 書桌	shu1 zog7	ʃu1 tsok7	2	詞	臺灣客語辭典	
 氣急急	ki5 gib7 gib7	kʰi5 kip7 kip7	3	詞	臺灣客語辭典	
 紙炮	zhi3 pau5	tʃi3 pʰau5	2	詞	臺灣客語辭典	
 紙箱	zhi3 siong1	tʃi3 sioŋ1	2	詞	臺灣客語辭典	
-紙箱	zhi3 siong1c	tʃi3 sioŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+紙箱	zhi3 siong01	tʃi3 sioŋ01	2	詞	臺灣客語辭典	小稱變調讀
 茶杯	ca2 bui1	tsʰa2 pui1	2	詞	臺灣客語辭典	
-茶杯	ca2 bui1c	tsʰa2 pui1c	2	詞	臺灣客語辭典	小稱變調讀
+茶杯	ca2 bui01	tsʰa2 pui01	2	詞	臺灣客語辭典	小稱變調讀
 茶剪	ca2 zien3	tsʰa2 tsien3	2	詞	臺灣客語辭典	
 酒杯	ziu3 bui1	tsiu3 pui1	2	詞	臺灣客語辭典	
-酒杯	ziu3 bui1c	tsiu3 pui1c	2	詞	臺灣客語辭典	小稱變調讀
+酒杯	ziu3 bui01	tsiu3 pui01	2	詞	臺灣客語辭典	小稱變調讀
 酒窟	ziu3 kud7	tsiu3 kʰut7	2	詞	臺灣客語辭典	
 酒罐	ziu3 guan5	tsiu3 kuan5	2	詞	臺灣客語辭典	
 高山	go1 san1	ko1 san1	2	詞	臺灣客語辭典	
 鬥榫	deu5 sun3	teu5 sun3	2	詞	臺灣客語辭典	
 鬼精	gui3 zin1	kui3 tsin1	2	詞	臺灣客語辭典	
-鬼精	gui3 zin1c	kui3 tsin1c	2	詞	臺灣客語辭典	小稱變調讀
+鬼精	gui3 zin01	kui3 tsin01	2	詞	臺灣客語辭典	小稱變調讀
 略略	liog8 liog8	liok8 liok8	2	詞	臺灣客語辭典	
 粗布	cu1 bu5	tsʰu1 pu5	2	詞	臺灣客語辭典	
 透水	teu5 shui3	tʰeu5 ʃui3	2	詞	臺灣客語辭典	
 透日	teu5 ngid7	tʰeu5 ŋit7	2	詞	臺灣客語辭典	
 透夜	teu5 rha5	tʰeu5 ʒa5	2	詞	臺灣客語辭典	
 鳥籠	diau1 lung1	tiau1 luŋ1	2	詞	臺灣客語辭典	
-鳥籠	diau1 lung1c	tiau1 luŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+鳥籠	diau1 lung01	tiau1 luŋ01	2	詞	臺灣客語辭典	小稱變調讀
 稅屋	shoi5 vug7	ʃoi5 vuk7	2	詞	臺灣客語辭典	
 等一下	den3 rhid7 ha5	ten3 ʒit7 ha5	3	詞	臺灣客語辭典	
 菜秧	coi5 rhong1	tsʰoi5 ʒoŋ1	2	詞	臺灣客語辭典	
@@ -4235,7 +4235,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 閒間	han2 gien1	han2 kien1	2	詞	臺灣客語辭典	
 黃豆	vong2 teu5	voŋ2 tʰeu5	2	詞	臺灣客語辭典	
 圓圈	rhen2 kien1	ʒen2 kʰien1	2	詞	臺灣客語辭典	
-圓圈	rhen2 kien1c	ʒen2 kʰien1c	2	詞	臺灣客語辭典	小稱變調讀
+圓圈	rhen2 kien01	ʒen2 kʰien01	2	詞	臺灣客語辭典	小稱變調讀
 圓凳	rhen2 den5	ʒen2 ten5	2	詞	臺灣客語辭典	
 暈車	hin2 cha1	hin2 tʃʰa1	2	詞	臺灣客語辭典	特音
 暖菜	non1 coi5	non1 tsʰoi5	2	詞	臺灣客語辭典	
@@ -4258,7 +4258,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 綠豆	liug8 teu5	liuk8 tʰeu5	2	詞	臺灣客語辭典	
 緊拚拚	gin3 biang5 biang5	kin3 piaŋ5 piaŋ5	3	詞	臺灣客語辭典	
 芫荽	rhen2 sui1	ʒen2 sui1	2	詞	臺灣客語辭典	
-芫荽	rhen2 sui1c	ʒen2 sui1c	2	詞	臺灣客語辭典	小稱變調讀
+芫荽	rhen2 sui01	ʒen2 sui01	2	詞	臺灣客語辭典	小稱變調讀
 石鏨	shag8 cam5	ʃak8 tsʰam5	2	詞	臺灣客語辭典	
 分量	fun5 liong5	fun5 lioŋ5	2	詞	臺灣客語辭典	
 擘哈	bag7 ha1	pak7 ha1	2	詞	臺灣客語辭典	
@@ -4268,7 +4268,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 飯盆	pon5 pun2	pʰon5 pʰun2	2	詞	臺灣客語辭典	
 飯盆頭	pon5 pun2 teu2	pʰon5 pʰun2 tʰeu2	3	詞	臺灣客語辭典	
 搭人食	dab7 ngin2 shid8	tap7 ŋin2 ʃit8	3	詞	臺灣客語辭典	
-蝦蜱	ha2 bi1c	ha2 pi1c	2	詞	臺灣客語辭典	
+蝦蜱	ha2 bi01	ha2 pi01	2	詞	臺灣客語辭典	
 雙頭蛇	sung1 teu2 sha2	suŋ1 tʰeu2 ʃa2	3	詞	臺灣客語辭典	
 戶檻	fu2 kiam1	fu2 kʰiam1	2	詞	臺灣客語辭典	
 盤上跌落	pan2 shong1 died7 log8	pʰan2 ʃoŋ1 tiet7 lok8	4	詞	臺灣客語辭典	
@@ -4293,16 +4293,16 @@ word	hpp	ipa	char_len	entry_type	source	note
 出麻	chud7 ma2	tʃʰut7 ma2	2	詞	臺灣客語辭典	
 打盡脧	da3 cin5 zoi1	ta3 tsʰin5 tsoi1	3	詞	臺灣客語辭典	
 打水漂	da3 shui3 piu5	ta3 ʃui3 pʰiu5	3	詞	臺灣客語辭典	特音
-打水漂	da3 shui3 piu1c	ta3 ʃui3 pʰiu1c	3	詞	臺灣客語辭典	小稱變調讀
+打水漂	da3 shui3 piu01	ta3 ʃui3 pʰiu01	3	詞	臺灣客語辭典	小稱變調讀
 山豪	san1 ho2	san1 ho2	2	詞	臺灣客語辭典	
 皮包	pi2 bau1	pʰi2 pau1	2	詞	臺灣客語辭典	
-皮包	pi2 bau1c	pʰi2 pau1c	2	詞	臺灣客語辭典	小稱變調讀
+皮包	pi2 bau01	pʰi2 pau01	2	詞	臺灣客語辭典	小稱變調讀
 合藥	gab7 rhog8	kap7 ʒok8	2	詞	臺灣客語辭典	
 對中	dui5 dung1	tui5 tuŋ1	2	詞	臺灣客語辭典	
 圳溝水	zhun5 gieu1 shui3	tʃun5 kieu1 ʃui3	3	詞	臺灣客語辭典	
 竹雞	zhug7 gie1	tʃuk7 kie1	2	詞	臺灣客語辭典	
-竹雞	zhug7 gie1c	tʃuk7 kie1c	2	詞	臺灣客語辭典	小稱變調讀
-竹修	zhug7 siu1c	tʃuk7 siu1c	2	詞	臺灣客語辭典	
+竹雞	zhug7 gie01	tʃuk7 kie01	2	詞	臺灣客語辭典	小稱變調讀
+竹修	zhug7 siu01	tʃuk7 siu01	2	詞	臺灣客語辭典	
 老貨	lo3 fo5	lo3 fo5	2	詞	臺灣客語辭典	
 老翹翹	lo3 kiau5 kiau5	lo3 kʰiau5 kʰiau5	3	詞	臺灣客語辭典	
 耳鉤	ngi3 gieu1	ŋi3 kieu1	2	詞	臺灣客語辭典	
@@ -4315,7 +4315,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 山杉	sam1 cam5	sam1 tsʰam5	2	詞	臺灣客語辭典	特音
 乳嘴	nen5 zhoi5	nen5 tʃoi5	2	詞	臺灣客語辭典	特音
 使婢	sii3 pi1	sɿ3 pʰi1	2	詞	臺灣客語辭典	
-使婢	sii3 pi1c	sɿ3 pʰi1c	2	詞	臺灣客語辭典	小稱變調讀
+使婢	sii3 pi01	sɿ3 pʰi01	2	詞	臺灣客語辭典	小稱變調讀
 雞丹	gie1 dan1	kie1 tan1	2	詞	臺灣客語辭典	
 味瑞	mui5 sui5	mui5 sui5	2	詞	臺灣客語辭典	
 抽籤	chiu1 ciam1	tʃʰiu1 tsʰiam1	2	詞	臺灣客語辭典	
@@ -4324,9 +4324,9 @@ word	hpp	ipa	char_len	entry_type	source	note
 另次日	nang5 ci5 ngid7	naŋ5 tsʰi5 ŋit7	3	詞	臺灣客語辭典	
 講四句	gong3 si5 gi5	koŋ3 si5 ki5	3	詞	臺灣客語辭典	
 外甥	nguai5 sen1	ŋuai5 sen1	2	詞	臺灣客語辭典	
-外甥	nguai5 sen1c	ŋuai5 sen1c	2	詞	臺灣客語辭典	小稱變調讀
+外甥	nguai5 sen01	ŋuai5 sen01	2	詞	臺灣客語辭典	小稱變調讀
 伽藍菜	ga1 lam2 coi5	ka1 lam2 tsʰoi5	3	詞	臺灣客語辭典	
-花籮蛄	fa1 lo1 gu1c	fa1 lo1 ku1c	3	詞	臺灣客語辭典	特音
+花籮蛄	fa1 lo1 gu01	fa1 lo1 ku01	3	詞	臺灣客語辭典	特音
 表演	biau3 rhen5	piau3 ʒen5	2	詞	臺灣客語辭典	
 雨點	rhi3 diam3	ʒi3 tiam3	2	詞	臺灣客語辭典	
 打著驚	da3 chog8 giang1	ta3 tʃʰok8 kiaŋ1	3	詞	臺灣客語辭典	
@@ -4334,7 +4334,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 巷笐	hong5 gong2	hoŋ5 koŋ2	2	詞	臺灣客語辭典	特音
 作望	zog7 mong5	tsok7 moŋ5	2	詞	臺灣客語辭典	
 背瘟瘟	boi5 un1 un1	poi5 un1 un1	3	詞	臺灣客語辭典	特音
-背瘟瘟	boi5 un1 un1c	poi5 un1 un1c	3	詞	臺灣客語辭典	小稱變調讀
+背瘟瘟	boi5 un1 un01	poi5 un1 un01	3	詞	臺灣客語辭典	小稱變調讀
 油香錢	rhiu2 hiong1 cien2	ʒiu2 hioŋ1 tsʰien2	3	詞	臺灣客語辭典	
 香絡	hiong1 log8	hioŋ1 lok8	2	詞	臺灣客語辭典	
 命袋	miang5 toi5	miaŋ5 tʰoi5	2	詞	臺灣客語辭典	
@@ -4360,7 +4360,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 種痘	zhung5 teu5	tʃuŋ5 tʰeu5	2	詞	臺灣客語辭典	
 嵙壢	ko1 lag7	kʰo1 lak7	2	詞	臺灣客語辭典	
 花蛄	fa1 gu1	fa1 ku1	2	詞	臺灣客語辭典	
-花蛄	fa1 gu1c	fa1 ku1c	2	詞	臺灣客語辭典	小稱變調讀
+花蛄	fa1 gu01	fa1 ku01	2	詞	臺灣客語辭典	小稱變調讀
 偷偷㘝㘝	teu1 teu1 ngiab7 ngiab7	tʰeu1 tʰeu1 ŋiap7 ŋiap7	4	詞	臺灣客語辭典	
 原在	ngien2 cai5	ŋien2 tsʰai5	2	詞	臺灣客語辭典	
 隘丁	ai5 den1	ai5 ten1	2	詞	臺灣客語辭典	
@@ -4696,7 +4696,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 錄音筆	liug8 rhim1 bid7	liuk8 ʒim1 pit7	3	詞	臺灣客語辭典	
 錄音帶	liug8 rhim1 dai5	liuk8 ʒim1 tai5	3	詞	臺灣客語辭典	
 錄音機	liug8 rhim1 gi1	liuk8 ʒim1 ki1	3	詞	臺灣客語辭典	
-閹雞	rham1 gie1c	ʒam1 kie1c	2	詞	臺灣客語辭典	小稱變調讀
+閹雞	rham1 gie01	ʒam1 kie01	2	詞	臺灣客語辭典	小稱變調讀
 閻羅王	rham2 lo2 vong2	ʒam2 lo2 voŋ2	3	詞	臺灣客語辭典	
 閻羅王	ngiam2 lo2 vong2	ŋiam2 lo2 voŋ2	3	詞	臺灣客語辭典	又讀
 隨在	sui2 cai5	sui2 tsʰai5	2	詞	臺灣客語辭典	
@@ -5062,9 +5062,9 @@ word	hpp	ipa	char_len	entry_type	source	note
 線衫	sien5 sam1	sien5 sam1	2	詞	臺灣客語辭典	
 蓮藕	lien2 ngiau1	lien2 ŋiau1	2	詞	臺灣客語辭典	
 豬胚	zhu1 poi1	tʃu1 pʰoi1	2	詞	臺灣客語辭典	
-豬胚	zhu1 poi1c	tʃu1 pʰoi1c	2	詞	臺灣客語辭典	小稱變調讀
+豬胚	zhu1 poi01	tʃu1 pʰoi01	2	詞	臺灣客語辭典	小稱變調讀
 䌈粽	tag7 zung5	tʰak7 tsuŋ5	2	詞	臺灣客語辭典	
-學生	hog8 sang1c	hok8 saŋ1c	2	詞	臺灣客語辭典	
+學生	hog8 sang01	hok8 saŋ01	2	詞	臺灣客語辭典	
 學生	hog8 sen1	hok8 sen1	2	詞	臺灣客語辭典	文
 樹筒圈	shu5 tung2 kien1	ʃu5 tʰuŋ2 kʰien1	3	詞	臺灣客語辭典	
 樹枋	shu5 biong1	ʃu5 pioŋ1	2	詞	臺灣客語辭典	
@@ -5153,7 +5153,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 百戰百勝	bag7 zhen5 bag7 shin5	pak7 tʃen5 pak7 ʃin5	4	詞	臺灣客語辭典	
 百貨有百客，伯姆有大伯	bag7 fo5 rhiu1 bag7 kag7 bag7 me1 rhiu1 tai5 bag7	pak7 fo5 ʒiu1 pak7 kʰak7 pak7 me1 ʒiu1 tʰai5 pak7	10	諺語	臺灣客語辭典	
 伯姆	bag7 me1	pak7 me1	2	詞	臺灣客語辭典	
-伯姆	bag7 me1c	pak7 me1c	2	詞	臺灣客語辭典	又讀
+伯姆	bag7 me01	pak7 me01	2	詞	臺灣客語辭典	又讀
 伯公火	bag7 gung1 fo3	pak7 kuŋ1 fo3	3	詞	臺灣客語辭典	
 伯公下	bag7 gung1 ha1	pak7 kuŋ1 ha1	3	詞	臺灣客語辭典	
 伯勞嫲	bag7 lo2 ma2	pak7 lo2 ma2	3	詞	臺灣客語辭典	
@@ -5993,7 +5993,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 帶壞帶樣	dai5 fai5 dai5 rhong5	tai5 fai5 tai5 ʒoŋ5	4	詞	臺灣客語辭典	
 擔心	dam1 sim1	tam1 sim1	2	詞	臺灣客語辭典	
 譫誃	dam2 de1	tam2 te1	2	詞	臺灣客語辭典	
-譫誃	dam2 de1c	tam2 te1c	2	詞	臺灣客語辭典	小稱變調讀
+譫誃	dam2 de01	tam2 te01	2	詞	臺灣客語辭典	小稱變調讀
 膽膽大	dam3 dam3 tai5	tam3 tam3 tʰai5	3	詞	臺灣客語辭典	
 膽大心細	dam3 tai5 sim1 se5	tam3 tʰai5 sim1 se5	4	詞	臺灣客語辭典	
 丹墀坪	dan1 chi2 piang2	tan1 tʃʰi2 pʰiaŋ2	3	詞	臺灣客語辭典	
@@ -6412,7 +6412,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 飯桶	pon5 tung3	pʰon5 tʰuŋ3	2	詞	臺灣客語辭典	
 飯甑	pon5 zen5	pʰon5 tsen5	2	詞	臺灣客語辭典	
 飯匙銃	pon5 shi2 chung5	pʰon5 ʃi2 tʃʰuŋ5	3	詞	臺灣客語辭典	
-飯後一杯茶，餓死醫藥儕	pon5 heu5 rhid7 bui1c ca2 ngo5 si3 rhi1 rhog8 sa2	pʰon5 heu5 ʒit7 pui1c tsʰa2 ŋo5 si3 ʒi1 ʒok8 sa2	10	諺語	臺灣客語辭典	
+飯後一杯茶，餓死醫藥儕	pon5 heu5 rhid7 bui01 ca2 ngo5 si3 rhi1 rhog8 sa2	pʰon5 heu5 ʒit7 pui01 tsʰa2 ŋo5 si3 ʒi1 ʒok8 sa2	10	諺語	臺灣客語辭典	
 或係	fed8 he5	fet8 he5	2	詞	臺灣客語辭典	
 或者	fed8 zha3	fet8 tʃa3	2	詞	臺灣客語辭典	
 浮雕	feu2 diau1	feu2 tiau1	2	詞	臺灣客語辭典	
@@ -7577,7 +7577,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 畜大	hiug7 tai5	hiuk7 tʰai5	2	詞	臺灣客語辭典	
 畜雞鴨	hiug7 gie1 ab7	hiuk7 kie1 ap7	3	詞	臺灣客語辭典	
 畜衰人	hiug7 soi1 ngin2	hiuk7 soi1 ŋin2	3	詞	臺灣客語辭典	
-畜衰人	hiug7 soi1c ngin2	hiuk7 soi1c ŋin2	3	詞	臺灣客語辭典	小稱變調讀
+畜衰人	hiug7 soi01 ngin2	hiuk7 soi01 ŋin2	3	詞	臺灣客語辭典	小稱變調讀
 畜頭牲	hiug7 teu2 sang1	hiuk7 tʰeu2 saŋ1	3	詞	臺灣客語辭典	
 畜老鼠咬布袋	hiug7 lo5 chu3 ngau1 bu5 toi5	hiuk7 lo5 tʃʰu3 ŋau1 pu5 tʰoi5	6	諺語	臺灣客語辭典	
 訓示	hiun5 shi5	hiun5 ʃi5	2	詞	臺灣客語辭典	
@@ -7675,7 +7675,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 寒酸	hon2 son1	hon2 son1	2	詞	臺灣客語辭典	
 寒心	hon2 sim1	hon2 sim1	2	詞	臺灣客語辭典	
 寒毛菇	hon2 mo1 gu1	hon2 mo1 ku1	3	詞	臺灣客語辭典	
-寒毛菇	hon2 mo1 gu1c	hon2 mo1 ku1c	3	詞	臺灣客語辭典	小稱變調讀
+寒毛菇	hon2 mo1 gu01	hon2 mo1 ku01	3	詞	臺灣客語辭典	小稱變調讀
 寒熱表	hon2 ngied8 biau3	hon2 ŋiet8 piau3	3	詞	臺灣客語辭典	
 漢堡	hon5 bo3	hon5 po3	2	詞	臺灣客語辭典	
 漢族	hon5 cug8	hon5 tsʰuk8	2	詞	臺灣客語辭典	
@@ -7940,7 +7940,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 陽奉陰違	rhong2 fung5 rhim1 vui2	ʒoŋ2 fuŋ5 ʒim1 vui2	4	詞	臺灣客語辭典	
 揚名	rhong2 miang2	ʒoŋ2 miaŋ2	2	詞	臺灣客語辭典	
 楊柳	rhong2 liu1	ʒoŋ2 liu1	2	詞	臺灣客語辭典	
-楊柳	rhong2 liu1c	ʒoŋ2 liu1c	2	詞	臺灣客語辭典	又讀
+楊柳	rhong2 liu01	ʒoŋ2 liu01	2	詞	臺灣客語辭典	又讀
 瘍癧	rhong2 lag7	ʒoŋ2 lak7	2	詞	臺灣客語辭典	
 樣相	rhong5 siong5	ʒoŋ5 sioŋ5	2	詞	臺灣客語辭典	
 友邦	rhiu1 bang1	ʒiu1 paŋ1	2	詞	臺灣客語辭典	
@@ -8087,7 +8087,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 尖尖	ziam1 ziam1	tsiam1 tsiam1	2	詞	臺灣客語辭典	
 尖來尖去	ziam1 loi2 ziam1 ki5	tsiam1 loi2 tsiam1 kʰi5	4	詞	臺灣客語辭典	
 尖牙利齒	ziam1 nga2 li5 chi3	tsiam1 ŋa2 li5 tʃʰi3	4	詞	臺灣客語辭典	
-縈拳	rhang1c kien5	ʒaŋ1c kʰien5	2	詞	臺灣客語辭典	特音
+縈拳	rhang01 kien5	ʒaŋ01 kʰien5	2	詞	臺灣客語辭典	特音
 腈肉	ziang1 ngiug7	tsiaŋ1 ŋiuk7	2	詞	臺灣客語辭典	
 腈豬肉	ziang1 zhu1 ngiug7	tsiaŋ1 tʃu1 ŋiuk7	3	詞	臺灣客語辭典	
 井肚	ziang3 du3	tsiaŋ3 tu3	2	詞	臺灣客語辭典	
@@ -8533,7 +8533,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 臨終	lim2 zhung1	lim2 tʃuŋ1	2	詞	臺灣客語辭典	
 臨暗邊	lim2 am5 bien1	lim2 am5 pien1	3	詞	臺灣客語辭典	
 臨晝邊	lim2 zhiu5 bien1	lim2 tʃiu5 pien1	3	詞	臺灣客語辭典	
-臨晝邊	lim2 zhiu5 bien1c	lim2 tʃiu5 pien1c	3	詞	臺灣客語辭典	小稱變調讀
+臨晝邊	lim2 zhiu5 bien01	lim2 tʃiu5 pien01	3	詞	臺灣客語辭典	小稱變調讀
 臨時及急	lim2 shi2 kib8 gib7	lim2 ʃi2 kʰip8 kip7	4	詞	臺灣客語辭典	
 臨老學吹笛，吹到鬚白白	lim2 lo3 hog8 choi1 ted8 choi1 do5 si1 pag8 pag8	lim2 lo3 hok8 tʃʰoi1 tʰet8 tʃʰoi1 to5 si1 pʰak8 pʰak8	10	諺語	臺灣客語辭典	
 玲瓏	lin2 lung2	lin2 luŋ2	2	詞	臺灣客語辭典	
@@ -8758,7 +8758,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 毋在行	m2 cai5 hong2	m̩2 tsʰai5 hoŋ2	3	詞	臺灣客語辭典	
 毋得走	m2 ded7 zeu3	m̩2 tet7 tseu3	3	詞	臺灣客語辭典	
 毋多知	m2 do1 di1	m̩2 to1 ti1	3	詞	臺灣客語辭典	
-毋多知	m2 do1 di1c	m̩2 to1 ti1c	3	詞	臺灣客語辭典	小稱變調讀
+毋多知	m2 do1 di01	m̩2 to1 ti01	3	詞	臺灣客語辭典	小稱變調讀
 毋驚死	m2 giang1 si3	m̩2 kiaŋ1 si3	3	詞	臺灣客語辭典	
 毋曉得	m2 hiau3 ded7	m̩2 hiau3 tet7	3	詞	臺灣客語辭典	
 毋盼得	m2 pan5 ded7	m̩2 pʰan5 tet7	3	詞	臺灣客語辭典	
@@ -9130,7 +9130,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 目睡鳥	mug7 shoi5 diau1	muk7 ʃoi5 tiau1	3	詞	臺灣客語辭典	
 目睡狂	mug7 shoi5 kong2	muk7 ʃoi5 kʰoŋ2	3	詞	臺灣客語辭典	
 目絲絲	mug7 si1 si1	muk7 si1 si1	3	詞	臺灣客語辭典	
-目絲絲	mug7 si1 si1c	muk7 si1 si1c	3	詞	臺灣客語辭典	小稱變調讀
+目絲絲	mug7 si1 si01	muk7 si1 si01	3	詞	臺灣客語辭典	小稱變調讀
 目眈眈	mug7 zhim5 zhim5	muk7 tʃim5 tʃim5	3	詞	臺灣客語辭典	
 目珠矇	mug7 zhu1 mung2	muk7 tʃu1 muŋ2	3	詞	臺灣客語辭典	
 目陰目陽	mug7 rhim1 mug7 rhong2	muk7 ʒim1 muk7 ʒoŋ2	4	詞	臺灣客語辭典	
@@ -9254,7 +9254,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 牙射射	nga2 sha5 sha5	ŋa2 ʃa5 ʃa5	3	詞	臺灣客語辭典	
 牙狌狌	nga2 sen2 sen2	ŋa2 sen2 sen2	3	詞	臺灣客語辭典	特音
 牙絲絲	nga2 si1 si1	ŋa2 si1 si1	3	詞	臺灣客語辭典	
-牙絲絲	nga2 si1 si1c	ŋa2 si1 si1c	3	詞	臺灣客語辭典	小稱變調讀
+牙絲絲	nga2 si1 si01	ŋa2 si1 si01	3	詞	臺灣客語辭典	小稱變調讀
 牙腳浮浮	nga2 giog7 po2 po2	ŋa2 kiok7 pʰo2 pʰo2	4	詞	臺灣客語辭典	
 牙尖齒利	nga2 ziam1 chi3 li5	ŋa2 tsiam1 tʃʰi3 li5	4	詞	臺灣客語辭典	
 衙門	nga2 mun2	ŋa2 mun2	2	詞	臺灣客語辭典	
@@ -9358,7 +9358,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 日時毋好講人，暗時毋好講鬼	ngid7 shi2 m2 ho3 gong3 ngin2 am5 shi2 m2 ho3 gong3 gui3	ŋit7 ʃi2 m̩2 ho3 koŋ3 ŋin2 am5 ʃi2 m̩2 ho3 koŋ3 kui3	12	諺語	臺灣客語辭典	
 蟻公	ngie5 gung1	ŋie5 kuŋ1	2	詞	臺灣客語辭典	
 月光	ngied8 gong1	ŋiet8 koŋ1	2	詞	臺灣客語辭典	
-月光	ngied8 gong1c	ŋiet8 koŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+月光	ngied8 gong01	ŋiet8 koŋ01	2	詞	臺灣客語辭典	小稱變調讀
 月期	ngied8 ki2	ŋiet8 kʰi2	2	詞	臺灣客語辭典	
 月蝕	ngied8 shed8	ŋiet8 ʃet8	2	詞	臺灣客語辭典	
 月光光	ngied8 gong1 gong1	ŋiet8 koŋ1 koŋ1	3	詞	臺灣客語辭典	
@@ -9373,7 +9373,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 年華	ngien2 fa2	ŋien2 fa2	2	詞	臺灣客語辭典	
 年紀	ngien2 gi3	ŋien2 ki3	2	詞	臺灣客語辭典	
 年下	ngien2 ha1	ŋien2 ha1	2	詞	臺灣客語辭典	
-年下	ngien2 ha1c	ŋien2 ha1c	2	詞	臺灣客語辭典	小稱變調讀
+年下	ngien2 ha01	ŋien2 ha01	2	詞	臺灣客語辭典	小稱變調讀
 年輕	ngien2 kiang1	ŋien2 kʰiaŋ1	2	詞	臺灣客語辭典	
 年級	ngien2 kib7	ŋien2 kʰip7	2	詞	臺灣客語辭典	
 年級	ngien2 kib8	ŋien2 kʰip8	2	詞	臺灣客語辭典	
@@ -9421,7 +9421,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 人面	ngin2 mien5	ŋin2 mien5	2	詞	臺灣客語辭典	
 人參	ngin2 sem1	ŋin2 sem1	2	詞	臺灣客語辭典	
 人客伴	ngin2 kag7 pan1	ŋin2 kʰak7 pʰan1	3	詞	臺灣客語辭典	
-人客伴	ngin2 kag7 pan1c	ŋin2 kʰak7 pʰan1c	3	詞	臺灣客語辭典	小稱變調讀
+人客伴	ngin2 kag7 pan01	ŋin2 kʰak7 pʰan01	3	詞	臺灣客語辭典	小稱變調讀
 人山人海	ngin2 san1 ngin2 hoi3	ŋin2 san1 ŋin2 hoi3	4	詞	臺灣客語辭典	
 人為財死	ngin2 vui5 cai2 si3	ŋin2 vui5 tsʰai2 si3	4	諺語	臺灣客語辭典	
 人心隔肚皮	ngin2 sim1 gag7 du3 pi2	ŋin2 sim1 kak7 tu3 pʰi2	5	諺語	臺灣客語辭典	
@@ -9625,7 +9625,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 嗙風	pang1 fung1	pʰaŋ1 fuŋ1	2	詞	臺灣客語辭典	
 膨脹	pang1 zhong5	pʰaŋ1 tʃoŋ5	2	詞	臺灣客語辭典	
 嗙雞胲	pang1 gie1 goi1	pʰaŋ1 kie1 koi1	3	詞	臺灣客語辭典	
-嗙雞胲	pang1 gie1 goi1c	pʰaŋ1 kie1 koi1c	3	詞	臺灣客語辭典	小稱變調讀
+嗙雞胲	pang1 gie1 goi01	pʰaŋ1 kie1 koi01	3	詞	臺灣客語辭典	小稱變調讀
 嗙胲蛇	pang1 goi1 sha2	pʰaŋ1 koi1 ʃa2	3	詞	臺灣客語辭典	
 棚頂	pang2 den3	pʰaŋ2 ten3	2	詞	臺灣客語辭典	
 棚下	pang2 ha1	pʰaŋ2 ha1	2	詞	臺灣客語辭典	
@@ -9661,7 +9661,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 批准	pi1 zhun3	pʰi1 tʃun3	2	詞	臺灣客語辭典	
 被骨	pi1 gud7	pʰi1 kut7	2	詞	臺灣客語辭典	
 皮靴	pi2 hio1	pʰi2 hio1	2	詞	臺灣客語辭典	
-皮靴	pi2 hio1c	pʰi2 hio1c	2	詞	臺灣客語辭典	小稱變調讀
+皮靴	pi2 hio01	pʰi2 hio01	2	詞	臺灣客語辭典	小稱變調讀
 皮幼	pi2 rhiu5	pʰi2 ʒiu5	2	詞	臺灣客語辭典	
 皮韌	pi2 ngiun5	pʰi2 ŋiun5	2	詞	臺灣客語辭典	
 皮皮	pi2 pi2	pʰi2 pʰi2	2	詞	臺灣客語辭典	
@@ -9794,7 +9794,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 自家屙屎自家食	ci1 ga1 o1 shi3 ci1 ga1 shid8	tsʰi1 ka1 o1 ʃi3 tsʰi1 ka1 ʃit8	7	諺語	臺灣客語辭典	
 自家無褲著，嫌人打赤膊	ci1 ga1 mo2 ku5 zhog7 hiam2 ngin2 da3 chag7 bog7	tsʰi1 ka1 mo2 kʰu5 tʃok7 hiam2 ŋin2 ta3 tʃʰak7 pok7	10	諺語	臺灣客語辭典	
 粢粑	ci2 ba1	tsʰi2 pa1	2	詞	臺灣客語辭典	
-粢粑	ci2 ba1c	tsʰi2 pa1c	2	詞	臺灣客語辭典	小稱變調讀
+粢粑	ci2 ba01	tsʰi2 pa01	2	詞	臺灣客語辭典	小稱變調讀
 取決	ci3 gied7	tsʰi3 kiet7	2	詞	臺灣客語辭典	
 取笑	ci3 siau5	tsʰi3 siau5	2	詞	臺灣客語辭典	
 取締	ci3 ti2	tsʰi3 tʰi2	2	詞	臺灣客語辭典	
@@ -9822,9 +9822,9 @@ word	hpp	ipa	char_len	entry_type	source	note
 青銅	ciang1 tung2	tsʰiaŋ1 tʰuŋ2	2	詞	臺灣客語辭典	
 青光眼	ciang1 gong1 ngien3	tsʰiaŋ1 koŋ1 ŋien3	3	詞	臺灣客語辭典	
 青里里	ciang1 li1 li1	tsʰiaŋ1 li1 li1	3	詞	臺灣客語辭典	
-青里里	ciang1 li1 li1c	tsʰiaŋ1 li1 li1c	3	詞	臺灣客語辭典	小稱變調讀
+青里里	ciang1 li1 li01	tsʰiaŋ1 li1 li01	3	詞	臺灣客語辭典	小稱變調讀
 青面鳥	ciang1 mien5 diau1	tsʰiaŋ1 mien5 tiau1	3	詞	臺灣客語辭典	
-青面鳥	ciang1 mien5 diau1c	tsʰiaŋ1 mien5 tiau1c	3	詞	臺灣客語辭典	小稱變調讀
+青面鳥	ciang1 mien5 diau01	tsʰiaŋ1 mien5 tiau01	3	詞	臺灣客語辭典	小稱變調讀
 青堂瓦舍	ciang1 tong2 nga3 sha5	tsʰiaŋ1 tʰoŋ2 ŋa3 ʃa5	4	詞	臺灣客語辭典	
 青瞑毋驚槍，耳聾毋驚銃	ciang1 miang1 m2 giang1 ciong1 ngi3 lung1 m2 giang1 chung5	tsʰiaŋ1 miaŋ1 m̩2 kiaŋ1 tsʰioŋ1 ŋi3 luŋ1 m̩2 kiaŋ1 tʃʰuŋ5	10	諺語	臺灣客語辭典	
 清冷	ciang1 len1	tsʰiaŋ1 len1	2	詞	臺灣客語辭典	
@@ -10062,7 +10062,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 三日風，三日霜，三日大天光	sam1 ngid7 fung1 sam1 ngid7 song1 sam1 ngid7 tai5 tien1 gong1	sam1 ŋit7 fuŋ1 sam1 ŋit7 soŋ1 sam1 ŋit7 tʰai5 tʰien1 koŋ1	11	諺語	臺灣客語辭典	
 三十暗晡个紅包－－細人歡喜大人愁	sam1 shib8 am5 bu1 gai1 fung2 bau1 se5 ngin2 fan1 hi3 tai5 ngin2 seu2	sam1 ʃip8 am5 pu1 kai1 fuŋ2 pau1 se5 ŋin2 fan1 hi3 tʰai5 ŋin2 seu2	14	歇後語	臺灣客語辭典	
 衫尾	sam1 mui1	sam1 mui1	2	詞	臺灣客語辭典	
-衫尾	sam1 mui1c	sam1 mui1c	2	詞	臺灣客語辭典	俗音
+衫尾	sam1 mui01	sam1 mui01	2	詞	臺灣客語辭典	俗音
 禪師	sham2 sii1	ʃam2 sɿ1	2	詞	臺灣客語辭典	
 閃開	sham3 koi1	ʃam3 kʰoi1	2	詞	臺灣客語辭典	
 閃避	sham3 pid7	ʃam3 pʰit7	2	詞	臺灣客語辭典	
@@ -10147,7 +10147,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 洗衫褲	se3 sam1 ku5	se3 sam1 kʰu5	3	詞	臺灣客語辭典	
 洗身房	se3 shin1 fong2	se3 ʃin1 foŋ2	3	詞	臺灣客語辭典	
 洗身間	se3 shin1 gien1	se3 ʃin1 kien1	3	詞	臺灣客語辭典	
-洗身間	se3 shin1 gien1c	se3 ʃin1 kien1c	3	詞	臺灣客語辭典	小稱變調讀
+洗身間	se3 shin1 gien01	se3 ʃin1 kien01	3	詞	臺灣客語辭典	小稱變調讀
 洗身腳	se3 shin1 giog7	se3 ʃin1 kiok7	3	詞	臺灣客語辭典	
 洗身帕	se3 shin1 pa5	se3 ʃin1 pʰa5	3	詞	臺灣客語辭典	
 洗身盆	se3 shin1 pun2	se3 ʃin1 pʰun2	3	詞	臺灣客語辭典	
@@ -10230,7 +10230,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 笑哈哈	siau5 ha2 ha2	siau5 ha2 ha2	3	詞	臺灣客語辭典	
 笑弛弛	siau5 rhe2 rhe2	siau5 ʒe2 ʒe2	3	詞	臺灣客語辭典	
 笑咪咪	siau5 mi1 mi1	siau5 mi1 mi1	3	詞	臺灣客語辭典	
-笑咪咪	siau5 mi1 mi1c	siau5 mi1 mi1c	3	詞	臺灣客語辭典	小稱變調讀
+笑咪咪	siau5 mi1 mi01	siau5 mi1 mi01	3	詞	臺灣客語辭典	小稱變調讀
 司命灶君	sii1 min5 zo5 giun1	sɿ1 min5 tso5 kiun1	4	詞	臺灣客語辭典	
 私胲	sii1 goi1	sɿ1 koi1	2	詞	臺灣客語辭典	
 私下	sii1 ha5	sɿ1 ha5	2	詞	臺灣客語辭典	
@@ -10445,7 +10445,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 酸梅	son1 mui2	son1 mui2	2	詞	臺灣客語辭典	
 酸澀	son1 seb7	son1 sep7	2	詞	臺灣客語辭典	
 酸丟丟	son1 niu1 niu1	son1 niu1 niu1	3	詞	臺灣客語辭典	特音
-酸丟丟	son1 niu1 niu1c	son1 niu1 niu1c	3	詞	臺灣客語辭典	又俗音
+酸丟丟	son1 niu1 niu01	son1 niu1 niu01	3	詞	臺灣客語辭典	又俗音
 船艙	shon2 cong1	ʃon2 tsʰoŋ1	2	詞	臺灣客語辭典	
 船員	shon2 rhen2	ʃon2 ʒen2	2	詞	臺灣客語辭典	
 船尾	shon2 mui1	ʃon2 mui1	2	詞	臺灣客語辭典	
@@ -10596,7 +10596,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 水管	shui3 guan3	ʃui3 kuan3	2	詞	臺灣客語辭典	
 水鞋	shui3 he2	ʃui3 he2	2	詞	臺灣客語辭典	
 水衣	shui3 rhi1	ʃui3 ʒi1	2	詞	臺灣客語辭典	
-水衣	shui3 rhi1c	ʃui3 ʒi1c	2	詞	臺灣客語辭典	小稱變調讀
+水衣	shui3 rhi01	ʃui3 ʒi01	2	詞	臺灣客語辭典	小稱變調讀
 水油	shui3 rhiu2	ʃui3 ʒiu2	2	詞	臺灣客語辭典	
 水井	shui3 ziang3	ʃui3 tsiaŋ3	2	詞	臺灣客語辭典	
 水龍	shui3 liung2	ʃui3 liuŋ2	2	詞	臺灣客語辭典	
@@ -11050,7 +11050,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 同著人	tung2 do3 ngin2	tʰuŋ2 to3 ŋin2	3	詞	臺灣客語辭典	
 同佢講	tung2 gi2 gong3	tʰuŋ2 ki2 koŋ3	3	詞	臺灣客語辭典	
 同契哥	tung2 kie5 go1	tʰuŋ2 kʰie5 ko1	3	詞	臺灣客語辭典	
-同契哥	tung2 kie5 go1c	tʰuŋ2 kʰie5 ko1c	3	詞	臺灣客語辭典	小稱變調讀
+同契哥	tung2 kie5 go01	tʰuŋ2 kʰie5 ko01	3	詞	臺灣客語辭典	小稱變調讀
 同心協力	tung2 sim1 hiab8 lid8	tʰuŋ2 sim1 hiap8 lit8	4	詞	臺灣客語辭典	
 童女	tung2 ng3	tʰuŋ2 ŋ̍3	2	詞	臺灣客語辭典	
 童子	tung2 zii3	tʰuŋ2 tsɿ3	2	詞	臺灣客語辭典	
@@ -11261,7 +11261,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 屋稅	vug7 shoi5	vuk7 ʃoi5	2	詞	臺灣客語辭典	
 屋簷角	vug7 rham2 gog7	vuk7 ʒam2 kok7	3	詞	臺灣客語辭典	
 屋簷鳥	vug7 rham2 diau1	vuk7 ʒam2 tiau1	3	詞	臺灣客語辭典	
-屋簷鳥	vug7 rham2 diau1c	vuk7 ʒam2 tiau1c	3	詞	臺灣客語辭典	小稱變調讀
+屋簷鳥	vug7 rham2 diau01	vuk7 ʒam2 tiau01	3	詞	臺灣客語辭典	小稱變調讀
 屋簷水	vug7 rham2 shui3	vuk7 ʒam2 ʃui3	3	詞	臺灣客語辭典	
 屋面前	vug7 mien5 cien2	vuk7 mien5 tsʰien2	3	詞	臺灣客語辭典	
 溫和	vun1 fo2	vun1 fo2	2	詞	臺灣客語辭典	
@@ -11849,7 +11849,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 豬腸	zhu1 chong2	tʃu1 tʃʰoŋ2	2	詞	臺灣客語辭典	
 豬砧	zhu1 diam1	tʃu1 tiam1	2	詞	臺灣客語辭典	
 豬篼	zhu1 deu1	tʃu1 teu1	2	詞	臺灣客語辭典	
-豬篼	zhu1 deu1c	tʃu1 teu1c	2	詞	臺灣客語辭典	小稱變調讀
+豬篼	zhu1 deu01	tʃu1 teu01	2	詞	臺灣客語辭典	小稱變調讀
 豬紅	zhu1 fung2	tʃu1 fuŋ2	2	詞	臺灣客語辭典	
 豬腳	zhu1 giog7	tʃu1 kiok7	2	詞	臺灣客語辭典	
 豬肝	zhu1 gon1	tʃu1 kon1	2	詞	臺灣客語辭典	
@@ -11986,9 +11986,9 @@ word	hpp	ipa	char_len	entry_type	source	note
 祖公牌	zu3 gung1 pai2	tsu3 kuŋ1 pʰai2	3	詞	臺灣客語辭典	
 細倈太	se5 lai5 tai5	se5 lai5 tʰai5	3	詞	臺灣客語辭典	
 阿山	a1 san1	a1 san1	2	詞	臺灣客語辭典	
-阿山	a1 san1c	a1 san1c	2	詞	臺灣客語辭典	小稱變調讀
+阿山	a1 san01	a1 san01	2	詞	臺灣客語辭典	小稱變調讀
 阿薩布魯	a1 sa5 bu5 lu3	a1 sa5 pu5 lu3	4	詞	臺灣客語辭典	
-阿公毋做，做人个孫	a1 gung1 m2 zo5 zo5 ngin2 gai1 sun1c	a1 kuŋ1 m̩2 tso5 tso5 ŋin2 kai1 sun1c	8	諺語	臺灣客語辭典	
+阿公毋做，做人个孫	a1 gung1 m2 zo5 zo5 ngin2 gai1 sun01	a1 kuŋ1 m̩2 tso5 tso5 ŋin2 kai1 sun01	8	諺語	臺灣客語辭典	
 鴨聽雷	ab7 ten1 lui2	ap7 tʰen1 lui2	3	詞	臺灣客語辭典	
 握手	vog7 shiu3	vok7 ʃiu3	2	詞	臺灣客語辭典	
 挨礱噓呼	e1 lung2 hi5 hu5	e1 luŋ2 hi5 hu5	4	詞	臺灣客語辭典	
@@ -12012,7 +12012,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 塞山塞海	ced7 san1 ced7 hoi3	tsʰet7 san1 tsʰet7 hoi3	4	詞	臺灣客語辭典	
 暴芽	bau5 nga2	pau5 ŋa2	2	詞	臺灣客語辭典	
 滑線縫	vad8 sien5 pung5	vat8 sien5 pʰuŋ5	3	詞	臺灣客語辭典	
-嗶嗶	bi1 bi1c	pi1 pi1c	2	詞	臺灣客語辭典	
+嗶嗶	bi1 bi01	pi1 pi01	2	詞	臺灣客語辭典	
 壁直	biag8 chid8	piak8 tʃʰit8	2	詞	臺灣客語辭典	特音
 出業	chud7 ngiab8	tʃʰut7 ŋiap8	2	詞	臺灣客語辭典	
 貶䟘來	bien3 hong5 loi2	pien3 hoŋ5 loi2	3	詞	臺灣客語辭典	
@@ -12038,10 +12038,10 @@ word	hpp	ipa	char_len	entry_type	source	note
 差一屑	ca1 rhid7 sud8	tsʰa1 ʒit7 sut8	3	詞	臺灣客語辭典	
 茶壺	ca2 fu2	tsʰa2 fu2	2	詞	臺灣客語辭典	
 茶葉翻渣－－淡撇咧	ca2 rhab8 fan1 za1 tam1 ped7 le1	tsʰa2 ʒap8 fan1 tsa1 tʰam1 pʰet7 le1	7	歇後語	臺灣客語辭典	
-扯簿	cha3 pu1c	tʃʰa3 pʰu1c	2	詞	臺灣客語辭典	
+扯簿	cha3 pu01	tʃʰa3 pʰu01	2	詞	臺灣客語辭典	
 拆撇	cag7 ped7	tsʰak7 pʰet7	2	詞	臺灣客語辭典	
 拆藥	cag7 rhog8	tsʰak7 ʒok8	2	詞	臺灣客語辭典	
-雜差	cab8 cai1c	tsʰap8 tsʰai1c	2	詞	臺灣客語辭典	
+雜差	cab8 cai01	tsʰap8 tsʰai01	2	詞	臺灣客語辭典	
 在生	cai5 sang1	tsʰai5 saŋ1	2	詞	臺灣客語辭典	
 粗殘	cu1 can2	tsʰu1 tsʰan2	2	詞	臺灣客語辭典	
 賊惡過人	ced8 og7 go5 ngin2	tsʰet8 ok7 ko5 ŋin2	4	詞	臺灣客語辭典	
@@ -12056,8 +12056,8 @@ word	hpp	ipa	char_len	entry_type	source	note
 壅塵	rhung1 shin2	ʒuŋ1 ʃin2	2	詞	臺灣客語辭典	
 陣疾	chin5 cid8	tʃʰin5 tsʰit8	2	詞	臺灣客語辭典	
 坐緊	co1 gin3	tsʰo1 kin3	2	詞	臺灣客語辭典	
-坐囹	co1 long1c	tsʰo1 loŋ1c	2	詞	臺灣客語辭典	
-落囹	log8 long1c	lok8 loŋ1c	2	詞	臺灣客語辭典	
+坐囹	co1 long01	tsʰo1 loŋ01	2	詞	臺灣客語辭典	
+落囹	log8 long01	lok8 loŋ01	2	詞	臺灣客語辭典	
 坐鹿廚	co1 lug8 chu2	tsʰo1 luk8 tʃʰu2	3	詞	臺灣客語辭典	
 草蒲	co3 pu2	tsʰo3 pʰu2	2	詞	臺灣客語辭典	
 草馬	co3 ma1	tsʰo3 ma1	2	詞	臺灣客語辭典	
@@ -12068,10 +12068,10 @@ word	hpp	ipa	char_len	entry_type	source	note
 鑪㿸	lu5 man5	lu5 man5	2	詞	臺灣客語辭典	
 鑪牙齒	lu5 nga2 chi3	lu5 ŋa2 tʃʰi3	3	詞	臺灣客語辭典	
 撮撇	cod7 ped7	tsʰot7 pʰet7	2	詞	臺灣客語辭典	
-歕雞胲	pun2 gie1 goi1c	pʰun2 kie1 koi1c	3	詞	臺灣客語辭典	
+歕雞胲	pun2 gie1 goi01	pʰun2 kie1 koi01	3	詞	臺灣客語辭典	
 吹簫	choi1 siau1	tʃʰoi1 siau1	2	詞	臺灣客語辭典	
 吹笛	choi1 ted8	tʃʰoi1 tʰet8	2	詞	臺灣客語辭典	
-歕啲咑	pun2 di1c da2	pʰun2 ti1c ta2	3	詞	臺灣客語辭典	
+歕啲咑	pun2 di01 da2	pʰun2 ti01 ta2	3	詞	臺灣客語辭典	
 炊粄	choi1 ban3	tʃʰoi1 pan3	2	詞	臺灣客語辭典	
 賺疾	con5 cid8	tsʰon5 tsʰit8	2	詞	臺灣客語辭典	
 長在	chong2 cai5	tʃʰoŋ2 tsʰai5	2	詞	臺灣客語辭典	
@@ -12089,7 +12089,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 貯金簿	du3 gim1 pu1	tu3 kim1 pʰu1	3	詞	臺灣客語辭典	
 緊搐搐	gin3 chug8 chug8	kin3 tʃʰuk8 tʃʰuk8	3	詞	臺灣客語辭典	特音
 大頭蔥	tai5 teu2 cung1	tʰai5 tʰeu2 tsʰuŋ1	3	詞	臺灣客語辭典	
-打鳥	da3 diau1c	ta3 tiau1c	2	詞	臺灣客語辭典	
+打鳥	da3 diau01	ta3 tiau01	2	詞	臺灣客語辭典	
 打窟	da3 kud7	ta3 kʰut7	2	詞	臺灣客語辭典	
 打印	da3 rhin5	ta3 ʒin5	2	詞	臺灣客語辭典	
 撍印	zem3 rhin5	tsem3 ʒin5	2	詞	臺灣客語辭典	
@@ -12123,12 +12123,12 @@ word	hpp	ipa	char_len	entry_type	source	note
 涼亭下	liong2 tin2 ha1	lioŋ2 tʰin2 ha1	3	詞	臺灣客語辭典	
 叮著	den1 do3	ten1 to3	2	詞	臺灣客語辭典	
 鳥射	diau1 sha5	tiau1 ʃa5	2	詞	臺灣客語辭典	
-鳥射	diau1c sha5	tiau1c ʃa5	2	詞	臺灣客語辭典	小稱變調讀
+鳥射	diau01 sha5	tiau01 ʃa5	2	詞	臺灣客語辭典	小稱變調讀
 吊緊	diau5 gin3	tiau5 kin3	2	詞	臺灣客語辭典	
 吊晃槓	diau5 gong2 gong5	tiau5 koŋ2 koŋ5	3	詞	臺灣客語辭典	
 跌落來	died7 log8 loi2	tiet7 lok8 loi2	3	詞	臺灣客語辭典	
 頂中	din3 dung1	tin3 tuŋ1	2	詞	臺灣客語辭典	
-頂中	din5 dung1c	tin5 tuŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+頂中	din5 dung01	tin5 tuŋ01	2	詞	臺灣客語辭典	小稱變調讀
 轉店	zhon5 diam5	tʃon5 tiam5	2	詞	臺灣客語辭典	
 倒撇	do3 ped7	to3 pʰet7	2	詞	臺灣客語辭典	
 剁撇	dog8 ped7	tok8 pʰet7	2	詞	臺灣客語辭典	
@@ -12143,7 +12143,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 揞緊	em1 gin3	em1 kin3	2	詞	臺灣客語辭典	
 揞緊面	em1 gin3 mien5	em1 kin3 mien5	3	詞	臺灣客語辭典	
 揞核面	em1 hed8 mien5	em1 het8 mien5	3	詞	臺灣客語辭典	
-𫣆等	en1 nen1c	en1 nen1c	2	詞	臺灣客語辭典	
+𫣆等	en1 nen01	en1 nen01	2	詞	臺灣客語辭典	
 翻血	pon1 hied7	pʰon1 hiet7	2	詞	臺灣客語辭典	
 翻出來	pon1 chud7 loi2	pʰon1 tʃʰut7 loi2	3	詞	臺灣客語辭典	
 發花癲	bud7 fa1 dien1	put7 fa1 tien1	3	詞	臺灣客語辭典	
@@ -12156,11 +12156,11 @@ word	hpp	ipa	char_len	entry_type	source	note
 翹起來	hiau5 ki3 loi2	hiau5 kʰi3 loi2	3	詞	臺灣客語辭典	
 黃瓜	vong2 gua1	voŋ2 kua1	2	詞	臺灣客語辭典	
 辣椒	lad8 ziau1	lat8 tsiau1	2	詞	臺灣客語辭典	
-辣椒	lad8 ziau1c	lat8 tsiau1c	2	詞	臺灣客語辭典	小稱變調讀
+辣椒	lad8 ziau01	lat8 tsiau01	2	詞	臺灣客語辭典	小稱變調讀
 地豆剝殼──還有醫	ti5 teu5 bog7 kog7 han2 rhiu1 rhi1	tʰi5 tʰeu5 pok7 kʰok7 han2 ʒiu1 ʒi1	7	詞	臺灣客語辭典	
 煩愁	fan2 seu2	fan2 seu2	2	詞	臺灣客語辭典	
 翻魂	fan1 fun2	fan1 fun2	2	詞	臺灣客語辭典	
-翻魂	fan1c fun2	fan1c fun2	2	詞	臺灣客語辭典	小稱變調讀
+翻魂	fan01 fun2	fan01 fun2	2	詞	臺灣客語辭典	小稱變調讀
 販屋	fan5 vug7	fan5 vuk7	2	詞	臺灣客語辭典	
 飯勺	pon5 shog8	pʰon5 ʃok8	2	詞	臺灣客語辭典	
 㧒撇	fid7 ped7	fit7 pʰet7	2	詞	臺灣客語辭典	
@@ -12193,10 +12193,10 @@ word	hpp	ipa	char_len	entry_type	source	note
 該個人	gai5 gai5 ngin2	kai5 kai5 ŋin2	3	詞	臺灣客語辭典	
 該所在	gai5 so3 cai5	kai5 so3 tsʰai5	3	詞	臺灣客語辭典	
 枝冰	gi1 ben1	ki1 pen1	2	詞	臺灣客語辭典	
-厥等	gia1 nen1c	kia1 nen1c	2	詞	臺灣客語辭典	
+厥等	gia1 nen01	kia1 nen01	2	詞	臺灣客語辭典	
 幾個人	gi3 gai5 ngin2	ki3 kai5 ŋin2	3	詞	臺灣客語辭典	
 鋸圾	gi5 seb7	ki5 sep7	2	詞	臺灣客語辭典	
-鋸枋	gi5 biong1c	ki5 pioŋ1c	2	詞	臺灣客語辭典	
+鋸枋	gi5 biong01	ki5 pioŋ01	2	詞	臺灣客語辭典	
 鋸弦	gi5 hien2	ki5 hien2	2	詞	臺灣客語辭典	
 幾下日	gi3 ha5 ngid7	ki3 ha5 ŋit7	3	詞	臺灣客語辭典	
 幾下年	gi3 ha5 ngien2	ki3 ha5 ŋien2	3	詞	臺灣客語辭典	
@@ -12205,7 +12205,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 緊板	gin3 ban3	kin3 pan3	2	詞	臺灣客語辭典	
 挷稗	bang1 pe5	paŋ1 pʰe5	2	詞	臺灣客語辭典	
 頸跔跔	giang3 giu1 giu1	kiaŋ3 kiu1 kiu1	3	詞	臺灣客語辭典	
-頸跔跔	giang3 giu1 giu1c	kiaŋ3 kiu1 kiu1c	3	詞	臺灣客語辭典	小稱變調讀
+頸跔跔	giang3 giu1 giu01	kiaŋ3 kiu1 kiu01	3	詞	臺灣客語辭典	小稱變調讀
 街路項	gie1 lu5 hong1	kie1 lu5 hoŋ1	3	詞	臺灣客語辭典	
 解落來	gie3 log8 loi2	kie3 lok8 loi2	3	詞	臺灣客語辭典	
 拶腹	zad8 bug7	tsat8 puk7	2	詞	臺灣客語辭典	
@@ -12221,7 +12221,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 彎彎扭扭	van1 van1 ngiu3 ngiu3	van1 van1 ŋiu3 ŋiu3	4	詞	臺灣客語辭典	
 胠罅下	kia5 la5 ha1	kʰia5 la5 ha1	3	詞	臺灣客語辭典	特音
 畜豬	hiug7 zhu1	hiuk7 tʃu1	2	詞	臺灣客語辭典	
-畜豬	hiug7 zhu1c	hiuk7 tʃu1c	2	詞	臺灣客語辭典	小稱變調讀
+畜豬	hiug7 zhu01	hiuk7 tʃu01	2	詞	臺灣客語辭典	小稱變調讀
 降倈	giung5 lai5	kiuŋ5 lai5	2	詞	臺灣客語辭典	
 過撇	go1 ped7	ko1 pʰet7	2	詞	臺灣客語辭典	
 高山崗頂	go1 san1 gong1 den3	ko1 san1 koŋ1 ten3	4	詞	臺灣客語辭典	
@@ -12260,7 +12260,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 公姐總係公姐，床頭打床尾和	gung1 zia3 zung3 he5 gung1 zia3 cong2 teu2 da3 cong2 mui1 fo2	kuŋ1 tsia3 tsuŋ3 he5 kuŋ1 tsia3 tsʰoŋ2 tʰeu2 ta3 tsʰoŋ2 mui1 fo2	12	諺語	臺灣客語辭典	
 落崎	log8 gia5	lok8 kia5	2	詞	臺灣客語辭典	
 蝦蜚	ha2 bi1	ha2 pi1	2	詞	臺灣客語辭典	
-蝦蜚	ha2 bi1c	ha2 pi1c	2	詞	臺灣客語辭典	小稱變調讀
+蝦蜚	ha2 bi01	ha2 pi01	2	詞	臺灣客語辭典	小稱變調讀
 蝦公腳	ha2 gung1 giog7	ha2 kuŋ1 kiok7	3	詞	臺灣客語辭典	
 落落來	log8 log8 loi2	lok8 lok8 loi2	3	詞	臺灣客語辭典	
 下把下	ha5 ba3 ha5	ha5 pa3 ha5	3	詞	臺灣客語辭典	
@@ -12292,19 +12292,19 @@ word	hpp	ipa	char_len	entry_type	source	note
 蟲䘆	chung2 hien3	tʃʰuŋ2 hien3	2	詞	臺灣客語辭典	
 現買現賣	hien5 mai1 hien5 mai5	hien5 mai1 hien5 mai5	4	詞	臺灣客語辭典	
 靴笐	hio1 gong2	hio1 koŋ2	2	詞	臺灣客語辭典	
-靴笐	hio1c gong2	hio1c koŋ2	2	詞	臺灣客語辭典	小稱變調讀
+靴笐	hio01 gong2	hio01 koŋ2	2	詞	臺灣客語辭典	小稱變調讀
 雄雞	hiung2 gie1	hiuŋ2 kie1	2	詞	臺灣客語辭典	
-雄雞	hiung2 gie1c	hiuŋ2 kie1c	2	詞	臺灣客語辭典	小稱變調讀
+雄雞	hiung2 gie01	hiuŋ2 kie01	2	詞	臺灣客語辭典	小稱變調讀
 占位	ziam5 vui5	tsiam5 vui5	2	詞	臺灣客語辭典	
 號位	ho5 vui5	ho5 vui5	2	詞	臺灣客語辭典	
-學老覡公做齋－－丟丟滴滴	hog8 lo3 shang5 gung1 zo5 zai1c diu1 diu1 did7 did7	hok8 lo3 ʃaŋ5 kuŋ1 tso5 tsai1c tiu1 tiu1 tit7 tit7	10	歇後語	臺灣客語辭典	
+學老覡公做齋－－丟丟滴滴	hog8 lo3 shang5 gung1 zo5 zai01 diu1 diu1 did7 did7	hok8 lo3 ʃaŋ5 kuŋ1 tso5 tsai01 tiu1 tiu1 tit7 tit7	10	歇後語	臺灣客語辭典	
 海罌	hoi3 ang1	hoi3 aŋ1	2	詞	臺灣客語辭典	
 大汗披身	tai5 hon5 pi1 shin1	tʰai5 hon5 pʰi1 ʃin1	4	詞	臺灣客語辭典	
 𫝘過	ang5 go5	aŋ5 ko5	2	詞	臺灣客語辭典	特音
 黏時	ngiam2 shi2	ŋiam2 ʃi2	2	詞	臺灣客語辭典	
 快活	kuai5 vad8	kʰuai5 vat8	2	詞	臺灣客語辭典	
 雨毛	rhi3 mo1	ʒi3 mo1	2	詞	臺灣客語辭典	
-雨毛	rhi3 mo1c	ʒi3 mo1c	2	詞	臺灣客語辭典	小稱變調讀
+雨毛	rhi3 mo01	ʒi3 mo01	2	詞	臺灣客語辭典	小稱變調讀
 雨毛屑	rhi3 mo1 seb7	ʒi3 mo1 sep7	3	詞	臺灣客語辭典	
 椰子	rha1 zii3	ʒa1 tsɿ3	2	詞	臺灣客語辭典	
 醃生	rham1 sang1	ʒam1 saŋ1	2	詞	臺灣客語辭典	
@@ -12313,7 +12313,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 一堆草	rhid7 doi1 co3	ʒit7 toi1 tsʰo3	3	詞	臺灣客語辭典	
 一屑屑	rhid7 sud8 sud8	ʒit7 sut8 sut8	3	詞	臺灣客語辭典	
 一皮葉	rhid7 pi2 rhab8	ʒit7 pʰi2 ʒap8	3	詞	臺灣客語辭典	
-一條歌	rhid7 tiau2 go1c	ʒit7 tʰiau2 ko1c	3	詞	臺灣客語辭典	
+一條歌	rhid7 tiau2 go01	ʒit7 tʰiau2 ko01	3	詞	臺灣客語辭典	
 一條索	rhid7 tiau2 sog7	ʒit7 tʰiau2 sok7	3	詞	臺灣客語辭典	
 一樣飯畜百樣人	rhid7 rhong5 pon5 hiug7 bag7 rhong5 ngin2	ʒit7 ʒoŋ5 pʰon5 hiuk7 pak7 ʒoŋ5 ŋin2	7	詞	臺灣客語辭典	
 一條腸透屎胐	rhid7 tiau2 chong2 teu5 shi5 vud7	ʒit7 tʰiau2 tʃʰoŋ2 tʰeu5 ʃi5 vut7	6	詞	臺灣客語辭典	
@@ -12324,13 +12324,13 @@ word	hpp	ipa	char_len	entry_type	source	note
 完墳	van2 pun2	van2 pʰun2	2	詞	臺灣客語辭典	
 圓叮噹	rhen2 din1 dong1	ʒen2 tin1 toŋ1	3	詞	臺灣客語辭典	
 律圓	lud8 rhen2	lut8 ʒen2	2	詞	臺灣客語辭典	
-圓箍	rhen2 kieu1c	ʒen2 kʰieu1c	2	詞	臺灣客語辭典	
+圓箍	rhen2 kieu01	ʒen2 kʰieu01	2	詞	臺灣客語辭典	
 燕竇	rhen5 deu5	ʒen5 teu5	2	詞	臺灣客語辭典	
 腰骨疾	rheu1 gud7 cid8	ʒeu1 kut7 tsʰit8	3	詞	臺灣客語辭典	
 陰疾	rhim1 cid8	ʒim1 tsʰit8	2	詞	臺灣客語辭典	
 羊角	rhong2 gog7	ʒoŋ2 kok7	2	詞	臺灣客語辭典	
 洋刀	rhong2 do1	ʒoŋ2 to1	2	詞	臺灣客語辭典	
-洋刀	rhong2 do1c	ʒoŋ2 to1c	2	詞	臺灣客語辭典	小稱變調讀
+洋刀	rhong2 do01	ʒoŋ2 to01	2	詞	臺灣客語辭典	小稱變調讀
 有錢斯變鬼	rhiu1 cien2 sii1 bien5 gui3	ʒiu1 tsʰien2 sɿ1 pien5 kui3	5	詞	臺灣客語辭典	
 有勢不可使盡	rhiu1 shi5 bud7 ko3 sii3 cin5	ʒiu1 ʃi5 put7 kʰo3 sɿ3 tsʰin5	6	詞	臺灣客語辭典	
 又驚又好，細人打紙炮	rhiu5 giang1 rhiu5 hau5 se5 ngin2 da3 zhi3 pau5	ʒiu5 kiaŋ1 ʒiu5 hau5 se5 ŋin2 ta3 tʃi3 pʰau5	9	諺語	臺灣客語辭典	
@@ -12346,11 +12346,11 @@ word	hpp	ipa	char_len	entry_type	source	note
 酒漏	ziu3 leu5	tsiu3 leu5	2	詞	臺灣客語辭典	
 縱壞撇	ziung3 fai5 ped7	tsiuŋ3 fai5 pʰet7	3	詞	臺灣客語辭典	
 㧡緊	kai1 gin3	kʰai1 kin3	2	詞	臺灣客語辭典	
-㧡秧	kai1 rhong1c	kʰai1 ʒoŋ1c	2	詞	臺灣客語辭典	
+㧡秧	kai1 rhong01	kʰai1 ʒoŋ01	2	詞	臺灣客語辭典	
 企核	ki1 hed8	kʰi1 het8	2	詞	臺灣客語辭典	
 擎緊	kia2 gin3	kʰia2 kin3	2	詞	臺灣客語辭典	
 擎上擎落	kia2 shong1 kia2 log8	kʰia2 ʃoŋ1 kʰia2 lok8	4	詞	臺灣客語辭典	
-輕輕	kiang1 kiang1c	kʰiaŋ1 kʰiaŋ1c	2	詞	臺灣客語辭典	
+輕輕	kiang1 kiang01	kʰiaŋ1 kʰiaŋ01	2	詞	臺灣客語辭典	
 極樂	kid8 log8	kʰit8 lok8	2	詞	臺灣客語辭典	
 乞食趕廟公	kied7 shid8 guan3 miau5 gung1	kʰiet7 ʃit8 kuan3 miau5 kuŋ1	5	詞	臺灣客語辭典	
 乞食逐香公	kied7 shid8 giug7 hiong1 gung1	kʰiet7 ʃit8 kiuk7 hioŋ1 kuŋ1	5	詞	臺灣客語辭典	
@@ -12359,9 +12359,9 @@ word	hpp	ipa	char_len	entry_type	source	note
 缺嘴歕火－－漏風	kied7 zhoi5 pun2 fo3 leu5 fung1	kʰiet7 tʃoi5 pʰun2 fo3 leu5 fuŋ1	6	歇後語	臺灣客語辭典	
 牽緊	kien1 gin3	kʰien1 kin3	2	詞	臺灣客語辭典	
 吹包	choi1 bau1	tʃʰoi1 pau1	2	詞	臺灣客語辭典	
-吹包	choi1 bau1c	tʃʰoi1 pau1c	2	詞	臺灣客語辭典	小稱變調讀
+吹包	choi1 bau01	tʃʰoi1 pau01	2	詞	臺灣客語辭典	小稱變調讀
 牽車	kien1 cha1	kʰien1 tʃʰa1	2	詞	臺灣客語辭典	
-牽車	kien1 cha1c	kʰien1 tʃʰa1c	2	詞	臺灣客語辭典	小稱變調讀
+牽車	kien1 cha01	kʰien1 tʃʰa01	2	詞	臺灣客語辭典	小稱變調讀
 牽猴	kien1 heu2	kʰien1 heu2	2	詞	臺灣客語辭典	
 牽猴哇	kan1 gau1 ua5	kʰan1 kau1 ua5	3	詞	臺灣客語辭典	
 碗花	van3 fa1	van3 fa1	2	詞	臺灣客語辭典	
@@ -12378,7 +12378,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 合毋著	gab7 m2 do3	kap7 m̩2 to3	3	詞	臺灣客語辭典	
 共祖公	kiung5 zu3 gung1	kʰiuŋ5 tsu3 kuŋ1	3	詞	臺灣客語辭典	
 柯樹	ko1 shu5	kʰo1 ʃu5	2	詞	臺灣客語辭典	
-柯樹	ko1c shu5	kʰo1c ʃu5	2	詞	臺灣客語辭典	小稱變調讀
+柯樹	ko01 shu5	kʰo01 ʃu5	2	詞	臺灣客語辭典	小稱變調讀
 開花竹－－短命	koi1 fa1 zhug7 don3 miang5	kʰoi1 fa1 tʃuk7 ton3 miaŋ5	5	歇後語	臺灣客語辭典	
 看緊	kon5 gin3	kʰon5 kin3	2	詞	臺灣客語辭典	
 看看	kon5 kon5	kʰon5 kʰon5	2	詞	臺灣客語辭典	
@@ -12397,7 +12397,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 郎郎㪐㪐	long2 long2 lud7 lud7	loŋ2 loŋ2 lut7 lut7	4	詞	臺灣客語辭典	
 同你	tung2 hn2	tʰuŋ2 hn̩2	2	詞	臺灣客語辭典	
 同𠊎講	tung2 ngai2 gong3	tʰuŋ2 ŋai2 koŋ3	3	詞	臺灣客語辭典	
-同若等	tung2 ngia1 nen1c	tʰuŋ2 ŋia1 nen1c	3	詞	臺灣客語辭典	
+同若等	tung2 ngia1 nen01	tʰuŋ2 ŋia1 nen01	3	詞	臺灣客語辭典	
 話著	va5 do3	va5 to3	2	詞	臺灣客語辭典	
 落人个	lau3 ngin2 gai1	lau3 ŋin2 kai1	3	詞	臺灣客語辭典	
 落落	lau5 lau5	lau5 lau5	2	詞	臺灣客語辭典	
@@ -12416,7 +12416,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 裂撇	lied8 ped7	liet8 pʰet7	2	詞	臺灣客語辭典	
 臨暗	lim2 am5	lim2 am5	2	詞	臺灣客語辭典	
 臨晝	lim2 zhu5	lim2 tʃu5	2	詞	臺灣客語辭典	
-玲琅	lin1 long1c	lin1 loŋ1c	2	詞	臺灣客語辭典	特音
+玲琅	lin1 long01	lin1 loŋ01	2	詞	臺灣客語辭典	特音
 脧子	zoi1 zii3	tsoi1 tsɿ3	2	詞	臺灣客語辭典	
 兩公姐	liong3 gung1 zia3	lioŋ3 kuŋ1 tsia3	3	詞	臺灣客語辭典	
 兩公姐吊頸－－死對頭	liong3 gung1 zia3 diau5 giang3 si3 dui5 teu2	lioŋ3 kuŋ1 tsia3 tiau5 kiaŋ3 si3 tui5 tʰeu2	8	歇後語	臺灣客語辭典	
@@ -12425,13 +12425,13 @@ word	hpp	ipa	char_len	entry_type	source	note
 六月个大菜－－假有心	liug7 ngied8 gai1 tai5 coi5 ga3 rhiu1 sim1	liuk7 ŋiet8 kai1 tʰai5 tsʰoi5 ka3 ʒiu1 sim1	8	歇後語	臺灣客語辭典	
 老鴉	lo2 a5	lo2 a5	2	詞	臺灣客語辭典	特音
 螺螷	lo2 be1	lo2 pe1	2	詞	臺灣客語辭典	
-螺螷	lo2 be1c	lo2 pe1c	2	詞	臺灣客語辭典	小稱變調讀
+螺螷	lo2 be01	lo2 pe01	2	詞	臺灣客語辭典	小稱變調讀
 老哀	lo3 oi1	lo3 oi1	2	詞	臺灣客語辭典	
 老弟嫂	lo3 te1 so3	lo3 tʰe1 so3	3	詞	臺灣客語辭典	
 老來學吹笛，學得來氣都絕	lo3 loi2 hog8 choi1 ted8 hog8 ded7 loi2 ki5 do1 cied8	lo3 loi2 hok8 tʃʰoi1 tʰet8 hok8 tet7 loi2 kʰi5 to1 tsʰiet8	11	諺語	臺灣客語辭典	
 入來坐	ngib8 loi2 co1	ŋip8 loi2 tsʰo1	3	詞	臺灣客語辭典	
 落雨毛	log8 rhi3 mo1	lok8 ʒi3 mo1	3	詞	臺灣客語辭典	
-落雨毛	log8 rhi3 mo1c	lok8 ʒi3 mo1c	3	詞	臺灣客語辭典	小稱變調讀
+落雨毛	log8 rhi3 mo01	lok8 ʒi3 mo01	3	詞	臺灣客語辭典	小稱變調讀
 來去轉	loi2 ki5 zhon3	loi2 kʰi5 tʃon3	3	詞	臺灣客語辭典	
 卵崽	lon3 zai1	lon3 tsai1	2	詞	臺灣客語辭典	
 訄洗	kau1 se3	kʰau1 se3	2	詞	臺灣客語辭典	
@@ -12460,7 +12460,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 面紅濟借	mien5 fung2 zi5 zia5	mien5 fuŋ2 tsi5 tsia5	4	詞	臺灣客語辭典	
 老蟹	lo5 hai3	lo5 hai3	2	詞	臺灣客語辭典	特音
 毛辮	mo1 bien1	mo1 pien1	2	詞	臺灣客語辭典	
-毛辮	mo1 bien1c	mo1 pien1c	2	詞	臺灣客語辭典	小稱變調讀
+毛辮	mo1 bien01	mo1 pien01	2	詞	臺灣客語辭典	小稱變調讀
 手賤	shiu3 cien5	ʃiu3 tsʰien5	2	詞	臺灣客語辭典	
 老蟹吊頸－－尋無頭䌈	lo5 hai3 diau5 giang3 cim2 mo2 teu2 tag7	lo5 hai3 tiau5 kiaŋ3 tsʰim2 mo2 tʰeu2 tʰak7	8	歇後語	臺灣客語辭典	
 盲目	mong2 mug7	moŋ2 muk7	2	詞	臺灣客語辭典	
@@ -12486,8 +12486,8 @@ word	hpp	ipa	char_len	entry_type	source	note
 目濫鼻串	mug7 lam2 pi5 chon5	muk7 lam2 pʰi5 tʃʰon5	4	詞	臺灣客語辭典	
 目珠花花，瓠看做菜瓜	mug7 zhu1 fa1 fa1 pu2 kon5 zo5 coi5 gua1	muk7 tʃu1 fa1 fa1 pʰu2 kʰon5 tso5 tsʰoi5 kua1	9	諺語	臺灣客語辭典	
 門框	mun2 kiong1	mun2 kʰioŋ1	2	詞	臺灣客語辭典	
-蚊腳－－無髀﹝比﹞	mun1c giog7 mo2 bi3	mun1c kiok7 mo2 pi3	5	歇後語	臺灣客語辭典	
-蚊叼牛角－－無礙著	mun1c diau1 ngiu2 gog7 mo2 ngai5 do3	mun1c tiau1 ŋiu2 kok7 mo2 ŋai5 to3	7	歇後語	臺灣客語辭典	
+蚊腳－－無髀﹝比﹞	mun01 giog7 mo2 bi3	mun01 kiok7 mo2 pi3	5	歇後語	臺灣客語辭典	
+蚊叼牛角－－無礙著	mun01 diau1 ngiu2 gog7 mo2 ngai5 do3	mun01 tiau1 ŋiu2 kok7 mo2 ŋai5 to3	7	歇後語	臺灣客語辭典	
 濛沙	mung2 sa1	muŋ2 sa1	2	詞	臺灣客語辭典	
 拿核	na1 hed8	na1 het8	2	詞	臺灣客語辭典	
 拿緊	na1 gin3	na1 kin3	2	詞	臺灣客語辭典	
@@ -12498,7 +12498,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 畏胲	vui5 goi1	vui5 koi1	2	詞	臺灣客語辭典	
 乳撐撐	nen5 cang5 cang5	nen5 tsʰaŋ5 tsʰaŋ5	3	詞	臺灣客語辭典	
 撙核來	zun3 hed8 loi2	tsun3 het8 loi2	3	詞	臺灣客語辭典	
-若等	ngia1 nen1c	ŋia1 nen1c	2	詞	臺灣客語辭典	
+若等	ngia1 nen01	ŋia1 nen01	2	詞	臺灣客語辭典	
 魚脯	ng2 bu3	ŋ̍2 pu3	2	詞	臺灣客語辭典	
 吾爹	nga1 da1	ŋa1 ta1	2	詞	臺灣客語辭典	
 吾奶	nga1 ne3	ŋa1 ne3	2	詞	臺灣客語辭典	
@@ -12507,7 +12507,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 牙齦肉	nga2 ngin1 ngiug7	ŋa2 ŋin1 ŋiuk7	3	詞	臺灣客語辭典	
 牙槽肉	nga2 co2 ngiug7	ŋa2 tsʰo2 ŋiuk7	3	詞	臺灣客語辭典	
 牙暴暴	nga2 bau5 bau5	ŋa2 pau5 pau5	3	詞	臺灣客語辭典	
-吾等	nga1 nen1c	ŋa1 nen1c	2	詞	臺灣客語辭典	
+吾等	nga1 nen01	ŋa1 nen01	2	詞	臺灣客語辭典	
 吾這兜	nga1 lia3 deu1	ŋa1 lia3 teu1	3	詞	臺灣客語辭典	
 抽胲	chiu1 goi1	tʃʰiu1 koi1	2	詞	臺灣客語辭典	
 硬朳頭	ngang5 bad8 teu2	ŋaŋ5 pat8 tʰeu2	3	詞	臺灣客語辭典	
@@ -12562,7 +12562,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 齋姑	zai1 gu1	tsai1 ku1	2	詞	臺灣客語辭典	
 水呢	shui3 ni2	ʃui3 ni2	2	詞	臺灣客語辭典	
 挼刀	no2 do1	no2 to1	2	詞	臺灣客語辭典	
-挼刀	no2 do1c	no2 to1c	2	詞	臺灣客語辭典	小稱變調讀
+挼刀	no2 do01	no2 to01	2	詞	臺灣客語辭典	小稱變調讀
 溫溫	vun1 vun1	vun1 vun1	2	詞	臺灣客語辭典	
 嫩葉	nun5 rhab8	nun5 ʒap8	2	詞	臺灣客語辭典	
 嫩竹	nun5 zhug7	nun5 tʃuk7	2	詞	臺灣客語辭典	
@@ -12570,7 +12570,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 弄弄走	nung5 nung5 zeu3	nuŋ5 nuŋ5 tseu3	3	詞	臺灣客語辭典	
 屙落來	o1 log8 loi2	o1 lok8 loi2	3	詞	臺灣客語辭典	
 屙屙膿膿	o1 o1 nung2 nung2	o1 o1 nuŋ2 nuŋ2	4	詞	臺灣客語辭典	
-嬰兒	o2 nga1c	o2 ŋa1c	2	詞	臺灣客語辭典	
+嬰兒	o2 nga01	o2 ŋa01	2	詞	臺灣客語辭典	
 嬰兒	o2 nga5	o2 ŋa5	2	詞	臺灣客語辭典	又讀
 惡鉗鉗	og7 kiam2 kiam2	ok7 kʰiam2 kʰiam2	3	詞	臺灣客語辭典	
 安做	on1 zo5	on1 tso5	2	詞	臺灣客語辭典	
@@ -12599,7 +12599,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 伏落去	pug8 log8 ki5	pʰuk8 lok8 kʰi5	3	詞	臺灣客語辭典	
 盆頭缽	pun2 teu2 bad7	pʰun2 tʰeu2 pat7	3	詞	臺灣客語辭典	
 白蓬蓬	pag8 pung5 pung5	pʰak8 pʰuŋ5 pʰuŋ5	3	詞	臺灣客語辭典	
-妻舅	ci1 kiu1c	tsʰi1 kʰiu1c	2	詞	臺灣客語辭典	
+妻舅	ci1 kiu01	tsʰi1 kʰiu01	2	詞	臺灣客語辭典	
 心色	sim1 sed7	sim1 set7	2	詞	臺灣客語辭典	
 青荷荷	ciang1 ho2 ho2	tsʰiaŋ1 ho2 ho2	3	詞	臺灣客語辭典	
 夾竹𧊅	giab8 zhug7 guai3	kiap8 tʃuk7 kuai3	3	詞	臺灣客語辭典	
@@ -12620,7 +12620,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 盡磅	cin5 bong2	tsʰin5 poŋ2	2	詞	臺灣客語辭典	
 盡風神	cin5 fung1 shin2	tsʰin5 fuŋ1 ʃin2	3	詞	臺灣客語辭典	
 秋霖夜雨肥過糞	ciu1 lim2 rha5 rhi3 pui2 go5 bun5	tsʰiu1 lim2 ʒa5 ʒi3 pʰui2 ko5 pun5	7	詞	臺灣客語辭典	
-泅身	ciu2 shin1c	tsʰiu2 ʃin1c	2	詞	臺灣客語辭典	
+泅身	ciu2 shin01	tsʰiu2 ʃin01	2	詞	臺灣客語辭典	
 斯有	sii1 rhiu1	sɿ1 ʒiu1	2	詞	臺灣客語辭典	
 松油	ciung2 rhiu2	tsʰiuŋ2 ʒiu2	2	詞	臺灣客語辭典	
 從頭而二	ciung2 teu2 rhi2 ngi5	tsʰiuŋ2 tʰeu2 ʒi2 ŋi5	4	詞	臺灣客語辭典	
@@ -12639,8 +12639,8 @@ word	hpp	ipa	char_len	entry_type	source	note
 三十暗晡打鑼鼓－－毋知匱人苦	sam1 shib8 am5 bu1 da3 lo2 gu3 m2 di1 kuai2 ngin2 ku3	sam1 ʃip8 am5 pu1 ta3 lo2 ku3 m̩2 ti1 kʰuai2 ŋin2 kʰu3	12	歇後語	臺灣客語辭典	
 三張紙畫一粒人頭－－面子拗蠻大	sam1 zhong1 zhi3 fa5 rhid7 liab8 ngin2 teu2 mien5 zii3 au1 man2 tai5	sam1 tʃoŋ1 tʃi3 fa5 ʒit7 liap8 ŋin2 tʰeu2 mien5 tsɿ3 au1 man2 tʰai5	13	歇後語	臺灣客語辭典	
 衫領	sam1 liang1	sam1 liaŋ1	2	詞	臺灣客語辭典	
-衫領	sam1 liang1c	sam1 liaŋ1c	2	詞	臺灣客語辭典	小稱變調讀
-衫箱	sam1 siong1c	sam1 sioŋ1c	2	詞	臺灣客語辭典	
+衫領	sam1 liang01	sam1 liaŋ01	2	詞	臺灣客語辭典	小稱變調讀
+衫箱	sam1 siong01	sam1 sioŋ01	2	詞	臺灣客語辭典	
 山鋤	san1 cii2	san1 tsʰɿ2	2	詞	臺灣客語辭典	
 山狗	san1 gieu3	san1 kieu3	2	詞	臺灣客語辭典	
 山牛精	san1 ngiu2 zin1	san1 ŋiu2 tsin1	3	詞	臺灣客語辭典	
@@ -12662,9 +12662,9 @@ word	hpp	ipa	char_len	entry_type	source	note
 愐真來	men3 zhin1 loi2	men3 tʃin1 loi2	3	詞	臺灣客語辭典	
 細樹	se5 shu5	se5 ʃu5	2	詞	臺灣客語辭典	
 細阿哥	se5 a1 go1	se5 a1 ko1	3	詞	臺灣客語辭典	
-細阿哥	se5 a1 go1c	se5 a1 ko1c	3	詞	臺灣客語辭典	小稱變調讀
+細阿哥	se5 a1 go01	se5 a1 ko01	3	詞	臺灣客語辭典	小稱變調讀
 細心臼	se5 sim1 kiu1	se5 sim1 kʰiu1	3	詞	臺灣客語辭典	
-細心臼	se5 sim1 kiu1c	se5 sim1 kʰiu1c	3	詞	臺灣客語辭典	小稱變調讀
+細心臼	se5 sim1 kiu01	se5 sim1 kʰiu01	3	詞	臺灣客語辭典	小稱變調讀
 澀擊擊	seb7 gid8 gid8	sep7 kit8 kit8	3	詞	臺灣客語辭典	
 澀軋軋	seb7 gad8 gad8	sep7 kat8 kat8	3	詞	臺灣客語辭典	
 星洩屎	sen1 siab8 shi3	sen1 siap8 ʃi3	3	詞	臺灣客語辭典	
@@ -12681,10 +12681,10 @@ word	hpp	ipa	char_len	entry_type	source	note
 使撇	sii3 ped7	sɿ3 pʰet7	2	詞	臺灣客語辭典	
 屎摒	shi3 bin3	ʃi3 pin3	2	詞	臺灣客語辭典	
 字簿	sii5 pu1	sɿ5 pʰu1	2	詞	臺灣客語辭典	
-字簿	sii5 pu1c	sɿ5 pʰu1c	2	詞	臺灣客語辭典	小稱變調讀
+字簿	sii5 pu01	sɿ5 pʰu01	2	詞	臺灣客語辭典	小稱變調讀
 屎胐臀	shi5 vud7 tun2	ʃi5 vut7 tʰun2	3	詞	臺灣客語辭典	
 十二月个大菜－－傷心	shib8 ngi5 ngied8 gai1 tai5 coi5 shong1 sim1	ʃip8 ŋi5 ŋiet8 kai1 tʰai5 tsʰoi5 ʃoŋ1 sim1	8	歇後語	臺灣客語辭典	
-十步留一步，免得師打師傅	shib8 pu5 liu2 rhid7 pu5 mien1 ded7 sii1c da3 sii1 fu5	ʃip8 pʰu5 liu2 ʒit7 pʰu5 mien1 tet7 sɿ1c ta3 sɿ1 fu5	11	諺語	臺灣客語辭典	
+十步留一步，免得師打師傅	shib8 pu5 liu2 rhid7 pu5 mien1 ded7 sii01 da3 sii1 fu5	ʃip8 pʰu5 liu2 ʒit7 pʰu5 mien1 tet7 sɿ01 ta3 sɿ1 fu5	11	諺語	臺灣客語辭典	
 十隻雞走撇九隻－－一看斯知	shib8 zhag7 gie1 zeu3 ped7 giu3 zhag7 rhid7 kon5 sii1 di1	ʃip8 tʃak7 kie1 tseu3 pʰet7 kiu3 tʃak7 ʒit7 kʰon5 sɿ1 ti1	11	歇後語	臺灣客語辭典	
 食福	shid8 fug7	ʃit8 fuk7	2	詞	臺灣客語辭典	
 食撇	shid8 ped7	ʃit8 pʰet7	2	詞	臺灣客語辭典	
@@ -12721,8 +12721,8 @@ word	hpp	ipa	char_len	entry_type	source	note
 手外外	shiu3 nguai5 nguai5	ʃiu3 ŋuai5 ŋuai5	3	詞	臺灣客語辭典	
 手疾好過家，腳疾好繡花	shiu3 cid8 ho3 go5 ga1 giog7 cid8 ho3 siu5 fa1	ʃiu3 tsʰit8 ho3 ko5 ka1 kiok7 tsʰit8 ho3 siu5 fa1	10	諺語	臺灣客語辭典	
 樹頭生得在，毋驚樹尾做風搓	shu5 teu2 sang1 ded7 cai5 m2 giang1 shu5 mui1 zo5 fung1 cai1	ʃu5 tʰeu2 saŋ1 tet7 tsʰai5 m̩2 kiaŋ1 ʃu5 mui1 tso5 fuŋ1 tsʰai1	12	諺語	臺灣客語辭典	
-水靴	shui3 hio1c	ʃui3 hio1c	2	詞	臺灣客語辭典	小稱變調讀
-水靴笐	shui3 hio1c gong2	ʃui3 hio1c koŋ2	3	詞	臺灣客語辭典	小稱變調讀
+水靴	shui3 hio01	ʃui3 hio01	2	詞	臺灣客語辭典	小稱變調讀
+水靴笐	shui3 hio01 gong2	ʃui3 hio01 koŋ2	3	詞	臺灣客語辭典	小稱變調讀
 水褲截	shui3 ku5 zied7	ʃui3 kʰu5 tsiet7	3	詞	臺灣客語辭典	
 孫婿郎	sun1 se5 long2	sun1 se5 loŋ2	3	詞	臺灣客語辭典	
 順緊	shun5 gin3	ʃun5 kin3	2	詞	臺灣客語辭典	
@@ -12749,7 +12749,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 漂著	piu5 do3	pʰiu5 to3	2	詞	臺灣客語辭典	
 漂走	piu5 zeu3	pʰiu5 tseu3	2	詞	臺灣客語辭典	
 拖箱	to1 siong1	tʰo1 sioŋ1	2	詞	臺灣客語辭典	
-拖箱	to1 siong1c	tʰo1 sioŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+拖箱	to1 siong01	tʰo1 sioŋ01	2	詞	臺灣客語辭典	小稱變調讀
 討細姨	to3 se5 rhi2	tʰo3 se5 ʒi2	3	詞	臺灣客語辭典	
 脫撇	tod7 ped7	tʰot7 pʰet7	2	詞	臺灣客語辭典	
 托緊	tog7 gin3	tʰok7 kin3	2	詞	臺灣客語辭典	
@@ -12757,12 +12757,12 @@ word	hpp	ipa	char_len	entry_type	source	note
 揣令	ton2 liang5	tʰon2 liaŋ5	2	詞	臺灣客語辭典	特音
 湯匙菜	tong1 shi2 coi5	tʰoŋ1 ʃi2 tsʰoi5	3	詞	臺灣客語辭典	
 糖蜂	tong2 pung1	tʰoŋ2 pʰuŋ1	2	詞	臺灣客語辭典	
-糖蜂	tong2 pung1c	tʰoŋ2 pʰuŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+糖蜂	tong2 pung01	tʰoŋ2 pʰuŋ01	2	詞	臺灣客語辭典	小稱變調讀
 土霸王	tu3 ba5 vong2	tʰu3 pa5 voŋ2	3	詞	臺灣客語辭典	
 土𤐙𤐙	tu3 biag8 biag8	tʰu3 piak8 piak8	3	詞	臺灣客語辭典	
 土公	tu3 gung1	tʰu3 kuŋ1	2	詞	臺灣客語辭典	
 鈍刀	tun5 do1	tʰun5 to1	2	詞	臺灣客語辭典	
-鈍刀	tun5 do1c	tʰun5 to1c	2	詞	臺灣客語辭典	小稱變調讀
+鈍刀	tun5 do01	tʰun5 to01	2	詞	臺灣客語辭典	小稱變調讀
 噦噦滾	ve1 ve1 gun3	ve1 ve1 kun3	3	詞	臺灣客語辭典	
 摟著	leu3 do3	leu3 to3	2	詞	臺灣客語辭典	
 完神	van2 shin2	van2 ʃin2	2	詞	臺灣客語辭典	
@@ -12770,7 +12770,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 霞痕	ha2 fin2	ha2 fin2	2	詞	臺灣客語辭典	
 圍牆背綻个竹筍－－外甥	vui2 ciong2 boi5 can5 gai1 zhug7 sun3 nguai5 sen1	vui2 tsʰioŋ2 poi5 tsʰan5 kai1 tʃuk7 sun3 ŋuai5 sen1	9	歇後語	臺灣客語辭典	
 餵豬	vui5 zhu1	vui5 tʃu1	2	詞	臺灣客語辭典	
-餵豬	vui5 zhu1c	vui5 tʃu1c	2	詞	臺灣客語辭典	小稱變調讀
+餵豬	vui5 zhu01	vui5 tʃu01	2	詞	臺灣客語辭典	小稱變調讀
 禾鷝	vo2 bid7	vo2 pit7	2	詞	臺灣客語辭典	
 禾田肚个稗－－雜種	vo2 tien2 du3 gai1 pe5 cab8 zhung3	vo2 tʰien2 tu3 kai1 pʰe5 tsʰap8 tʃuŋ3	7	歇後語	臺灣客語辭典	
 禾鷝學阿鵲屙屎－－胗肝都會洩出來	vo2 bid7 hog8 a1 siag7 o1 shi3 kin1 gon1 do1 voi5 sied8 chud7 loi2	vo2 pit7 hok8 a1 siak7 o1 ʃi3 kʰin1 kon1 to1 voi5 siet8 tʃʰut7 loi2	14	歇後語	臺灣客語辭典	
@@ -12820,7 +12820,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 灶爐溝	zo5 lu2 gieu1	tso5 lu2 kieu1	3	詞	臺灣客語辭典	
 使得	sii3 ded7	sɿ3 tet7	2	詞	臺灣客語辭典	
 做粄	zo5 ban3	tso5 pan3	2	詞	臺灣客語辭典	
-做齋	zo5 zai1c	tso5 tsai1c	2	詞	臺灣客語辭典	特音
+做齋	zo5 zai01	tso5 tsai01	2	詞	臺灣客語辭典	特音
 做得到	zo5 ded7 do5	tso5 tet7 to5	3	詞	臺灣客語辭典	
 使得講	sii3 ded7 gong3	sɿ3 tet7 koŋ3	3	詞	臺灣客語辭典	
 使得無	sii3 ded7 mo2	sɿ3 tet7 mo2	3	詞	臺灣客語辭典	
@@ -12829,7 +12829,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 剾痧	kau2 sa1	kʰau2 sa1	2	詞	臺灣客語辭典	
 著核	zhog7 hed8	tʃok7 het8	2	詞	臺灣客語辭典	
 著緊	zhog7 gin3	tʃok7 kin3	2	詞	臺灣客語辭典	
-著靴笐	zhog7 hio1c gong2	tʃok7 hio1c koŋ2	3	詞	臺灣客語辭典	
+著靴笐	zhog7 hio01 gong2	tʃok7 hio01 koŋ2	3	詞	臺灣客語辭典	
 著靴	zhog7 hio1	tʃok7 hio1	2	詞	臺灣客語辭典	
 嘴落	zhoi5 lab7	tʃoi5 lap7	2	詞	臺灣客語辭典	特音
 嘴硬屎胐冇	zhoi5 ngang5 shi5 vud7 pang5	tʃoi5 ŋaŋ5 ʃi5 vut7 pʰaŋ5	5	詞	臺灣客語辭典	
@@ -12844,7 +12844,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 豬牸	zhu1 cii5	tʃu1 tsʰɿ5	2	詞	臺灣客語辭典	
 豬牯	zhu1 gu3	tʃu1 ku3	2	詞	臺灣客語辭典	
 豬腰	zhu1 rheu1	tʃu1 ʒeu1	2	詞	臺灣客語辭典	
-豬腰	zhu1 rheu1c	tʃu1 ʒeu1c	2	詞	臺灣客語辭典	小稱變調讀
+豬腰	zhu1 rheu01	tʃu1 ʒeu01	2	詞	臺灣客語辭典	小稱變調讀
 豬舌嫲	zhu1 shed8 ma2	tʃu1 ʃet8 ma2	3	詞	臺灣客語辭典	
 豬利	zhu1 li5	tʃu1 li5	2	詞	臺灣客語辭典	
 豬旺	zhu1 vong5	tʃu1 voŋ5	2	詞	臺灣客語辭典	
@@ -13013,7 +13013,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 酒癖	ziu3 piag7	tsiu3 pʰiak7	2	詞	臺灣客語辭典	
 正額	zhin5 ngiag7	tʃin5 ŋiak7	2	詞	臺灣客語辭典	
 瓜鬼	gua1 gui3	kua1 kui3	2	詞	臺灣客語辭典	
-瓜鬼	gua1c gui3	kua1c kui3	2	詞	臺灣客語辭典	小稱變調讀
+瓜鬼	gua01 gui3	kua01 kui3	2	詞	臺灣客語辭典	小稱變調讀
 生仁糖	sen1 rhin2 tong2	sen1 ʒin2 tʰoŋ2	3	詞	臺灣客語辭典	
 生仁糖	sen1 ngin2 tong2	sen1 ŋin2 tʰoŋ2	3	詞	臺灣客語辭典	又讀
 生離嫲	sang1 li2 ma2	saŋ1 li2 ma2	3	詞	臺灣客語辭典	
@@ -13101,7 +13101,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 抓捉	za1 zog7	tsa1 tsok7	2	詞	臺灣客語辭典	
 旱坑	hon1 kang1	hon1 kʰaŋ1	2	詞	臺灣客語辭典	
 汨洎鳥	mi5 ci5 diau1	mi5 tsʰi5 tiau1	3	詞	臺灣客語辭典	
-汨洎鳥	mi5 ci5 diau1c	mi5 tsʰi5 tiau1c	3	詞	臺灣客語辭典	小稱變調讀
+汨洎鳥	mi5 ci5 diau01	mi5 tsʰi5 tiau01	3	詞	臺灣客語辭典	小稱變調讀
 桌心菜	zog7 sim1 coi5	tsok7 sim1 tsʰoi5	3	詞	臺灣客語辭典	
 勺菜	shag8 coi5	ʃak8 tsʰoi5	2	詞	臺灣客語辭典	特音
 勺菜	shog8 coi5	ʃok8 tsʰoi5	2	詞	臺灣客語辭典	又讀
@@ -13162,7 +13162,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 拋糖	pau1 tong2	pʰau1 tʰoŋ2	2	詞	臺灣客語辭典	
 拋鹽	pau1 rham2	pʰau1 ʒam2	2	詞	臺灣客語辭典	
 拗骨遮	au3 gud7 zha1	au3 kut7 tʃa1	3	詞	臺灣客語辭典	
-拗骨遮	au3 gud7 zha1c	au3 kut7 tʃa1c	3	詞	臺灣客語辭典	小稱變調讀
+拗骨遮	au3 gud7 zha01	au3 kut7 tʃa01	3	詞	臺灣客語辭典	小稱變調讀
 拚陣	biang5 chin5	piaŋ5 tʃʰin5	2	詞	臺灣客語辭典	
 服侍	fug8 sii5	fuk8 sɿ5	2	詞	臺灣客語辭典	
 服祀	fug8 sii5	fuk8 sɿ5	2	詞	臺灣客語辭典	
@@ -13436,7 +13436,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 落尾	lab7 mui1	lap7 mui1	2	詞	臺灣客語辭典	特音
 通體	tung1 ti3	tʰuŋ1 tʰi3	2	詞	臺灣客語辭典	
 上滿	shong5 man1	ʃoŋ5 man1	2	詞	臺灣客語辭典	
-上滿	shong5 man1c	ʃoŋ5 man1c	2	詞	臺灣客語辭典	小稱變調讀
+上滿	shong5 man01	ʃoŋ5 man01	2	詞	臺灣客語辭典	小稱變調讀
 續手	sua5 shiu3	sua5 ʃiu3	2	詞	臺灣客語辭典	特音
 噪音	cau5 rhim1	tsʰau5 ʒim1	2	詞	臺灣客語辭典	
 港口	gong3 kieu3	koŋ3 kʰieu3	2	詞	臺灣客語辭典	
@@ -13459,7 +13459,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 衰過	coi1 go5	tsʰoi1 ko5	2	詞	臺灣客語辭典	
 砂鐐	sa1 liau1	sa1 liau1	2	詞	臺灣客語辭典	
 乳姑	nen5 gu1	nen5 ku1	2	詞	臺灣客語辭典	特音
-乳姑	nen5 gu1c	nen5 ku1c	2	詞	臺灣客語辭典	小稱變調讀
+乳姑	nen5 gu01	nen5 ku01	2	詞	臺灣客語辭典	小稱變調讀
 奶臊	nen5 so1	nen5 so1	2	詞	臺灣客語辭典	特音
 山湖蜞	san1 fu2 ki2	san1 fu2 kʰi2	3	詞	臺灣客語辭典	
 天墀坪	tien1 chi2 piang2	tʰien1 tʃʰi2 pʰiaŋ2	3	詞	臺灣客語辭典	
@@ -13589,10 +13589,10 @@ word	hpp	ipa	char_len	entry_type	source	note
 水泧泧	shui3 rhe5 rhe5	ʃui3 ʒe5 ʒe5	3	詞	臺灣客語辭典	特音
 臭酒羴	chiu5 ziu3 hien5	tʃʰiu5 tsiu3 hien5	3	詞	臺灣客語辭典	
 半晝邊	ban5 zhiu5 bien1	pan5 tʃiu5 pien1	3	詞	臺灣客語辭典	
-半晝邊	ban5 zhiu5 bien1c	pan5 tʃiu5 pien1c	3	詞	臺灣客語辭典	小稱變調讀
+半晝邊	ban5 zhiu5 bien01	pan5 tʃiu5 pien01	3	詞	臺灣客語辭典	小稱變調讀
 白琢琢	pag8 dog8 dog8	pʰak8 tok8 tok8	3	詞	臺灣客語辭典	
 目勾勾	mug7 gieu1 gieu1	muk7 kieu1 kieu1	3	詞	臺灣客語辭典	
-目勾勾	mug7 gieu1 gieu1c	muk7 kieu1 kieu1c	3	詞	臺灣客語辭典	小稱變調讀
+目勾勾	mug7 gieu1 gieu01	muk7 kieu1 kieu01	3	詞	臺灣客語辭典	小稱變調讀
 頭望望	teu2 mong5 mong5	tʰeu2 moŋ5 moŋ5	3	詞	臺灣客語辭典	
 石斑	shag8 ban1	ʃak8 pan1	2	詞	臺灣客語辭典	
 好擳擳	hau5 zied8 zied8	hau5 tsiet8 tsiet8	3	詞	臺灣客語辭典	
@@ -13630,7 +13630,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 惱絕渣	nau1 cied8 za1	nau1 tsʰiet8 tsa1	3	詞	臺灣客語辭典	
 胚命	poi1 miang5	pʰoi1 miaŋ5	2	詞	臺灣客語辭典	
 水龜	shui3 gui1	ʃui3 kui1	2	詞	臺灣客語辭典	
-水龜	shui3 gui1c	ʃui3 kui1c	2	詞	臺灣客語辭典	小稱變調讀
+水龜	shui3 gui01	ʃui3 kui01	2	詞	臺灣客語辭典	小稱變調讀
 澎皮鯻	pong2 pi2 lad7	pʰoŋ2 pʰi2 lat7	3	詞	臺灣客語辭典	
 綿喠喠	mien2 dung2 dung2	mien2 tuŋ2 tuŋ2	3	詞	臺灣客語辭典	
 綿喠喠	mien2 dung5 dung5	mien2 tuŋ5 tuŋ5	3	詞	臺灣客語辭典	又讀
@@ -13639,7 +13639,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 衖縫	lung5 pung5	luŋ5 pʰuŋ5	2	詞	臺灣客語辭典	
 肚弳弳	du3 guang1 guang1	tu3 kuaŋ1 kuaŋ1	3	詞	臺灣客語辭典	
 鐵精	tied7 zin1	tʰiet7 tsin1	2	詞	臺灣客語辭典	
-鐵精	tied7 zin1c	tʰiet7 tsin1c	2	詞	臺灣客語辭典	小稱變調讀
+鐵精	tied7 zin01	tʰiet7 tsin01	2	詞	臺灣客語辭典	小稱變調讀
 著蜒	chog8 rhen2	tʃʰok8 ʒen2	2	詞	臺灣客語辭典	
 核卵包	hag8 lon3 bau1	hak8 lon3 pau1	3	詞	臺灣客語辭典	
 屎胐壢	shi5 vud7 lag7	ʃi5 vut7 lak7	3	詞	臺灣客語辭典	特音
@@ -13652,8 +13652,8 @@ word	hpp	ipa	char_len	entry_type	source	note
 溫燒	vun1 sheu1	vun1 ʃeu1	2	詞	臺灣客語辭典	
 額結結	ngiag7 gied7 gied7	ŋiak7 kiet7 kiet7	3	詞	臺灣客語辭典	
 高溜高溜	go1 liu1 go1 liu1	ko1 liu1 ko1 liu1	4	詞	臺灣客語辭典	
-高溜高溜	go1 liu1c go1 liu1c	ko1 liu1c ko1 liu1c	4	詞	臺灣客語辭典	小稱變調讀
-高溜高溜	go1 liu1c go1 liu1	ko1 liu1c ko1 liu1	4	詞	臺灣客語辭典	俗音
+高溜高溜	go1 liu01 go1 liu01	ko1 liu01 ko1 liu01	4	詞	臺灣客語辭典	小稱變調讀
+高溜高溜	go1 liu01 go1 liu1	ko1 liu01 ko1 liu1	4	詞	臺灣客語辭典	俗音
 惡擎擎	og7 kia2 kia2	ok7 kʰia2 kʰia2	3	詞	臺灣客語辭典	特音
 成半擺	shang2 ban5 bai3	ʃaŋ2 pan5 pai3	3	詞	臺灣客語辭典	
 成個月	shang2 gai5 ngied8	ʃaŋ2 kai5 ŋiet8	3	詞	臺灣客語辭典	
@@ -13662,22 +13662,22 @@ word	hpp	ipa	char_len	entry_type	source	note
 一下	rhid7 ha5	ʒit7 ha5	2	詞	臺灣客語辭典	
 二貨	ngi5 fo5	ŋi5 fo5	2	詞	臺灣客語辭典	
 人公	ngin2 gung1	ŋin2 kuŋ1	2	詞	臺灣客語辭典	
-人公	ngin2 gung1c	ŋin2 kuŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+人公	ngin2 gung01	ŋin2 kuŋ01	2	詞	臺灣客語辭典	小稱變調讀
 人條	ngin2 tiau2	ŋin2 tʰiau2	2	詞	臺灣客語辭典	
 三三	sam1 sam1	sam1 sam1	2	詞	臺灣客語辭典	
-三三	sam1 sam1c	sam1 sam1c	2	詞	臺灣客語辭典	小稱變調讀
+三三	sam1 sam01	sam1 sam01	2	詞	臺灣客語辭典	小稱變調讀
 陣上	chin5 shong1	tʃʰin5 ʃoŋ1	2	詞	臺灣客語辭典	
 大肚魚	tai5 du3 ng2	tʰai5 tu3 ŋ̍2	3	詞	臺灣客語辭典	
 大憨槌	tai5 ham1 chui2	tʰai5 ham1 tʃʰui2	3	詞	臺灣客語辭典	
 小廝	siau3 sii1	siau3 sɿ1	2	詞	臺灣客語辭典	
 人咕嚕	ngin2 gu1 lu1	ŋin2 ku1 lu1	3	詞	臺灣客語辭典	
-人咕嚕	ngin2 gu1 lu1c	ŋin2 ku1 lu1c	3	詞	臺灣客語辭典	小稱變調讀
+人咕嚕	ngin2 gu1 lu01	ŋin2 ku1 lu01	3	詞	臺灣客語辭典	小稱變調讀
 喊頭大雨	ham5 teu2 tai5 rhi3	ham5 tʰeu2 tʰai5 ʒi3	4	詞	臺灣客語辭典	
 歡喜轟天	fan1 hi3 pang5 tien1	fan1 hi3 pʰaŋ5 tʰien1	4	詞	臺灣客語辭典	
 痀背个	gu1 boi5 gai1	ku1 poi5 kai1	3	詞	臺灣客語辭典	
 心肝命袋	sim1 gon1 miang5 toi5	sim1 kon1 miaŋ5 tʰoi5	4	詞	臺灣客語辭典	
 毛菇	mo1 gu1	mo1 ku1	2	詞	臺灣客語辭典	
-毛菇	mo1 gu1c	mo1 ku1c	2	詞	臺灣客語辭典	小稱變調讀
+毛菇	mo1 gu01	mo1 ku01	2	詞	臺灣客語辭典	小稱變調讀
 老蟹膏	lo5 hai3 go1	lo5 hai3 ko1	3	詞	臺灣客語辭典	特音
 老蟹蘭	lo5 hai3 lan2	lo5 hai3 lan2	3	詞	臺灣客語辭典	特音
 粉捽	fun3 cud8	fun3 tsʰut8	2	詞	臺灣客語辭典	
@@ -13687,7 +13687,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 草巴蛇	co3 ba1 sha2	tsʰo3 pa1 ʃa2	3	詞	臺灣客語辭典	
 越致	rhed8 zhi5	ʒet8 tʃi5	2	詞	臺灣客語辭典	
 蚊拔	mun1 bad8	mun1 pat8	2	詞	臺灣客語辭典	
-蚊拔	mun1c bad8	mun1c pat8	2	詞	臺灣客語辭典	小稱變調讀
+蚊拔	mun01 bad8	mun01 pat8	2	詞	臺灣客語辭典	小稱變調讀
 包心蕒	bau1 sim1 mag7	pau1 sim1 mak7	3	詞	臺灣客語辭典	
 另次擺	nang5 ci5 bai3	naŋ5 tsʰi5 pai3	3	詞	臺灣客語辭典	
 四方八向	si5 fong1 bad7 hiong5	si5 foŋ1 pat7 hioŋ5	4	詞	臺灣客語辭典	
@@ -13697,19 +13697,19 @@ word	hpp	ipa	char_len	entry_type	source	note
 打西北雨	da3 si1 bed7 rhi3	ta3 si1 pet7 ʒi3	4	詞	臺灣客語辭典	
 打極樂	da3 kid8 log8	ta3 kʰit8 lok8	3	詞	臺灣客語辭典	
 酒開	ziu3 koi1	tsiu3 kʰoi1	2	詞	臺灣客語辭典	
-酒開	ziu3 koi1c	tsiu3 kʰoi1c	2	詞	臺灣客語辭典	小稱變調讀
+酒開	ziu3 koi01	tsiu3 kʰoi01	2	詞	臺灣客語辭典	小稱變調讀
 大勢	tai5 shi5	tʰai5 ʃi5	2	詞	臺灣客語辭典	
 末撇	mad8 ped7	mat8 pʰet7	2	詞	臺灣客語辭典	
 孔撇	kung3 ped7	kʰuŋ3 pʰet7	2	詞	臺灣客語辭典	
 沖著	cung1 do3	tsʰuŋ1 to3	2	詞	臺灣客語辭典	
 瓜剾	gua1 kau2	kua1 kʰau2	2	詞	臺灣客語辭典	特音
-瓜剾	gua1c kau2	kua1c kʰau2	2	詞	臺灣客語辭典	小稱變調讀
+瓜剾	gua01 kau2	kua01 kʰau2	2	詞	臺灣客語辭典	小稱變調讀
 田鴨	tien2 ab7	tʰien2 ap7	2	詞	臺灣客語辭典	
 目揜揜	mug7 kieb3 kieb3	muk7 kʰiep3 kʰiep3	3	詞	臺灣客語辭典	
 石貼	shag8 diab8	ʃak8 tiap8	2	詞	臺灣客語辭典	
 極苦	kid8 ku3	kʰit8 kʰu3	2	詞	臺灣客語辭典	
 份家啦	fun5 ga1 la1	fun5 ka1 la1	3	詞	臺灣客語辭典	
-份家啦	fun5 ga1 la1c	fun5 ka1 la1c	3	詞	臺灣客語辭典	小稱變調讀
+份家啦	fun5 ga1 la01	fun5 ka1 la01	3	詞	臺灣客語辭典	小稱變調讀
 兇狌狌	hiung1 sen2 sen2	hiuŋ1 sen2 sen2	3	詞	臺灣客語辭典	
 真使得	zhin1 sii3 ded7	tʃin1 sɿ3 tet7	3	詞	臺灣客語辭典	
 續緊	sua5 gin3	sua5 kin3	2	詞	臺灣客語辭典	
@@ -13735,7 +13735,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 安乃	on1 nai1	on1 nai1	2	詞	臺灣客語辭典	
 唉生唉死	ai1 sang1 ai1 si3	ai1 saŋ1 ai1 si3	4	詞	臺灣客語辭典	
 夜摸	rha5 mo1	ʒa5 mo1	2	詞	臺灣客語辭典	
-夜摸	rha5 mo1c	ʒa5 mo1c	2	詞	臺灣客語辭典	小稱變調讀
+夜摸	rha5 mo01	ʒa5 mo01	2	詞	臺灣客語辭典	小稱變調讀
 孤門獨市	gu1 mun2 tug8 shi5	ku1 mun2 tʰuk8 ʃi5	4	詞	臺灣客語辭典	
 打雨白	da3 rhi3 pag8	ta3 ʒi3 pʰak8	3	詞	臺灣客語辭典	
 敏豆	mien5 teu5	mien5 tʰeu5	2	詞	臺灣客語辭典	
@@ -13748,7 +13748,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 罔罔	mong3 mong3	moŋ3 moŋ3	2	詞	臺灣客語辭典	
 蝓蜞	rhe2 ki2	ʒe2 kʰi2	2	詞	臺灣客語辭典	
 花囉蚊	fa1 lo1 mun1	fa1 lo1 mun1	3	詞	臺灣客語辭典	
-花囉蚊	fa1 lo1 mun1c	fa1 lo1 mun1c	3	詞	臺灣客語辭典	小稱變調讀
+花囉蚊	fa1 lo1 mun01	fa1 lo1 mun01	3	詞	臺灣客語辭典	小稱變調讀
 金店	gim1 diam5	kim1 tiam5	2	詞	臺灣客語辭典	
 阿琢	a1 dog8	a1 tok8	2	詞	臺灣客語辭典	
 青驚勞碌	ciang1 giang1 lo2 lug7	tsʰiaŋ1 kiaŋ1 lo2 luk7	4	詞	臺灣客語辭典	
@@ -13757,14 +13757,14 @@ word	hpp	ipa	char_len	entry_type	source	note
 客底	kag7 de3	kʰak7 te3	2	詞	臺灣客語辭典	
 恃架架	shi5 ga5 ga5	ʃi5 ka5 ka5	3	詞	臺灣客語辭典	
 拼毛辮	pin1 mo1 bien1	pʰin1 mo1 pien1	3	詞	臺灣客語辭典	特音
-拼毛辮	pin1 mo1 bien1c	pʰin1 mo1 pien1c	3	詞	臺灣客語辭典	小稱變調讀
+拼毛辮	pin1 mo1 bien01	pʰin1 mo1 pien01	3	詞	臺灣客語辭典	小稱變調讀
 柵間	cag8 gien1	tsʰak8 kien1	2	詞	臺灣客語辭典	
 洗腰	se3 rheu1	se3 ʒeu1	2	詞	臺灣客語辭典	
-洗腰	se3 rheu1c	se3 ʒeu1c	2	詞	臺灣客語辭典	小稱變調讀
+洗腰	se3 rheu01	se3 ʒeu01	2	詞	臺灣客語辭典	小稱變調讀
 相背	siong1 ba2	sioŋ1 pa2	2	詞	臺灣客語辭典	特音
 牛嘍	ngiu2 leu2	ŋiu2 leu2	2	詞	臺灣客語辭典	
 魚崽	ng2 zai1	ŋ̍2 tsai1	2	詞	臺灣客語辭典	
-魚崽	ng2 za1c	ŋ̍2 tsa1c	2	詞	臺灣客語辭典	小稱變調讀
+魚崽	ng2 za01	ŋ̍2 tsa01	2	詞	臺灣客語辭典	小稱變調讀
 麻鶴	ma2 kog8	ma2 kʰok8	2	詞	臺灣客語辭典	
 番牛	fan1 ngiu2	fan1 ŋiu2	2	詞	臺灣客語辭典	
 生目尖	sang1 mug7 ziam1	saŋ1 muk7 tsiam1	3	詞	臺灣客語辭典	
@@ -13781,7 +13781,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 風面	fung1 mien5	fuŋ1 mien5	2	詞	臺灣客語辭典	
 風唧	fung1 zid8	fuŋ1 tsit8	2	詞	臺灣客語辭典	
 風神喋喋	fung1 shin2 de1 de1	fuŋ1 ʃin2 te1 te1	4	詞	臺灣客語辭典	
-風神喋喋	fung1 shin2 de1 de1c	fuŋ1 ʃin2 te1 te1c	4	詞	臺灣客語辭典	小稱變調讀
+風神喋喋	fung1 shin2 de1 de01	fuŋ1 ʃin2 te1 te01	4	詞	臺灣客語辭典	小稱變調讀
 風神喋喋	fung1 shin2 de5 de5	fuŋ1 ʃin2 te5 te5	4	詞	臺灣客語辭典	又讀
 食人戇	shid8 ngin2 ngong5	ʃit8 ŋin2 ŋoŋ5	3	詞	臺灣客語辭典	特音
 哪搭	ne5 dab8	ne5 tap8	2	詞	臺灣客語辭典	特音
@@ -13789,7 +13789,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 面果	mien5 go3	mien5 ko3	2	詞	臺灣客語辭典	
 面果	men5 go3	men5 ko3	2	詞	臺灣客語辭典	又讀
 他瑪珠	ta5 ma3 zhu1	tʰa5 ma3 tʃu1	3	詞	臺灣客語辭典	
-他瑪珠	ta5 ma3 zhu1c	tʰa5 ma3 tʃu1c	3	詞	臺灣客語辭典	小稱變調讀
+他瑪珠	ta5 ma3 zhu01	tʰa5 ma3 tʃu01	3	詞	臺灣客語辭典	小稱變調讀
 酸久久	son1 giu2 giu2	son1 kiu2 kiu2	3	詞	臺灣客語辭典	
 婆太太	po2 tai5 tai5	pʰo2 tʰai5 tʰai5	3	詞	臺灣客語辭典	
 牛瘻	ngiu2 leu2	ŋiu2 leu2	2	詞	臺灣客語辭典	
@@ -13804,7 +13804,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 圖命	do2 miang5	to2 miaŋ5	2	詞	臺灣客語辭典	特音
 蚊蜶	mun1 sud7	mun1 sut7	2	詞	臺灣客語辭典	
 牛偝	ngiu2 ainn1	ŋiu2 ãi1	2	詞	臺灣客語辭典	特音
-牛偝	ngiu2 ainn1c	ŋiu2 ãi1c	2	詞	臺灣客語辭典	小稱變調讀
+牛偝	ngiu2 ainn01	ŋiu2 ãi01	2	詞	臺灣客語辭典	小稱變調讀
 恬芍芍	diam1 shog7 shog7	tiam1 ʃok7 ʃok7	3	詞	臺灣客語辭典	
 撿稗	giam3 pe5	kiam3 pʰe5	2	詞	臺灣客語辭典	
 光雞𬠖	gong1 gie1 ngiam5	koŋ1 kie1 ŋiam5	3	詞	臺灣客語辭典	
@@ -13815,7 +13815,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 牛拂	ngiu2 fid8	ŋiu2 fit8	2	詞	臺灣客語辭典	
 草弄弄	co3 nung5 nung5	tsʰo3 nuŋ5 nuŋ5	3	詞	臺灣客語辭典	
 鹽酸	rham2 son1	ʒam2 son1	2	詞	臺灣客語辭典	
-鹽酸	rham2 son1c	ʒam2 son1c	2	詞	臺灣客語辭典	小稱變調讀
+鹽酸	rham2 son01	ʒam2 son01	2	詞	臺灣客語辭典	小稱變調讀
 鹿樹	lug8 shu5	luk8 ʃu5	2	詞	臺灣客語辭典	
 縛茭	bag8 ka2	pak8 kʰa2	2	詞	臺灣客語辭典	
 大骹骨	tai5 gau3 gud7	tʰai5 kau3 kut7	3	詞	臺灣客語辭典	特音
@@ -13824,7 +13824,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 㜮兵屎	nam1 bin1 shi3	nam1 pin1 ʃi3	3	詞	臺灣客語辭典	
 烏心菜頭	vu1 sim1 coi5 teu2	vu1 sim1 tsʰoi5 tʰeu2	4	詞	臺灣客語辭典	
 梅香	moi2 hiong1	moi2 hioŋ1	2	詞	臺灣客語辭典	
-梅香	moi2 hiong1c	moi2 hioŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+梅香	moi2 hiong01	moi2 hioŋ01	2	詞	臺灣客語辭典	小稱變調讀
 閉汗	bi5 hon5	pi5 hon5	2	詞	臺灣客語辭典	
 生蛇	sang1 sha2	saŋ1 ʃa2	2	詞	臺灣客語辭典	
 睡眠床	shoi5 min2 cong2	ʃoi5 min2 tsʰoŋ2	3	詞	臺灣客語辭典	
@@ -13834,7 +13834,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 掩核	am1 hed8	am1 het8	2	詞	臺灣客語辭典	
 烏撇	vu1 ped7	vu1 pʰet7	2	詞	臺灣客語辭典	
 細妹齋	se5 moi5 zai1	se5 moi5 tsai1	3	詞	臺灣客語辭典	
-細妹齋	se5 moi5 zai1c	se5 moi5 tsai1c	3	詞	臺灣客語辭典	小稱變調讀
+細妹齋	se5 moi5 zai01	se5 moi5 tsai01	3	詞	臺灣客語辭典	小稱變調讀
 大人儕	tai5 ngin2 sa2	tʰai5 ŋin2 sa2	3	詞	臺灣客語辭典	
 該搭位	gai5 dab8 vui5	kai5 tap8 vui5	3	詞	臺灣客語辭典	特音
 這駁	lia3 bog7	lia3 pok7	2	詞	臺灣客語辭典	特音
@@ -13846,12 +13846,12 @@ word	hpp	ipa	char_len	entry_type	source	note
 阿婆肉	a1 po2 ngiug7	a1 pʰo2 ŋiuk7	3	詞	臺灣客語辭典	
 迴迴轉	fui1 fui1 zhon3	fui1 fui1 tʃon3	3	詞	臺灣客語辭典	
 傪傪	cem1 cem1	tsʰem1 tsʰem1	2	詞	臺灣客語辭典	
-傪傪	cem1 cem1c	tsʰem1 tsʰem1c	2	詞	臺灣客語辭典	小稱變調讀
+傪傪	cem1 cem01	tsʰem1 tsʰem01	2	詞	臺灣客語辭典	小稱變調讀
 轉當轂	zhon3 dong1 gug7	tʃon3 toŋ1 kuk7	3	詞	臺灣客語辭典	
 栗樹	lid8 shu5	lit8 ʃu5	2	詞	臺灣客語辭典	
 兩姊姑	liong3 zii3 gu1	lioŋ3 tsɿ3 ku1	3	詞	臺灣客語辭典	
 啷揶	lang2 ie1	laŋ2 ie1	2	詞	臺灣客語辭典	
-啷揶	lang2 ie1c	laŋ2 ie1c	2	詞	臺灣客語辭典	小稱變調讀
+啷揶	lang2 ie01	laŋ2 ie01	2	詞	臺灣客語辭典	小稱變調讀
 牛蜱	ngiu2 bi1	ŋiu2 pi1	2	詞	臺灣客語辭典	
 茫茫渺渺	mong2 mong2 miau3 miau3	moŋ2 moŋ2 miau3 miau3	4	詞	臺灣客語辭典	
 目撐撐	mug7 cang5 cang5	muk7 tsʰaŋ5 tsʰaŋ5	3	詞	臺灣客語辭典	
@@ -13860,7 +13860,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 安著	on1 no3	on1 no3	2	詞	臺灣客語辭典	俗音
 油垤垤	rhiu2 de5 de5	ʒiu2 te5 te5	3	詞	臺灣客語辭典	
 青溜溜	ciang1 liu1 liu1	tsʰiaŋ1 liu1 liu1	3	詞	臺灣客語辭典	
-青溜溜	ciang1 liu1 liu1c	tsʰiaŋ1 liu1 liu1c	3	詞	臺灣客語辭典	小稱變調讀
+青溜溜	ciang1 liu1 liu01	tsʰiaŋ1 liu1 liu01	3	詞	臺灣客語辭典	小稱變調讀
 七星娘生	cid7 sen1 ngiong2 sang1	tsʰit7 sen1 ŋioŋ2 saŋ1	4	詞	臺灣客語辭典	
 前一駁	cien2 rhid7 bog7	tsʰien2 ʒit7 pok7	3	詞	臺灣客語辭典	
 大戇帕	tai5 ngong5 pa5	tʰai5 ŋoŋ5 pʰa5	3	詞	臺灣客語辭典	
@@ -13881,7 +13881,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 無鹹無纖	mo2 ham2 mo2 siam1	mo2 ham2 mo2 siam1	4	詞	臺灣客語辭典	
 風神轟天	fung1 shin2 pang5 tien1	fuŋ1 ʃin2 pʰaŋ5 tʰien1	4	詞	臺灣客語辭典	
 暢喋喋	tiong5 de1 de1	tʰioŋ5 te1 te1	3	詞	臺灣客語辭典	
-暢喋喋	tiong5 de1 de1c	tʰioŋ5 te1 te1c	3	詞	臺灣客語辭典	小稱變調讀
+暢喋喋	tiong5 de1 de01	tʰioŋ5 te1 te01	3	詞	臺灣客語辭典	小稱變調讀
 另聲胲	nang5 shang1 goi1	naŋ5 ʃaŋ1 koi1	3	詞	臺灣客語辭典	
 倒頭椊	do5 teu2 zud8	to5 tʰeu2 tsut8	3	詞	臺灣客語辭典	特音
 揢緊	kag8 gin3	kʰak8 kin3	2	詞	臺灣客語辭典	特音
@@ -13891,7 +13891,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 蝕撇	shed8 ped7	ʃet8 pʰet7	2	詞	臺灣客語辭典	
 茶炙	ca2 zhag7	tsʰa2 tʃak7	2	詞	臺灣客語辭典	
 寬寬	kuan1 kuan1	kʰuan1 kʰuan1	2	詞	臺灣客語辭典	
-寬寬	kuan1 kuan1c	kʰuan1 kʰuan1c	2	詞	臺灣客語辭典	小稱變調讀
+寬寬	kuan1 kuan01	kʰuan1 kʰuan01	2	詞	臺灣客語辭典	小稱變調讀
 歪漦	vai1 siau2	vai1 siau2	2	詞	臺灣客語辭典	
 眼鬥鬥	ngien3 deu5 deu5	ŋien3 teu5 teu5	3	詞	臺灣客語辭典	
 軟習習	ngion1 sib7 sib7	ŋion1 sip7 sip7	3	詞	臺灣客語辭典	特音
@@ -13900,18 +13900,18 @@ word	hpp	ipa	char_len	entry_type	source	note
 電火柱	tien5 fo3 chu1	tʰien5 fo3 tʃʰu1	3	詞	臺灣客語辭典	
 傱錢	zong2 cien2	tsoŋ2 tsʰien2	2	詞	臺灣客語辭典	
 揇跤	nam3 gau1	nam3 kau1	2	詞	臺灣客語辭典	
-揇跤	nam3 gau1c	nam3 kau1c	2	詞	臺灣客語辭典	小稱變調讀
+揇跤	nam3 gau01	nam3 kau01	2	詞	臺灣客語辭典	小稱變調讀
 花囉必駁	fa1 lo1 bid7 bog7	fa1 lo1 pit7 pok7	4	詞	臺灣客語辭典	
 歪勢	vai1 she5	vai1 ʃe5	2	詞	臺灣客語辭典	
 衫弓	sam1 giung1	sam1 kiuŋ1	2	詞	臺灣客語辭典	
 拚兜	biang5 deu1	piaŋ5 teu1	2	詞	臺灣客語辭典	
-拚兜	biang5 deu1c	piaŋ5 teu1c	2	詞	臺灣客語辭典	小稱變調讀
+拚兜	biang5 deu01	piaŋ5 teu01	2	詞	臺灣客語辭典	小稱變調讀
 登時	den1 shi2	ten1 ʃi2	2	詞	臺灣客語辭典	
 照電光	zheu5 tien5 gong1	tʃeu5 tʰien5 koŋ1	3	詞	臺灣客語辭典	
 屙鼻牽	o1 pi5 kien1	o1 pʰi5 kʰien1	3	詞	臺灣客語辭典	
 土土	tu3 tu3	tʰu3 tʰu3	2	詞	臺灣客語辭典	
 生癰	sang1 rhung1	saŋ1 ʒuŋ1	2	詞	臺灣客語辭典	
-生癰	sang1 rhung1c	saŋ1 ʒuŋ1c	2	詞	臺灣客語辭典	小稱變調讀
+生癰	sang1 rhung01	saŋ1 ʒuŋ01	2	詞	臺灣客語辭典	小稱變調讀
 偎年	va3 ngien2	va3 ŋien2	2	詞	臺灣客語辭典	
 成日	shang2 ngid7	ʃaŋ2 ŋit7	2	詞	臺灣客語辭典	
 拚汗	biang5 hon5	piaŋ5 hon5	2	詞	臺灣客語辭典	
@@ -13922,11 +13922,11 @@ word	hpp	ipa	char_len	entry_type	source	note
 狼離狼攋	long2 li2 long2 lai2	loŋ2 li2 loŋ2 lai2	4	詞	臺灣客語辭典	
 濫泥	lam5 ne2	lam5 ne2	2	詞	臺灣客語辭典	
 蜒著	rhen2 do3	ʒen2 to3	2	詞	臺灣客語辭典	
-茴香	fui2 hiong1c	fui2 hioŋ1c	2	詞	臺灣客語辭典	
+茴香	fui2 hiong01	fui2 hioŋ01	2	詞	臺灣客語辭典	
 濫膏糜	lam5 go1 moi2	lam5 ko1 moi2	3	詞	臺灣客語辭典	
 臭油唉	chiu5 rhiu2 ai1	tʃʰiu5 ʒiu2 ai1	3	詞	臺灣客語辭典	
 牛崽	ngiu2 zai1	ŋiu2 tsai1	2	詞	臺灣客語辭典	
-牛崽	ngiu2 zai1c	ŋiu2 tsai1c	2	詞	臺灣客語辭典	小稱變調讀
+牛崽	ngiu2 zai01	ŋiu2 tsai01	2	詞	臺灣客語辭典	小稱變調讀
 泥骨	ne2 gud7	ne2 kut7	2	詞	臺灣客語辭典	
 後臀肉	heu5 tun2 ngiug7	heu5 tʰun2 ŋiuk7	3	詞	臺灣客語辭典	
 後來嫲	heu5 loi2 ma2	heu5 loi2 ma2	3	詞	臺灣客語辭典	
@@ -13937,13 +13937,13 @@ word	hpp	ipa	char_len	entry_type	source	note
 鹿茸	lug8 rhung2	luk8 ʒuŋ2	2	詞	臺灣客語辭典	
 一半下	rhid7 ban5 ha5	ʒit7 pan5 ha5	3	詞	臺灣客語辭典	
 揚尾	rhong2 mui1	ʒoŋ2 mui1	2	詞	臺灣客語辭典	
-揚尾	rhong2 mui1c	ʒoŋ2 mui1c	2	詞	臺灣客語辭典	小稱變調讀
+揚尾	rhong2 mui01	ʒoŋ2 mui01	2	詞	臺灣客語辭典	小稱變調讀
 家僮	ga1 tung2	ka1 tʰuŋ2	2	詞	臺灣客語辭典	
 落胎	lau5 toi1	lau5 tʰoi1	2	詞	臺灣客語辭典	
-阿舅	a1 kiu1c	a1 kʰiu1c	2	詞	臺灣客語辭典	
+阿舅	a1 kiu01	a1 kʰiu01	2	詞	臺灣客語辭典	
 面臭臭	mien5 chiu5 chiu5	mien5 tʃʰiu5 tʃʰiu5	3	詞	臺灣客語辭典	
 粗粗	cu1 cu1	tsʰu1 tsʰu1	2	詞	臺灣客語辭典	
-粗粗	cu1 cu1c	tsʰu1 tsʰu1c	2	詞	臺灣客語辭典	小稱變調讀
+粗粗	cu1 cu01	tsʰu1 tsʰu01	2	詞	臺灣客語辭典	小稱變調讀
 紅豆	fung2 teu5	fuŋ2 tʰeu5	2	詞	臺灣客語辭典	
 翻渣	fan1 za1	fan1 tsa1	2	詞	臺灣客語辭典	
 麻衫	ma2 sam1	ma2 sam1	2	詞	臺灣客語辭典	
@@ -14242,7 +14242,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 省使	sang3 sii3	saŋ3 sɿ3	2	詞	臺灣客語辭典	
 翹峨翹棟	kiau5 ngo2 kiau5 dung5	kʰiau5 ŋo2 kʰiau5 tuŋ5	4	詞	臺灣客語辭典	
 壢溝	lag7 gieu1	lak7 kieu1	2	詞	臺灣客語辭典	
-壢溝	lag7 gieu1c	lak7 kieu1c	2	詞	臺灣客語辭典	小稱變調讀
+壢溝	lag7 gieu01	lak7 kieu01	2	詞	臺灣客語辭典	小稱變調讀
 打落廳下	da3 log8 ten1 ha1	ta3 lok8 tʰen1 ha1	4	詞	臺灣客語辭典	
 打桶	da3 tung3	ta3 tʰuŋ3	2	詞	臺灣客語辭典	
 點燭	diam3 zhug7	tiam3 tʃuk7	2	詞	臺灣客語辭典	
@@ -14299,14 +14299,14 @@ word	hpp	ipa	char_len	entry_type	source	note
 落櫃	lau5 kui5	lau5 kʰui5	2	詞	臺灣客語辭典	特音
 戇戇	ngong5 ngong5	ŋoŋ5 ŋoŋ5	2	詞	臺灣客語辭典	特音
 脧脧	zoi1 zoi1	tsoi1 tsoi1	2	詞	臺灣客語辭典	
-脧脧	zoi1 zoi1c	tsoi1 tsoi1c	2	詞	臺灣客語辭典	小稱變調讀
+脧脧	zoi1 zoi01	tsoi1 tsoi01	2	詞	臺灣客語辭典	小稱變調讀
 巴掌生毛	ba1 zhong3 sang1 mo1	pa1 tʃoŋ3 saŋ1 mo1	4	詞	臺灣客語辭典	
 舞衰人	mu3 soi1 ngin2	mu3 soi1 ŋin2	3	詞	臺灣客語辭典	
 搣衰人	soi1 ngin2	soi1 ŋin2	3	詞	臺灣客語辭典	
 㪐腕	lud7 van3	lut7 van3	2	詞	臺灣客語辭典	
 山苦蕒	san1 ku3 mag7	san1 kʰu3 mak7	3	詞	臺灣客語辭典	特音
 膣屄	zhi1 bai2	tʃi1 pai2	2	詞	臺灣客語辭典	
-膣屄	zhi1 be1c	tʃi1 pe1c	2	詞	臺灣客語辭典	俗音
+膣屄	zhi1 be01	tʃi1 pe01	2	詞	臺灣客語辭典	俗音
 生門	sen1 mun2	sen1 mun2	2	詞	臺灣客語辭典	
 摸螺挖蟹	mia1 lo2 rhed7 hai3	mia1 lo2 ʒet7 hai3	4	詞	臺灣客語辭典	
 揀牯擇牸	gien3 gu3 tog8 cii5	kien3 ku3 tʰok8 tsʰɿ5	4	詞	臺灣客語辭典	
@@ -14447,7 +14447,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 粄葉樹	ban3 rhab8 shu5	pan3 ʒap8 ʃu5	3	詞	臺灣客語辭典	
 鷂婆榕	rhau5 po2 rhung2	ʒau5 pʰo2 ʒuŋ2	3	詞	臺灣客語辭典	
 穿心蓮	chon1 sim1 lien2	tʃʰon1 sim1 lien2	3	詞	臺灣客語辭典	
-鳥不企	diau1c bud7 ki1	tiau1c put7 kʰi1	3	詞	臺灣客語辭典	
+鳥不企	diau01 bud7 ki1	tiau01 put7 kʰi1	3	詞	臺灣客語辭典	
 化石草	fa5 shag8 co3	fa5 ʃak8 tsʰo3	3	詞	臺灣客語辭典	
 紅骨蛇	fung2 gud7 sha2	fuŋ2 kut7 ʃa2	3	詞	臺灣客語辭典	
 狗爪豆	gieu3 zau3 teu5	kieu3 tsau3 tʰeu5	3	詞	臺灣客語辭典	
@@ -14501,7 +14501,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 𪹚龍	bong5 liung2	poŋ5 liuŋ2	2	詞	臺灣客語辭典	
 車班	cha1 ban1	tʃʰa1 pan1	2	詞	臺灣客語辭典	
 頭勾勾	teu2 gieu1 gieu1	tʰeu2 kieu1 kieu1	3	詞	臺灣客語辭典	
-頭勾勾	teu2 gieu1 gieu1c	tʰeu2 kieu1 kieu1c	3	詞	臺灣客語辭典	小稱變調讀
+頭勾勾	teu2 gieu1 gieu01	tʰeu2 kieu1 kieu01	3	詞	臺灣客語辭典	小稱變調讀
 尿滯滯	ngiau5 che5 che5	ŋiau5 tʃʰe5 tʃʰe5	3	詞	臺灣客語辭典	
 尿汀汀	ngiau5 din5 din5	ŋiau5 tin5 tin5	3	詞	臺灣客語辭典	
 鼻槽槽	pi5 co2 co2	pʰi5 tsʰo2 tsʰo2	3	詞	臺灣客語辭典	
@@ -14529,7 +14529,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 萋婥婥	ci1 ciog7 ciog7	tsʰi1 tsʰiok7 tsʰiok7	3	詞	臺灣客語辭典	特音
 黃蠟蠟	vong2 lab8 lab8	voŋ2 lap8 lap8	3	詞	臺灣客語辭典	
 黃淰淰	vong2 nem1 nem1	voŋ2 nem1 nem1	3	詞	臺灣客語辭典	
-黃淰淰	vong2 nem1 nem1c	voŋ2 nem1 nem1c	3	詞	臺灣客語辭典	小稱變調讀
+黃淰淰	vong2 nem1 nem01	voŋ2 nem1 nem01	3	詞	臺灣客語辭典	小稱變調讀
 烏胗胗	vu1 kin1 kin1	vu1 kʰin1 kʰin1	3	詞	臺灣客語辭典	特音
 牙綻綻	nga2 can5 can5	ŋa2 tsʰan5 tsʰan5	3	詞	臺灣客語辭典	
 覡投投	shang5 dau5 dau5	ʃaŋ5 tau5 tau5	3	詞	臺灣客語辭典	特音
@@ -14537,7 +14537,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 烏烙烙	vu1 log7 log7	vu1 lok7 lok7	3	詞	臺灣客語辭典	
 閒亍亍	han2 chog7 chog7	han2 tʃʰok7 tʃʰok7	3	詞	臺灣客語辭典	
 目眵眵	mug7 zhi1 zhi1	muk7 tʃi1 tʃi1	3	詞	臺灣客語辭典	
-目眵眵	mug7 zhi1 zhi1c	muk7 tʃi1 tʃi1c	3	詞	臺灣客語辭典	小稱變調讀
+目眵眵	mug7 zhi1 zhi01	muk7 tʃi1 tʃi01	3	詞	臺灣客語辭典	小稱變調讀
 穩水田	vun3 shui3 tien2	vun3 ʃui3 tʰien2	3	詞	臺灣客語辭典	
 驚燒怕冷	giang1 sheu1 pa5 len1	kiaŋ1 ʃeu1 pʰa5 len1	4	詞	臺灣客語辭典	
 圓律律	rhen2 lud8 lud8	ʒen2 lut8 lut8	3	詞	臺灣客語辭典	
@@ -14554,20 +14554,20 @@ word	hpp	ipa	char_len	entry_type	source	note
 尖著	ziam1 do3	tsiam1 to3	2	詞	臺灣客語辭典	
 長繞繞	chong2 ngiau2 ngiau2	tʃʰoŋ2 ŋiau2 ŋiau2	3	詞	臺灣客語辭典	特音
 食晝邊	shid8 zhiu5 bien1	ʃit8 tʃiu5 pien1	3	詞	臺灣客語辭典	
-食晝邊	shid8 zhiu5 bien1c	ʃit8 tʃiu5 pien1c	3	詞	臺灣客語辭典	小稱變調讀
+食晝邊	shid8 zhiu5 bien01	ʃit8 tʃiu5 pien01	3	詞	臺灣客語辭典	小稱變調讀
 茶䉂	ca2 lui3	tsʰa2 lui3	2	詞	臺灣客語辭典	
 地膽頭	ti5 dam3 teu2	tʰi5 tam3 tʰeu2	3	詞	臺灣客語辭典	
 大細仙	tai5 se5 sien1	tʰai5 se5 sien1	3	詞	臺灣客語辭典	
-大細仙	tai5 se5 sien1c	tʰai5 se5 sien1c	3	詞	臺灣客語辭典	小稱變調讀
+大細仙	tai5 se5 sien01	tʰai5 se5 sien01	3	詞	臺灣客語辭典	小稱變調讀
 細倈條	se5 lai5 tiau2	se5 lai5 tʰiau2	3	詞	臺灣客語辭典	
 家濟	ga1 zi5	ka1 tsi5	2	詞	臺灣客語辭典	
 扭揪窟	ngiu3 ziu3 kud7	ŋiu3 tsiu3 kʰut7	3	詞	臺灣客語辭典	
 張鬼	diong1 gui3	tioŋ1 kui3	2	詞	臺灣客語辭典	特音
 地理仙	ti5 li1 sien1	tʰi5 li1 sien1	3	詞	臺灣客語辭典	
-地理仙	ti5 li1 sien1c	tʰi5 li1 sien1c	3	詞	臺灣客語辭典	小稱變調讀
+地理仙	ti5 li1 sien01	tʰi5 li1 sien01	3	詞	臺灣客語辭典	小稱變調讀
 呷呷滾	gab8 gab8 gun3	kap8 kap8 kun3	3	詞	臺灣客語辭典	
 今晡朝脣	gim3 bi1 zheu1 shun2	kim3 pi1 tʃeu1 ʃun2	4	詞	臺灣客語辭典	
-今晡朝脣	gim3 bi1c zheu1 shun2	kim3 pi1c tʃeu1 ʃun2	4	詞	臺灣客語辭典	小稱變調讀
+今晡朝脣	gim3 bi01 zheu1 shun2	kim3 pi01 tʃeu1 ʃun2	4	詞	臺灣客語辭典	小稱變調讀
 䟘來	hong5 loi2	hoŋ5 loi2	2	詞	臺灣客語辭典	
 皺核	ziu5 fud8	tsiu5 fut8	2	詞	臺灣客語辭典	特音
 目珠浮浮	mug7 zhu1 po2 po2	muk7 tʃu1 pʰo2 pʰo2	4	詞	臺灣客語辭典	
@@ -14581,7 +14581,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 天甫甫光	tien1 pu3 pu3 gong1	tʰien1 pʰu3 pʰu3 koŋ1	4	詞	臺灣客語辭典	
 生癧	sang1 lid8	saŋ1 lit8	2	詞	臺灣客語辭典	
 挷氣毋轉	bang1 ki5 m2 zhon3	paŋ1 kʰi5 m̩2 tʃon3	4	詞	臺灣客語辭典	
-打囫圇吞	da3 fud8 lun1c tun1	ta3 fut8 lun1c tʰun1	4	詞	臺灣客語辭典	
+打囫圇吞	da3 fud8 lun01 tun1	ta3 fut8 lun01 tʰun1	4	詞	臺灣客語辭典	
 飯豚	pon5 tun2	pʰon5 tʰun2	2	詞	臺灣客語辭典	
 光目个	gong1 mug7 gai1	koŋ1 muk7 kai1	3	詞	臺灣客語辭典	
 面脝脝	mien5 hang5 hang5	mien5 haŋ5 haŋ5	3	詞	臺灣客語辭典	
@@ -14601,7 +14601,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 眼豺豺	ngien3 sai2 sai2	ŋien3 sai2 sai2	3	詞	臺灣客語辭典	
 胚想著	poi1 siong3 do3	pʰoi1 sioŋ3 to3	3	詞	臺灣客語辭典	
 孤孤	gu1 gu1	ku1 ku1	2	詞	臺灣客語辭典	
-孤孤	gu1 gu1c	ku1 ku1c	2	詞	臺灣客語辭典	小稱變調讀
+孤孤	gu1 gu01	ku1 ku01	2	詞	臺灣客語辭典	小稱變調讀
 畏事	vui5 sii5	vui5 sɿ5	2	詞	臺灣客語辭典	
 𤌍番薯	kog7 fan1 shu2	kʰok7 fan1 ʃu2	3	詞	臺灣客語辭典	
 屎湢湢	shi3 bid8 bid8	ʃi3 pit8 pit8	3	詞	臺灣客語辭典	
@@ -14625,7 +14625,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 牽粉	kien1 fun3	kʰien1 fun3	2	詞	臺灣客語辭典	
 出心力	chud7 sim1 lid8	tʃʰut7 sim1 lit8	3	詞	臺灣客語辭典	
 尛尛	diu5 diu5	tiu5 tiu5	2	詞	臺灣客語辭典	特音
-兼兼	giam1 giam1c	kiam1 kiam1c	2	詞	臺灣客語辭典	
+兼兼	giam1 giam01	kiam1 kiam01	2	詞	臺灣客語辭典	
 胲嘍嘍	goi1 leu2 leu2	koi1 leu2 leu2	3	詞	臺灣客語辭典	
 胲嗙嗙	goi1 pang1 pang1	koi1 pʰaŋ1 pʰaŋ1	3	詞	臺灣客語辭典	
 狹狹	hab8 hab8	hap8 hap8	2	詞	臺灣客語辭典	
@@ -14650,14 +14650,14 @@ word	hpp	ipa	char_len	entry_type	source	note
 死齧齧	si3 ngad7 ngad7	si3 ŋat7 ŋat7	3	詞	臺灣客語辭典	
 戇帕戇帕	ngong5 pa5 ngong5 pa5	ŋoŋ5 pʰa5 ŋoŋ5 pʰa5	4	詞	臺灣客語辭典	
 寒囉囉	hon2 lo1 lo1	hon2 lo1 lo1	3	詞	臺灣客語辭典	
-寒囉囉	hon2 lo1 lo1c	hon2 lo1 lo1c	3	詞	臺灣客語辭典	小稱變調讀
+寒囉囉	hon2 lo1 lo01	hon2 lo1 lo01	3	詞	臺灣客語辭典	小稱變調讀
 奶姑帕	nen5 gu1 pa5	nen5 ku1 pʰa5	3	詞	臺灣客語辭典	
 奶裌	nen5 gab7	nen5 kap7	2	詞	臺灣客語辭典	特音
 脧出出	zoi1 chud7 chud7	tsoi1 tʃʰut7 tʃʰut7	3	詞	臺灣客語辭典	
 臭臊草	chiu5 so1 co3	tʃʰiu5 so1 tsʰo3	3	詞	臺灣客語辭典	
 擲撇	deb8 ped7	tep8 pʰet7	2	詞	臺灣客語辭典	特音
 下次到	ha5 ci5 do5	ha5 tsʰi5 to5	3	詞	臺灣客語辭典	
-勉勉	mien1 mien1c	mien1 mien1c	2	詞	臺灣客語辭典	小稱變調讀
+勉勉	mien1 mien01	mien1 mien01	2	詞	臺灣客語辭典	小稱變調讀
 損撇	sun3 ped7	sun3 pʰet7	2	詞	臺灣客語辭典	
 眼視視	ngien3 shi5 shi5	ŋien3 ʃi5 ʃi5	3	詞	臺灣客語辭典	
 零星角	len2 sen1 gog7	len2 sen1 kok7	3	詞	臺灣客語辭典	
@@ -14672,7 +14672,7 @@ word	hpp	ipa	char_len	entry_type	source	note
 燥嗍嗍	zau1 sog7 sog7	tsau1 sok7 sok7	3	詞	臺灣客語辭典	特音
 沙鼻碌碌	sa1 pi5 lug7 lug7	sa1 pʰi5 luk7 luk7	4	詞	臺灣客語辭典	
 行緊上	hang2 gin3 shong1	haŋ2 kin3 ʃoŋ1	3	詞	臺灣客語辭典	
-雙巴	sung1 ba1c	suŋ1 pa1c	2	詞	臺灣客語辭典	小稱變調讀
+雙巴	sung1 ba01	suŋ1 pa01	2	詞	臺灣客語辭典	小稱變調讀
 硬結結	ngang5 gied7 gied7	ŋaŋ5 kiet7 kiet7	3	詞	臺灣客語辭典	
 後撐	heu5 cang5	heu5 tsʰaŋ5	2	詞	臺灣客語辭典	
 翻槓冬	fan1 gong5 dung1	fan1 koŋ5 tuŋ1	3	詞	臺灣客語辭典	
@@ -14684,21 +14684,21 @@ word	hpp	ipa	char_len	entry_type	source	note
 潑波籽樹	pad8 po1 zi5 shu5	pʰat8 pʰo1 tsi5 ʃu5	4	詞	臺灣客語辭典	
 野桐	rha1 tung2	ʒa1 tʰuŋ2	2	詞	臺灣客語辭典	
 黃梔	vong2 gi1	voŋ2 ki1	2	詞	臺灣客語辭典	
-黃梔	vong2 gi1c	voŋ2 ki1c	2	詞	臺灣客語辭典	小稱變調讀
-白哥	pag8 go1c	pʰak8 ko1c	2	詞	臺灣客語辭典	小稱變調讀
+黃梔	vong2 gi01	voŋ2 ki01	2	詞	臺灣客語辭典	小稱變調讀
+白哥	pag8 go01	pʰak8 ko01	2	詞	臺灣客語辭典	小稱變調讀
 石蜦	shag8 lon5	ʃak8 lon5	2	詞	臺灣客語辭典	特音
 手罅	shiu3 la5	ʃiu3 la5	2	詞	臺灣客語辭典	特音
 單身哥	dan1 shin1 go1	tan1 ʃin1 ko1	3	詞	臺灣客語辭典	
-單身哥	dan1 shin1 go1c	tan1 ʃin1 ko1c	3	詞	臺灣客語辭典	小稱變調讀
+單身哥	dan1 shin1 go01	tan1 ʃin1 ko01	3	詞	臺灣客語辭典	小稱變調讀
 餓玀	ngo5 lo2	ŋo5 lo2	2	詞	臺灣客語辭典	
 豺鬼	sai2 gui3	sai2 kui3	2	詞	臺灣客語辭典	
 泥狗	ne2 gieu3	ne2 kieu3	2	詞	臺灣客語辭典	
 殗痀雞	ngiem5 gu1 gie1	ŋiem5 ku1 kie1	3	詞	臺灣客語辭典	特音
-殗痀雞	ngiem5 gu1 gie1c	ŋiem5 ku1 kie1c	3	詞	臺灣客語辭典	小稱變調讀
-屙夭	o1 rheu1c	o1 ʒeu1c	2	詞	臺灣客語辭典	小稱變調讀
+殗痀雞	ngiem5 gu1 gie01	ŋiem5 ku1 kie01	3	詞	臺灣客語辭典	小稱變調讀
+屙夭	o1 rheu01	o1 ʒeu01	2	詞	臺灣客語辭典	小稱變調讀
 齋公	zai1 gung1	tsai1 kuŋ1	2	詞	臺灣客語辭典	
 生疔	san1 den1	san1 ten1	2	詞	臺灣客語辭典	
-生疔	san1 den1c	san1 ten1c	2	詞	臺灣客語辭典	小稱變調讀
+生疔	san1 den01	san1 ten01	2	詞	臺灣客語辭典	小稱變調讀
 生粒	sang1 liab8	saŋ1 liap8	2	詞	臺灣客語辭典	
 變巧	bien5 kiau3	pien5 kʰiau3	2	詞	臺灣客語辭典	
 鹵瘑邋捱	lu2 go1 lab8 ngai5	lu2 ko1 lap8 ŋai5	4	詞	臺灣客語辭典	特音

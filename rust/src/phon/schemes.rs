@@ -44,6 +44,7 @@ pub fn tone_6_to_8(tone: &str) -> &str {
         "5" => "7",
         "6" => "8",
         "0" => "0",
+        "01" => "1",
         _ => tone,
     }
 }
@@ -60,7 +61,7 @@ pub fn tone_8_to_6(tone: &str) -> &str {
         "7" => "5",
         "8" => "6",
         "0" => "0",
-        "1c" => "1",
+        "01" => "1",
         _ => tone,
     }
 }
@@ -172,7 +173,7 @@ pub const HAILU_DIACRITICS: DiacriticMap = &[
 /// Taiwanese Dabu tone diacritics.
 pub const DABU_TW_DIACRITICS: DiacriticMap = &[
     ("1", "+"),
-    ("1c", "ˊ"),
+    ("01", "ˊ"),
     ("2", "ˇ"),
     ("3", "^"),
     ("5", "ˋ"),

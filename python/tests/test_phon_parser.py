@@ -177,21 +177,41 @@ def test_core_word_tables_all_tokens_parse() -> None:
             assert s.hpp == tok
 
 
-def test_taiwan_dabu_1c_and_chao_fallback_parse() -> None:
-    """Taiwan Dabu 超陰平 (`1c`) and explicit Chao fallback tones round-trip."""
-    s1c = parse_syllable("liu1c", scheme="hpp", dialect="tw-dabu")
-    assert (s1c.onset, s1c.medial, s1c.nucleus, s1c.tone, s1c.tone_value, s1c.hpp) == (
+def test_taiwan_dabu_01_sandhi_and_chao_fallback_parse() -> None:
+    """Taiwan Dabu 超陰平 (`01`), sandhi (`X*`/`X*Y`), and Chao fallback tones round-trip."""
+    s01 = parse_syllable("liu01", scheme="hpp", dialect="tw-dabu")
+    assert (s01.onset, s01.medial, s01.nucleus, s01.tone, s01.tone_value, s01.hpp) == (
         "l",
         "i",
         "u",
-        "1c",
+        "01",
         "35",
-        "liu1c",
+        "liu01",
     )
-    assert validate_syllable("liu1c", scheme="hpp", dialect="tw-dabu").warnings == ()
+    assert validate_syllable("liu01", scheme="hpp", dialect="tw-dabu").warnings == ()
 
     s_diac = parse_syllable("liuˊ", scheme="hpp_diacritic", dialect="tw-dabu")
-    assert s_diac.tone == "1c" and s_diac.tone_value == "35" and s_diac.hpp == "liu1c"
+    assert s_diac.tone == "01" and s_diac.tone_value == "35" and s_diac.hpp == "liu01"
+
+    # H++ tone sandhi: X* (unmapped contour, e.g. Meixian 1*/5*) and X*Y (mapped tone class)
+    s_mx1 = parse_syllable("sa1*", scheme="hpp", dialect="meixian")
+    assert (s_mx1.onset, s_mx1.nucleus, s_mx1.tone, s_mx1.tone_value, s_mx1.reading_mark, s_mx1.hpp) == (
+        "s",
+        "a",
+        "1*",
+        "44",
+        "",
+        "sa1*",
+    )
+    assert validate_syllable("sa1*", scheme="hpp", dialect="meixian").warnings == ()
+    assert validate_syllable("ha5*", scheme="hpp", dialect="meixian").warnings == ()
+
+    s_sx = parse_syllable("san1*2", scheme="hpp", dialect="tw-sixian")
+    assert (s_sx.tone, s_sx.tone_value, s_sx.hpp) == ("1*2", "11", "san1*2")
+    assert validate_syllable("san1*2", scheme="hpp", dialect="tw-sixian").warnings == ()
+
+    # Lettered tones are no longer valid in H++
+    assert not validate_syllable("liu1c", scheme="hpp", dialect="tw-dabu").valid
 
     s_chao = parse_syllable("bi53", scheme="hpp", dialect="sixian")
     assert s_chao.tone == "" and s_chao.tone_value == "53" and s_chao.hpp == "bi53"

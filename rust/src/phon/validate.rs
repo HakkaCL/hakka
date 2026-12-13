@@ -63,17 +63,22 @@ pub fn validate_syllable(text: &str, scheme: &str, dialect: Option<&str>) -> Val
         errors.push(format!("Non-canonical nucleus '{}'", syllable.nucleus));
     }
 
-    if !syllable.tone.is_empty() {
-        if syllable.is_checked() && !matches!(syllable.tone.as_str(), "7" | "8" | "0") {
+    let (base_tone, sandhi_target) = match syllable.tone.split_once('*') {
+        Some((base_t, target_t)) => (base_t, target_t),
+        None => (syllable.tone.as_str(), ""),
+    };
+
+    if !base_tone.is_empty() {
+        if syllable.is_checked() && !matches!(base_tone, "7" | "8" | "0") {
             warnings.push(format!(
                 "Checked coda -{} paired with non-checked tone class {}",
-                syllable.coda, syllable.tone
+                syllable.coda, base_tone
             ));
-        } else if !syllable.is_checked() && matches!(syllable.tone.as_str(), "7" | "8") {
+        } else if !syllable.is_checked() && matches!(base_tone, "7" | "8") {
             warnings.push(format!(
                 "Open/nasal rime '{}' paired with checked tone class {}",
                 syllable.final_form(),
-                syllable.tone
+                base_tone
             ));
         }
     }
@@ -81,11 +86,7 @@ pub fn validate_syllable(text: &str, scheme: &str, dialect: Option<&str>) -> Val
     if let Some(name) = dialect {
         if !name.is_empty() {
             if let Ok(info) = get_dialect(name) {
-                if !syllable.tone.is_empty()
-                    && syllable.tone != "0"
-                    && !info.tones.is_empty()
-                    && info.tone(&syllable.tone).is_none()
-                {
+                if !info.tones.is_empty() {
                     let mut keys: Vec<&str> = info
                         .tones
                         .iter()
@@ -97,10 +98,17 @@ pub fn validate_syllable(text: &str, scheme: &str, dialect: Option<&str>) -> Val
                         .map(|key| format!("'{}'", key))
                         .collect::<Vec<String>>()
                         .join(", ");
-                    warnings.push(format!(
-                        "Tone class '{}' is not in {}'s tone inventory ([{}])",
-                        syllable.tone, info.slug, inventory
-                    ));
+                    for tone_part in [base_tone, sandhi_target] {
+                        if tone_part.is_empty() || tone_part == "0" {
+                            continue;
+                        }
+                        if info.tone(tone_part).is_none() {
+                            warnings.push(format!(
+                                "Tone class '{}' is not in {}'s tone inventory ([{}])",
+                                tone_part, info.slug, inventory
+                            ));
+                        }
+                    }
                 }
             }
         }

@@ -51,8 +51,9 @@ export type CanonicalToneClass =
   | "";
 
 /**
- * A tone class. The curated registry uses 1–8 (plus 0), while some MCPDict
- * varieties use extended labels such as `"6a"`, `"7b"`, `"1c"`, or `"10"`.
+ * A tone class. H++ uses pure-numeric tone codes: `1`–`8`, neutral `0`,
+ * `0`-prefixed non-traditional tones (such as Taiwan Dabu `"01"`), and sandhi
+ * notation `"X*"` / `"X*Y"`. Some MCPDict IPA varieties also use `"6a"`, `"7b"`, or `"10"`.
  */
 export type ToneClass = CanonicalToneClass | (string & {});
 

@@ -158,8 +158,21 @@ fn format_ipa_segments(syl: &Syllable, dialect_slug: &str) -> String {
     format!("{}{}{}{}", onset_ipa, medial_ipa, nucleus_ipa, coda_ipa)
 }
 
+fn map_tone_8_to_6(tone: &str) -> String {
+    if let Some((base_t, target_t)) = tone.split_once('*') {
+        let mapped_base = tone_8_to_6(base_t);
+        let mapped_target = if target_t.is_empty() {
+            ""
+        } else {
+            tone_8_to_6(target_t)
+        };
+        return format!("{}*{}", mapped_base, mapped_target);
+    }
+    tone_8_to_6(tone).to_string()
+}
+
 fn format_gd(syl: &Syllable) -> String {
-    let tone6 = tone_8_to_6(&syl.tone);
+    let tone6 = map_tone_8_to_6(&syl.tone);
     if syl.is_syllabic_consonant() {
         return format!("{}{}", syl.nucleus, tone6);
     }
@@ -203,7 +216,7 @@ fn format_gd(syl: &Syllable) -> String {
 }
 
 fn format_hkilang(syl: &Syllable) -> String {
-    let tone6 = tone_8_to_6(&syl.tone);
+    let tone6 = map_tone_8_to_6(&syl.tone);
     if syl.is_syllabic_consonant() {
         return format!("{}{}", syl.nucleus, tone6);
     }
@@ -235,9 +248,14 @@ fn format_hkilang(syl: &Syllable) -> String {
 fn format_hpp_diacritic(syl: &Syllable, dialect_slug: &str) -> String {
     let profile = get_phon_profile(dialect_slug);
     let diacritics = profile.hpp_diacritics.unwrap_or(DEFAULT_HPP_DIACRITICS);
+    let lookup_tone = match syl.tone.split_once('*') {
+        Some((base_t, target_t)) if !target_t.is_empty() => target_t,
+        Some((base_t, _)) => base_t,
+        None => syl.tone.as_str(),
+    };
     let diacritic = diacritics
         .iter()
-        .find(|entry| entry.0 == syl.tone.as_str())
+        .find(|entry| entry.0 == lookup_tone)
         .map(|entry| entry.1)
         .unwrap_or("");
     format!("{}{}", syl.base(), diacritic)
@@ -274,8 +292,13 @@ pub fn format_syllable(syl: &Syllable, scheme: &str, dialect: &str) -> Result<St
             let tone_value = if !syl.tone_value.is_empty() {
                 syl.tone_value.clone()
             } else if !syl.tone.is_empty() {
+                let lookup_tone = match syl.tone.split_once('*') {
+                    Some((base_t, target_t)) if !target_t.is_empty() => target_t,
+                    Some((base_t, _)) => base_t,
+                    None => syl.tone.as_str(),
+                };
                 dialect_info
-                    .map(|info| info.tone_value_for(&syl.tone).to_string())
+                    .map(|info| info.tone_value_for(lookup_tone).to_string())
                     .unwrap_or_default()
             } else {
                 String::new()

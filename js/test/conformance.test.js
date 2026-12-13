@@ -274,14 +274,35 @@ test("error handling: unknown schemes, dialects, profiles, and empty tokens", ()
   );
 });
 
-test("Taiwan Dabu 1c and unmapped Chao fallback behavior", () => {
-  const syl = parseSyllable("liu1c", "hpp", "tw-dabu");
-  assert.equal(syl.tone, "1c");
+test("Taiwan Dabu 01, sandhi *, and unmapped Chao fallback behavior", () => {
+  const syl = parseSyllable("liu01", "hpp", "tw-dabu");
+  assert.equal(syl.tone, "01");
   assert.equal(syl.tone_value, "35");
-  assert.equal(syl.hpp, "liu1c");
-  assert.equal(convert("liu1c shu5", "hpp", "hpp_diacritic", "tw-dabu"), "liuˊ shuˋ");
-  assert.equal(convert("liuˊ shuˋ", "hpp_diacritic", "hpp", "tw-dabu"), "liu1c shu5");
-  assert.equal(convert("liu1c shu5", "hpp", "ipa_value", "tw-dabu"), "liu³⁵ ʃu⁵³");
+  assert.equal(syl.hpp, "liu01");
+  assert.deepEqual(validateSyllable("liu01", "hpp", "tw-dabu").warnings, []);
+  assert.equal(convert("liu01 shu5", "hpp", "hpp_diacritic", "tw-dabu"), "liuˊ shuˋ");
+  assert.equal(convert("liuˊ shuˋ", "hpp_diacritic", "hpp", "tw-dabu"), "liu01 shu5");
+  assert.equal(convert("liu01 shu5", "hpp", "ipa_value", "tw-dabu"), "liu³⁵ ʃu⁵³");
+  assert.equal(convert("liu01 ʃu5", "ipa", "hpp", "tw-dabu"), "liu01 shu5");
+
+  const mxSandhi = parseSyllable("sa1*", "hpp", "meixian");
+  assert.equal(mxSandhi.tone, "1*");
+  assert.equal(mxSandhi.tone_value, "44");
+  assert.equal(mxSandhi.reading_mark, "");
+  assert.equal(mxSandhi.hpp, "sa1*");
+  assert.deepEqual(validateSyllable("sa1*", "hpp", "meixian").warnings, []);
+  assert.equal(convert("sa1* zii3", "hpp", "ipa", "meixian"), "sa1* tsɿ3");
+  assert.equal(convert("sa1* tsɿ3", "ipa", "hpp", "meixian"), "sa1* zii3");
+
+  const sxSandhi = parseSyllable("san1*2", "hpp", "tw-sixian");
+  assert.equal(sxSandhi.tone, "1*2");
+  assert.equal(sxSandhi.tone_value, "11");
+  assert.equal(sxSandhi.hpp, "san1*2");
+  assert.deepEqual(validateSyllable("san1*2", "hpp", "tw-sixian").warnings, []);
+  assert.equal(convert("san1*2 go1", "hpp", "ipa_value", "tw-sixian"), "san¹¹ ko²⁴");
+  assert.equal(convert("san1*2 go1", "hpp", "hpp_diacritic", "tw-sixian"), "sanˇ goˊ");
+
+  assert.equal(validateSyllable("liu1c", "hpp", "tw-dabu").valid, false);
 
   const chao = parseSyllable("bi53", "hpp", "sixian");
   assert.equal(chao.tone, "");

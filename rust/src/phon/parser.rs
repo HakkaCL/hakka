@@ -124,15 +124,23 @@ fn sc_nucleus(segment: &str) -> Option<&'static str> {
     }
 }
 
-fn split_trailing_tone(text: &str) -> (&str, &str) {
-    let body = text.trim_end_matches(|ch: char| ch.is_ascii_digit());
-    if body.len() < text.len() {
-        return (&text[..body.len()], &text[body.len()..]);
-    }
-    if let Some(prefix) = text.strip_suffix(['a', 'b', 'c']) {
-        let body = prefix.trim_end_matches(|ch: char| ch.is_ascii_digit());
-        if body.len() < prefix.len() {
+fn split_trailing_tone(text: &str, allow_letter_suffix: bool) -> (&str, &str) {
+    let after_digits = text.trim_end_matches(|ch: char| ch.is_ascii_digit());
+    if let Some(before_star) = after_digits.strip_suffix('*') {
+        let body = before_star.trim_end_matches(|ch: char| ch.is_ascii_digit());
+        if body.len() < before_star.len() {
             return (&text[..body.len()], &text[body.len()..]);
+        }
+    }
+    if after_digits.len() < text.len() {
+        return (&text[..after_digits.len()], &text[after_digits.len()..]);
+    }
+    if allow_letter_suffix {
+        if let Some(prefix) = text.strip_suffix(['a', 'b', 'c']) {
+            let body = prefix.trim_end_matches(|ch: char| ch.is_ascii_digit());
+            if body.len() < prefix.len() {
+                return (&text[..body.len()], &text[body.len()..]);
+            }
         }
     }
     let body = text.trim_end_matches(|ch: char| is_chao_tone_letter(ch));
@@ -143,8 +151,23 @@ fn split_trailing_tone(text: &str) -> (&str, &str) {
 }
 
 fn split_reading_marks(text: &str) -> (&str, &str) {
-    let body = text.trim_end_matches(|ch: char| READING_MARKS.contains(ch));
-    (&text[..body.len()], &text[body.len()..])
+    let mut end = text.len();
+    while end > 0 {
+        let slice = &text[..end];
+        let Some(last) = slice.chars().next_back() else {
+            break;
+        };
+        if !READING_MARKS.contains(last) {
+            break;
+        }
+        let prev_end = end - last.len_utf8();
+        let prev = text[..prev_end].chars().next_back();
+        if last == '*' && prev.is_some_and(|ch| ch.is_ascii_digit()) {
+            break;
+        }
+        end = prev_end;
+    }
+    (&text[..end], &text[end..])
 }
 
 fn split_last_diacritic(text: &str) -> (&str, &str) {
@@ -321,8 +344,22 @@ fn resolve_tone_pair(
         return (String::new(), String::new());
     }
 
-    let is_value =
-        force_tone_value || (raw_tone.bytes().all(|b| b.is_ascii_digit()) && raw_tone.len() >= 2);
+    if let Some((base_tone, target_tone)) = raw_tone.split_once('*') {
+        let lookup_tone = if target_tone.is_empty() {
+            base_tone
+        } else {
+            target_tone
+        };
+        let (_, tone_value) = resolve_tone_pair(lookup_tone, is_checked, dialect, false);
+        return (raw_tone.to_string(), tone_value);
+    }
+
+    let is_digits = raw_tone.bytes().all(|b| b.is_ascii_digit());
+    let is_zero_prefixed_class = raw_tone.len() >= 2 && raw_tone.starts_with('0') && is_digits;
+    let has_tone = dialect.is_some_and(|info| info.tone(raw_tone).is_some());
+    let is_known_class = !force_tone_value && has_tone;
+    let is_plain_multi = is_digits && raw_tone.len() >= 2 && !is_zero_prefixed_class;
+    let is_value = force_tone_value || (is_plain_multi && !is_known_class);
 
     if is_value {
         let tone_value = raw_tone.to_string();
@@ -377,7 +414,7 @@ fn parse_hpp(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable, Hak
 
     let (unmarked, mark) = split_reading_marks(raw);
     let work = from_superscript_digits(unmarked);
-    let (body, raw_tone) = split_trailing_tone(&work);
+    let (body, raw_tone) = split_trailing_tone(&work, false);
 
     let mut tone_str = raw_tone.to_string();
     let mut force_value = false;
@@ -479,7 +516,7 @@ fn parse_gd(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable, Hakk
     }
 
     let work = from_superscript_digits(raw);
-    let (body, raw_tone) = split_trailing_tone(&work);
+    let (body, raw_tone) = split_trailing_tone(&work, false);
     let tone6 = raw_tone.to_string();
     let base = body.to_lowercase();
 
@@ -589,7 +626,7 @@ fn parse_hkilang(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable,
     }
 
     let work = from_superscript_digits(raw);
-    let (body, raw_tone) = split_trailing_tone(&work);
+    let (body, raw_tone) = split_trailing_tone(&work, false);
     let tone6 = raw_tone.to_string();
     let base = body.to_lowercase();
 
@@ -721,7 +758,7 @@ fn parse_ipa(
     });
     work = from_superscript_digits(&unmarked);
 
-    let (body, raw_tone) = split_trailing_tone(&work);
+    let (body, raw_tone) = split_trailing_tone(&work, true);
     let mut tone_str = raw_tone.to_string();
     let mut force_value = force_tone_value || had_superscript;
     if tone_str.chars().any(is_chao_tone_letter) {

@@ -79,33 +79,36 @@ export function validateSyllable(text, scheme = "hpp", dialect = DEFAULT_DIALECT
   }
 
   // Checked tone / coda consistency (入聲韻尾與入聲調一致性).
-  if (syllable.tone) {
-    if (syllable.is_checked && !["7", "8", "0"].includes(syllable.tone)) {
+  const starIdx = syllable.tone.indexOf("*");
+  const baseTone = starIdx === -1 ? syllable.tone : syllable.tone.slice(0, starIdx);
+  const sandhiTarget = starIdx === -1 ? "" : syllable.tone.slice(starIdx + 1);
+
+  if (baseTone) {
+    if (syllable.is_checked && !["7", "8", "0"].includes(baseTone)) {
       warnings.push(
-        `Checked coda -${syllable.coda} paired with non-checked tone class ${syllable.tone}`,
+        `Checked coda -${syllable.coda} paired with non-checked tone class ${baseTone}`,
       );
-    } else if (!syllable.is_checked && (syllable.tone === "7" || syllable.tone === "8")) {
+    } else if (!syllable.is_checked && (baseTone === "7" || baseTone === "8")) {
       warnings.push(
-        `Open/nasal rime '${syllable.final}' paired with checked tone class ${syllable.tone}`,
+        `Open/nasal rime '${syllable.final}' paired with checked tone class ${baseTone}`,
       );
     }
   }
 
   if (effectiveDialect) {
     const dialectInfo = getDialect(effectiveDialect);
-    if (
-      syllable.tone &&
-      syllable.tone !== "0" &&
-      Object.keys(dialectInfo.tones).length > 0 &&
-      !Object.hasOwn(dialectInfo.tones, syllable.tone)
-    ) {
+    if (Object.keys(dialectInfo.tones).length > 0) {
       const inventory = Object.keys(dialectInfo.tones)
         .sort()
         .map((toneClass) => `'${toneClass}'`)
         .join(", ");
-      warnings.push(
-        `Tone class '${syllable.tone}' is not in ${dialectInfo.slug}'s tone inventory ([${inventory}])`,
-      );
+      for (const tonePart of [baseTone, sandhiTarget]) {
+        if (tonePart && tonePart !== "0" && !Object.hasOwn(dialectInfo.tones, tonePart)) {
+          warnings.push(
+            `Tone class '${tonePart}' is not in ${dialectInfo.slug}'s tone inventory ([${inventory}])`,
+          );
+        }
+      }
     }
   }
 

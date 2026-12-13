@@ -90,7 +90,7 @@ CORE_DIALECTS: list[dict[str, Any]] = [
             "8": {"name": "陽入", "value": "5"},
         },
         "aliases": ["梅縣", "梅县", "梅縣話", "梅县话", "meixian", "mx"],
-        "reference": "張維耿《客家方言標準音詞典》（廣東人民出版社，2020）",
+        "reference": "張維耿《客家方言標準音詞典》（2020）；黃雪貞《梅縣方言詞典》（1995）",
         "license": "CC BY 4.0",
     },
     {
@@ -426,7 +426,7 @@ TAIWAN_DIALECTS: list[dict[str, Any]] = [
         "is_island": 1,
         "tones": {
             "1": {"name": "陰平", "value": "33"},
-            "1c": {"name": "超陰平", "value": "35"},
+            "01": {"name": "超陰平", "value": "35"},
             "2": {"name": "陽平", "value": "113"},
             "3": {"name": "上聲", "value": "31"},
             "5": {"name": "去聲", "value": "53"},

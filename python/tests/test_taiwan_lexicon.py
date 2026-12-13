@@ -65,8 +65,8 @@ def test_taiwan_tier_registry_nansixian_tone_and_legacy_aliases() -> None:
     assert pyhakka.get_dialect("mcp:臺灣四縣腔").slug == "tw-sixian"
     assert pyhakka.get_dialect("mcp:臺中東勢").slug == "tw-dabu"
 
-    dabu_hits = pyhakka.search_by_pron("liu1c shu5", dialect="tw-dabu", scope="word")
-    assert any(r.word == "柳樹" and r.hpp == "liu1c shu5" for r in dabu_hits)
+    dabu_hits = pyhakka.search_by_pron("liu01 shu5", dialect="tw-dabu", scope="word")
+    assert any(r.word == "柳樹" and r.hpp == "liu01 shu5" for r in dabu_hits)
 
     # Fast H++ char reverse search works directly for Taiwan tier too
     char_hits = pyhakka.search_by_pron("ngin2", dialect="sixian", scope="char")

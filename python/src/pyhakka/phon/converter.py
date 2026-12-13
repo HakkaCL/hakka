@@ -136,9 +136,18 @@ def _format_ipa_segments(syl: Syllable, dialect_slug: str) -> str:
     return f"{onset_ipa}{med_ipa}{nuc_ipa}{coda_ipa}"
 
 
+def _map_tone_8_to_6(tone: str) -> str:
+    if "*" in tone:
+        base_t, target_t = tone.split("*", 1)
+        mapped_base = TONE_8_TO_6.get(base_t, base_t)
+        mapped_target = TONE_8_TO_6.get(target_t, target_t) if target_t else ""
+        return f"{mapped_base}*{mapped_target}"
+    return TONE_8_TO_6.get(tone, tone)
+
+
 def _format_gd(syl: Syllable) -> str:
     """Format canonical `Syllable` to Guangdong Hakka Pinyin (廣東客拼, 1-6 tones)."""
-    tone6 = TONE_8_TO_6.get(syl.tone, syl.tone)
+    tone6 = _map_tone_8_to_6(syl.tone)
     if syl.is_syllabic_consonant:
         return f"{syl.nucleus}{tone6}"
 
@@ -179,7 +188,7 @@ def _format_gd(syl: Syllable) -> str:
 
 def _format_hkilang(syl: Syllable) -> str:
     """Format canonical `Syllable` to HKILANG romanization (1-6 tones, -p/-t/-k, `y-` for i-)."""
-    tone6 = TONE_8_TO_6.get(syl.tone, syl.tone)
+    tone6 = _map_tone_8_to_6(syl.tone)
     if syl.is_syllabic_consonant:
         return f"{syl.nucleus}{tone6}"
     coda = {"b": "p", "d": "t", "g": "k"}.get(syl.coda, syl.coda)
@@ -204,7 +213,12 @@ def _format_hkilang(syl: Syllable) -> str:
 def _format_hpp_diacritic(syl: Syllable, dialect_slug: str) -> str:
     profile = get_phon_profile(dialect_slug)
     dmap = profile.hpp_diacritics or DEFAULT_HPP_DIACRITICS
-    diac = dmap.get(syl.tone, "")
+    if "*" in syl.tone:
+        base_t, target_t = syl.tone.split("*", 1)
+        lookup_t = target_t or base_t
+    else:
+        lookup_t = syl.tone
+    diac = dmap.get(lookup_t, "")
     return f"{syl.base}{diac}"
 
 
@@ -233,7 +247,16 @@ def format_syllable(
         return f"{seg_ipa}{tone_part}{syl.reading_mark}"
 
     # Tone value lookup (explicit tone_value takes precedence — e.g. after sandhi!)
-    tv = syl.tone_value or (dinfo.tone_value_for(syl.tone) if (dinfo and syl.tone) else "")
+    if syl.tone_value:
+        tv = syl.tone_value
+    elif dinfo and syl.tone:
+        if "*" in syl.tone:
+            base_t, target_t = syl.tone.split("*", 1)
+            tv = dinfo.tone_value_for(target_t or base_t)
+        else:
+            tv = dinfo.tone_value_for(syl.tone)
+    else:
+        tv = ""
     if canon == "ipa_value":
         sup = tv.translate(SUPERSCRIPT_DIGITS) if tv else syl.tone.translate(SUPERSCRIPT_DIGITS)
         return f"{seg_ipa}{sup}{syl.reading_mark}"

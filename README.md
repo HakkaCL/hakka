@@ -37,9 +37,9 @@ cargo add hakka
 ## 核心能力
 
 - **多方案記音解析與無損互轉（`phon`）**：以 **Hakka Pinyin Plus (H++)**（擴展客拼，scheme：`hpp`）為標準中間層，支援與國際音標（`ipa` / `ipa_value` / `ipa_chao`）、聲調符號版（`hpp_diacritic`）、廣東客家話拼音（`gd`）、香港本土語言保育協會羅馬字（`hkilang`）之間雙向互轉與聲韻調切分。規範詳見 [docs/hpp-spec.md](docs/hpp-spec.md)。
-- **229 個客家方言點覆蓋（`dialects` / `lexicon`）**：按來源劃分為 4 個 `tier`，合計 **16 點具整詞詞庫**、**704,988 字條**、**236,325 詞條**與 **871 個別名**：
+- **229 個客家方言點覆蓋（`dialects` / `lexicon`）**：按來源劃分為 4 個 `tier`，合計 **16 點具整詞詞庫**、**706,725 字條**、**242,255 詞條**與 **871 個別名**：
   - **標準點（`tier="standard"`，1 點）**：`huiyang`（標準惠陽腔，六調 `44/11/31/53/1/5`，12,528 字／26,634 詞，預設腔調）；
-  - **核心精校點（`tier="core"`，10 點）**：梅縣、長汀、興寧、五華、大埔百侯、惠陽淡水、惠陽 1987、惠東大嶺、深圳寶安、香港新界（源自 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) 64,859 字 ＋ [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) 9 點共 120,202 詞）；
+  - **核心精校點（`tier="core"`，10 點）**：梅縣、長汀、興寧、五華、大埔百侯、惠陽淡水、惠陽 1987、惠東大嶺、深圳寶安、香港新界（源自 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) 66,596 字 ＋ [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) 9 點共 126,132 詞）；
   - **臺灣六腔（`tier="taiwan"`，6 點）**：四縣、南四縣、海陸、大埔、饒平、詔安，源自臺灣教育部《臺灣客語辭典》（22,504 字／89,489 詞，CC BY-ND 3.0 TW）；
   - **擴展方言點（`tier="mcpdict"`，212 點）**：源自 [MCPDict](https://github.com/osfans/MCPDict) 客家話板塊（605,097 字，MIT），含閩西、贛南、粵北、方言島、16 點畬話及 4 個歷史音系斷面；
   - 內置確定性簡繁橋接（3,316 組對映），繁體與簡體皆可直接查字、查詞、同音反查與跨點對比。
@@ -54,7 +54,7 @@ cargo add hakka
 | 臺灣四縣腔 | `tw-sixian` | `sixian`、`四縣`、`mcp:臺灣四縣腔` | 3,856 / 14,859 | 陰平 `24`、支持四縣連讀變調 |
 | 臺灣南四縣腔 | `tw-nansixian` | `nansixian`、`南四縣`、`mcp:臺灣南四縣腔` | 3,807 / 15,386 | 陰平為 `24`、支持四縣連讀變調 |
 | 臺灣海陸腔 | `tw-hailu` | `hailu`、`海陸`、`mcp:臺灣海陸腔` | 3,859 / 15,052 | 7 調含陽去 `6` (`33`)、支持海陸連讀變調 |
-| 臺灣大埔腔 | `tw-dabu` | `dongshi`、`東勢`、`臺灣大埔`、`mcp:臺中東勢` | 3,832 / 14,701 | 含超陰平 **`1c`（35，調符 `ˊ`）**；**切勿誤用 `dabu`（廣東大埔百侯）** |
+| 臺灣大埔腔 | `tw-dabu` | `dongshi`、`東勢`、`臺灣大埔`、`mcp:臺中東勢` | 3,832 / 14,701 | 含超陰平 **`01`（35，調符 `ˊ`）**；**切勿誤用 `dabu`（廣東大埔百侯）** |
 | 臺灣饒平腔 | `tw-raoping` | `raoping`、`饒平`、`mcp:臺灣饒平腔` | 3,746 / 15,135 | 舌葉音 `zh/ch/sh/rh`、6 調 |
 | 臺灣詔安腔 | `tw-zhaoan` | `zhaoan`、`詔安`、`mcp:臺灣詔安腔` | 3,404 / 14,356 | 分 `o`/`oo`，含 `-bnn/-dnn` 鼻化入聲與開放尾入聲調 |
 
@@ -72,13 +72,13 @@ import pyhakka
 # 預設腔調：標準惠陽腔（huiyang），預設方案：hpp
 pyhakka.convert("tien1 ngin2 eu1", src="hpp", dst="ipa_value")  # 'tʰien⁴⁴ ŋin¹¹ eu⁴⁴'
 pyhakka.convert("ziim1 ngin2", src="hpp", dst="ipa", dialect="meixian")  # 'tsəm1 ŋin2'
-pyhakka.convert("liu1c shu5", src="hpp", dst="hpp_diacritic", dialect="tw-dabu")  # 'liuˊ shuˋ'
+pyhakka.convert("liu01 shu5", src="hpp", dst="hpp_diacritic", dialect="tw-dabu")  # 'liuˊ shuˋ'
 
 # 查字、查詞與跨點對比（簡繁皆可，16 點支持整詞查詢）
 pyhakka.lookup_char("食")                                 # 惠陽標準：sid8 [sit5]
 pyhakka.lookup_word("日头")                                # 惠陽標準：日頭 ngid7 teu2
 pyhakka.lookup_word("火车", dialect="sixian")              # 臺灣四縣：火車 fo3 ca1
-pyhakka.lookup_word("柳樹", dialect="tw-dabu")             # 臺灣大埔：柳樹 liu1c shu5
+pyhakka.lookup_word("柳樹", dialect="tw-dabu")             # 臺灣大埔：柳樹 liu01 shu5
 pyhakka.compare_dialects("魚", dialects=["huiyang", "meixian", "changting", "sixian"])
 
 # 連讀變調
@@ -92,7 +92,7 @@ res = pyhakka.apply_sandhi("pag8 sied7 sied7 li3", dialect="wuhua", chars="白�
 import { convert, parseSyllable, applySandhi, getDialect } from "@hakkacl/hakka";
 
 convert("tien1 ngin2 eu1", { src: "hpp", dst: "ipa_value" }); // 'tʰien⁴⁴ ŋin¹¹ eu⁴⁴'
-parseSyllable("liu1c", { dialect: "tw-dabu" });
+parseSyllable("liu01", { dialect: "tw-dabu" });
 applySandhi("hau3 shii3", { dialect: "changting" }).hpp;       // 'hau2 shii3'
 getDialect("tw-dabu").slug;                                    // 'tw-dabu'
 ```
@@ -114,10 +114,10 @@ assert_eq!(d.slug, "tw-dabu");
 pyhakka info
 pyhakka dialects --tier taiwan
 pyhakka dialects --with-words
-pyhakka convert "liu1c shu5" -d tw-dabu --to hpp_diacritic
+pyhakka convert "liu01 shu5" -d tw-dabu --to hpp_diacritic
 pyhakka lookup 日頭
 pyhakka lookup 火車 -d sixian
-pyhakka search "liu1c shu5" -d tw-dabu --scope word
+pyhakka search "liu01 shu5" -d tw-dabu --scope word
 pyhakka compare 魚 --dialects huiyang,meixian,changting,sixian
 pyhakka sandhi "hau3 shii3" -d changting
 ```

@@ -22,7 +22,7 @@ char	hpp	ipa	form	source	note
 盦	am1	am1	通	臺灣客語辭典	
 暗	am5	am5	通	臺灣客語辭典	
 盎	ang1	aŋ1	通	臺灣客語辭典	
-盎	ang1c	aŋ1c	通	臺灣客語辭典	小稱變調讀
+盎	ang01	aŋ01	通	臺灣客語辭典	小稱變調讀
 凹	au1	au1	通	臺灣客語辭典	
 拗	au3	au3	通	臺灣客語辭典	
 詏	au5	au5	通	臺灣客語辭典	
@@ -79,7 +79,7 @@ char	hpp	ipa	form	source	note
 飆	biau1	piau1	通	臺灣客語辭典	
 滮	beu3	peu3	通	臺灣客語辭典	
 陂	bi1	pi1	通	臺灣客語辭典	
-陂	bi1c	pi1c	通	臺灣客語辭典	小稱變調讀
+陂	bi01	pi01	通	臺灣客語辭典	小稱變調讀
 卑	bi1	pi1	通	臺灣客語辭典	
 飛	bui1	pui1	通	臺灣客語辭典	白
 啡	bi1	pi1	通	臺灣客語辭典	
@@ -129,7 +129,7 @@ char	hpp	ipa	form	source	note
 遍	bien5	pien5	通	臺灣客語辭典	
 變	bien5	pien5	通	臺灣客語辭典	
 兵	bin1	pin1	通	臺灣客語辭典	
-兵	bin1c	pin1c	通	臺灣客語辭典	小稱變調讀
+兵	bin01	pin01	通	臺灣客語辭典	小稱變調讀
 彬	bin1	pin1	通	臺灣客語辭典	
 賓	bin1	pin1	通	臺灣客語辭典	
 濱	bin1	pin1	通	臺灣客語辭典	
@@ -138,7 +138,7 @@ char	hpp	ipa	form	source	note
 稟	bin3	pin3	通	臺灣客語辭典	
 奮	bin3	pin3	通	臺灣客語辭典	特音
 枋	biong1	pioŋ1	通	臺灣客語辭典	
-枋	biong1c	pioŋ1c	通	臺灣客語辭典	小稱變調讀
+枋	biong01	pioŋ01	通	臺灣客語辭典	小稱變調讀
 放	biong5	pioŋ5	通	臺灣客語辭典	
 滮	biu3	piu3	通	臺灣客語辭典	
 波	bo1	po1	通	臺灣客語辭典	
@@ -281,7 +281,7 @@ char	hpp	ipa	form	source	note
 刺	cii5	tsʰɿ5	通	臺灣客語辭典	
 柿	cii5	tsʰɿ5	通	臺灣客語辭典	
 柿	ki1	kʰi1	通	臺灣客語辭典	又讀
-柿	ki1c	kʰi1c	通	臺灣客語辭典	又讀
+柿	ki01	kʰi01	通	臺灣客語辭典	又讀
 痔	chi5	tʃʰi5	通	臺灣客語辭典	
 試	chi5	tʃʰi5	通	臺灣客語辭典	
 雌	cii2	tsʰɿ2	通	臺灣客語辭典	
@@ -365,7 +365,7 @@ char	hpp	ipa	form	source	note
 抽	chiu1	tʃʰiu1	通	臺灣客語辭典	
 柱	chu1	tʃʰu1	通	臺灣客語辭典	
 苧	chu1	tʃʰu1	通	臺灣客語辭典	
-苧	chu1c	tʃʰu1c	通	臺灣客語辭典	小稱變調讀
+苧	chu01	tʃʰu01	通	臺灣客語辭典	小稱變調讀
 粗	cu1	tsʰu1	通	臺灣客語辭典	
 除	chu2	tʃʰu2	通	臺灣客語辭典	
 酬	shiu2	ʃiu2	通	臺灣客語辭典	
@@ -419,7 +419,7 @@ char	hpp	ipa	form	source	note
 重	chung1	tʃʰuŋ1	通	臺灣客語辭典	
 窗	cung1	tsʰuŋ1	通	臺灣客語辭典	
 蔥	cung1	tsʰuŋ1	通	臺灣客語辭典	
-蔥	cung1c	tsʰuŋ1c	通	臺灣客語辭典	小稱變調讀
+蔥	cung01	tsʰuŋ01	通	臺灣客語辭典	小稱變調讀
 衝	chung1	tʃʰuŋ1	通	臺灣客語辭典	
 聰	cung1	tsʰuŋ1	通	臺灣客語辭典	
 沖	cung1	tsʰuŋ1	通	臺灣客語辭典	
@@ -498,7 +498,7 @@ char	hpp	ipa	form	source	note
 叼	diau1	tiau1	通	臺灣客語辭典	
 凋	diau1	tiau1	通	臺灣客語辭典	
 鳥	diau1	tiau1	通	臺灣客語辭典	
-鳥	diau1c	tiau1c	通	臺灣客語辭典	小稱變調讀
+鳥	diau01	tiau01	通	臺灣客語辭典	小稱變調讀
 貂	diau1	tiau1	通	臺灣客語辭典	
 碉	diau1	tiau1	通	臺灣客語辭典	
 雕	diau1	tiau1	通	臺灣客語辭典	
@@ -771,7 +771,7 @@ char	hpp	ipa	form	source	note
 茄	kiau2	kʰiau2	通	臺灣客語辭典	
 傢	ga1	ka1	通	臺灣客語辭典	
 嘉	ga1	ka1	通	臺灣客語辭典	
-嘎	ga1c	ka1c	通	臺灣客語辭典	
+嘎	ga01	ka01	通	臺灣客語辭典	
 假	ga3	ka3	通	臺灣客語辭典	
 嘎	ga5	ka5	通	臺灣客語辭典	
 橄	ga1	ka1	通	臺灣客語辭典	
@@ -792,7 +792,7 @@ char	hpp	ipa	form	source	note
 膈	gag7	kak7	通	臺灣客語辭典	
 甘	gam1	kam1	通	臺灣客語辭典	
 柑	gam1	kam1	通	臺灣客語辭典	
-柑	gam1c	kam1c	通	臺灣客語辭典	小稱變調讀
+柑	gam01	kam01	通	臺灣客語辭典	小稱變調讀
 疳	gam1	kam1	通	臺灣客語辭典	
 監	gam1	kam1	通	臺灣客語辭典	
 尷	gam1	kam1	通	臺灣客語辭典	
@@ -816,7 +816,7 @@ char	hpp	ipa	form	source	note
 膏	go1	ko1	通	臺灣客語辭典	
 膠	gau1	kau1	通	臺灣客語辭典	
 糕	go1	ko1	通	臺灣客語辭典	
-糕	go1c	ko1c	通	臺灣客語辭典	小稱變調讀
+糕	go01	ko01	通	臺灣客語辭典	小稱變調讀
 狡	gau3	kau3	通	臺灣客語辭典	
 校	gau3	kau3	通	臺灣客語辭典	
 絞	gau3	kau3	通	臺灣客語辭典	
@@ -923,7 +923,7 @@ char	hpp	ipa	form	source	note
 諫	gien5	kien5	通	臺灣客語辭典	
 溝	gieu1	kieu1	通	臺灣客語辭典	
 鉤	gieu1	kieu1	通	臺灣客語辭典	
-鉤	gieu1c	kieu1c	通	臺灣客語辭典	小稱變調讀
+鉤	gieu01	kieu01	通	臺灣客語辭典	小稱變調讀
 構	gieu1	kieu1	通	臺灣客語辭典	
 嬌	giau1	kiau1	通	臺灣客語辭典	
 狗	gieu3	kieu3	通	臺灣客語辭典	
@@ -1033,7 +1033,7 @@ char	hpp	ipa	form	source	note
 雇	gu5	ku5	通	臺灣客語辭典	
 錮	gu5	ku5	通	臺灣客語辭典	
 瓜	gua1	kua1	通	臺灣客語辭典	
-瓜	gua1c	kua1c	通	臺灣客語辭典	小稱變調讀
+瓜	gua01	kua01	通	臺灣客語辭典	小稱變調讀
 呱	gua1	kua1	通	臺灣客語辭典	
 寡	gua3	kua3	通	臺灣客語辭典	
 卦	gua5	kua5	通	臺灣客語辭典	
@@ -1057,7 +1057,7 @@ char	hpp	ipa	form	source	note
 規	gui1	kui1	通	臺灣客語辭典	
 閨	gui1	kui1	通	臺灣客語辭典	
 龜	gui1	kui1	通	臺灣客語辭典	
-龜	gui1c	kui1c	通	臺灣客語辭典	小稱變調讀
+龜	gui01	kui01	通	臺灣客語辭典	小稱變調讀
 軌	gui3	kui3	通	臺灣客語辭典	
 傀	gui3	kui3	通	臺灣客語辭典	
 詭	gui3	kui3	通	臺灣客語辭典	
@@ -1070,7 +1070,7 @@ char	hpp	ipa	form	source	note
 攻	gung1	kuŋ1	通	臺灣客語辭典	
 汞	gung3	kuŋ3	通	臺灣客語辭典	
 貢	gung5	kuŋ5	通	臺灣客語辭典	
-吓	ha1c	ha1c	通	臺灣客語辭典	
+吓	ha01	ha01	通	臺灣客語辭典	
 哈	ha1	ha1	通	臺灣客語辭典	
 哈	ha2	ha2	通	臺灣客語辭典	
 蛤	ha2	ha2	通	臺灣客語辭典	
@@ -1112,7 +1112,7 @@ char	hpp	ipa	form	source	note
 蜆	han3	han3	通	臺灣客語辭典	
 莧	han5	han5	通	臺灣客語辭典	
 坑	kang1	kʰaŋ1	通	臺灣客語辭典	
-坑	kang1c	kʰaŋ1c	通	臺灣客語辭典	小稱變調讀
+坑	kang01	kʰaŋ01	通	臺灣客語辭典	小稱變調讀
 炕	hang1	haŋ1	通	臺灣客語辭典	
 行	hang2	haŋ2	通	臺灣客語辭典	
 桁	hang2	haŋ2	通	臺灣客語辭典	
@@ -1191,7 +1191,7 @@ char	hpp	ipa	form	source	note
 型	hin2	hin2	通	臺灣客語辭典	
 暈	hin2	hin2	通	臺灣客語辭典	特音
 靴	hio1	hio1	通	臺灣客語辭典	
-靴	hio1c	hio1c	通	臺灣客語辭典	小稱變調讀
+靴	hio01	hio01	通	臺灣客語辭典	小稱變調讀
 香	hiong1	hioŋ1	通	臺灣客語辭典	
 鄉	hiong1	hioŋ1	通	臺灣客語辭典	
 享	hiong3	hioŋ3	通	臺灣客語辭典	
@@ -1249,7 +1249,7 @@ char	hpp	ipa	form	source	note
 伊	rhi2	ʒi2	通	臺灣客語辭典	
 乳	rhi1	ʒi1	通	臺灣客語辭典	
 依	rhi1	ʒi1	通	臺灣客語辭典	
-咦	i1c	i1c	通	臺灣客語辭典	
+咦	i01	i01	通	臺灣客語辭典	
 禹	rhi2	ʒi2	通	臺灣客語辭典	
 與	rhi2	ʒi2	通	臺灣客語辭典	
 予	rhi2	ʒi2	通	臺灣客語辭典	
@@ -1357,7 +1357,7 @@ char	hpp	ipa	form	source	note
 縣	rhen5	ʒen5	通	臺灣客語辭典	
 要	rheu1	ʒeu1	通	臺灣客語辭典	
 腰	rheu1	ʒeu1	通	臺灣客語辭典	
-腰	rheu1c	ʒeu1c	通	臺灣客語辭典	小稱變調讀
+腰	rheu01	ʒeu01	通	臺灣客語辭典	小稱變調讀
 邀	rheu1	ʒeu1	通	臺灣客語辭典	
 搖	rheu2	ʒeu2	通	臺灣客語辭典	
 瑤	rheu2	ʒeu2	通	臺灣客語辭典	
@@ -1388,7 +1388,7 @@ char	hpp	ipa	form	source	note
 應	rhin5	ʒin5	通	臺灣客語辭典	
 唷	io1	io1	通	臺灣客語辭典	
 唷	io3	io3	通	臺灣客語辭典	
-唷	io1c	io1c	通	臺灣客語辭典	
+唷	io01	io01	通	臺灣客語辭典	
 浴	rhog8	ʒok8	通	臺灣客語辭典	
 若	ngia1	ŋia1	通	臺灣客語辭典	特音
 央	rhong1	ʒoŋ1	通	臺灣客語辭典	
@@ -1396,7 +1396,7 @@ char	hpp	ipa	form	source	note
 殃	rhong1	ʒoŋ1	通	臺灣客語辭典	
 氧	rhong1	ʒoŋ1	通	臺灣客語辭典	
 秧	rhong1	ʒoŋ1	通	臺灣客語辭典	
-秧	rhong1c	ʒoŋ1c	通	臺灣客語辭典	小稱變調讀
+秧	rhong01	ʒoŋ01	通	臺灣客語辭典	小稱變調讀
 養	rhong1	ʒoŋ1	通	臺灣客語辭典	
 鴦	rhong1	ʒoŋ1	通	臺灣客語辭典	
 羊	rhong2	ʒoŋ2	通	臺灣客語辭典	
@@ -1482,9 +1482,9 @@ char	hpp	ipa	form	source	note
 跡	ziag7	tsiak7	通	臺灣客語辭典	
 尖	ziam1	tsiam1	通	臺灣客語辭典	
 占	ziam5	tsiam5	通	臺灣客語辭典	特音
-縈	rhang1c	ʒaŋ1c	通	臺灣客語辭典	特音
+縈	rhang01	ʒaŋ01	通	臺灣客語辭典	特音
 菁	ciang1	tsʰiaŋ1	通	臺灣客語辭典	
-菁	ciang1c	tsʰiaŋ1c	通	臺灣客語辭典	小稱變調讀
+菁	ciang01	tsʰiaŋ01	通	臺灣客語辭典	小稱變調讀
 腈	ziang1	tsiaŋ1	通	臺灣客語辭典	
 井	ziang3	tsiaŋ3	通	臺灣客語辭典	
 汫	ziang5	tsiaŋ5	通	臺灣客語辭典	
@@ -1601,7 +1601,7 @@ char	hpp	ipa	form	source	note
 腱	kien5	kʰien5	通	臺灣客語辭典	
 鍵	kien5	kʰien5	通	臺灣客語辭典	
 藠	kiau1	kʰiau1	通	臺灣客語辭典	
-藠	kiau1c	kʰiau1c	通	臺灣客語辭典	小稱變調讀
+藠	kiau01	kʰiau01	通	臺灣客語辭典	小稱變調讀
 橋	kiau2	kʰiau2	通	臺灣客語辭典	
 叩	kieu5	kʰieu5	通	臺灣客語辭典	
 扣	kieu5	kʰieu5	通	臺灣客語辭典	
@@ -1782,9 +1782,9 @@ char	hpp	ipa	form	source	note
 殮	liam5	liam5	通	臺灣客語辭典	
 斂	liam5	liam5	通	臺灣客語辭典	
 領	liang1	liaŋ1	通	臺灣客語辭典	
-領	liang1c	liaŋ1c	通	臺灣客語辭典	小稱變調讀
+領	liang01	liaŋ01	通	臺灣客語辭典	小稱變調讀
 嶺	liang1	liaŋ1	通	臺灣客語辭典	
-鈴	liang1c	liaŋ1c	通	臺灣客語辭典	小稱變調讀
+鈴	liang01	liaŋ01	通	臺灣客語辭典	小稱變調讀
 令	liang5	liaŋ5	通	臺灣客語辭典	
 鐐	liau2	liau2	通	臺灣客語辭典	
 了	liau3	liau3	通	臺灣客語辭典	
@@ -1846,7 +1846,7 @@ char	hpp	ipa	form	source	note
 量	liong5	lioŋ5	通	臺灣客語辭典	
 諒	liong5	lioŋ5	通	臺灣客語辭典	
 柳	liu1	liu1	通	臺灣客語辭典	
-柳	liu1c	liu1c	通	臺灣客語辭典	小稱變調讀
+柳	liu01	liu01	通	臺灣客語辭典	小稱變調讀
 琉	liu2	liu2	通	臺灣客語辭典	
 留	liu2	liu2	通	臺灣客語辭典	
 硫	liu2	liu2	通	臺灣客語辭典	
@@ -2083,7 +2083,7 @@ char	hpp	ipa	form	source	note
 穆	mug8	muk8	通	臺灣客語辭典	
 門	mun2	mun2	通	臺灣客語辭典	
 蚊	mun1	mun1	通	臺灣客語辭典	
-蚊	mun1c	mun1c	通	臺灣客語辭典	小稱變調讀
+蚊	mun01	mun01	通	臺灣客語辭典	小稱變調讀
 燜	mun1	mun1	通	臺灣客語辭典	
 問	mun5	mun5	通	臺灣客語辭典	
 問	mun55	mun55	通	臺灣客語辭典	
@@ -2094,7 +2094,7 @@ char	hpp	ipa	form	source	note
 嗯	n3	n̩3	通	臺灣客語辭典	
 嗯	m3	m̩3	通	臺灣客語辭典	
 你	hn2	hn̩2	通	臺灣客語辭典	
-嗯	m1c	m̩1c	通	臺灣客語辭典	
+嗯	m01	m̩01	通	臺灣客語辭典	
 拿	na1	na1	通	臺灣客語辭典	
 林	na2	na2	通	臺灣客語辭典	
 那	ne5	ne5	通	臺灣客語辭典	
@@ -2144,7 +2144,7 @@ char	hpp	ipa	form	source	note
 瓦	nga3	ŋa3	通	臺灣客語辭典	
 雅	nga3	ŋa3	通	臺灣客語辭典	
 兒	nga5	ŋa5	通	臺灣客語辭典	
-兒	nga1c	ŋa1c	通	臺灣客語辭典	
+兒	nga01	ŋa01	通	臺灣客語辭典	
 孲	o2	o2	通	臺灣客語辭典	
 𤘅	nga5	ŋa5	通	臺灣客語辭典	
 磕	ngab8	ŋap8	通	臺灣客語辭典	
@@ -2289,7 +2289,7 @@ char	hpp	ipa	form	source	note
 弄	nung5	nuŋ5	通	臺灣客語辭典	
 阿	o1	o1	通	臺灣客語辭典	
 哦	o1	o1	通	臺灣客語辭典	
-哦	o1c	o1c	通	臺灣客語辭典	小稱變調讀
+哦	o01	o01	通	臺灣客語辭典	小稱變調讀
 屙	o1	o1	通	臺灣客語辭典	
 噢	o1	o1	通	臺灣客語辭典	
 哦	o3	o3	通	臺灣客語辭典	
@@ -2301,7 +2301,7 @@ char	hpp	ipa	form	source	note
 哀	oi1	oi1	通	臺灣客語辭典	
 噯	oi1	oi1	通	臺灣客語辭典	
 噯	oi5	oi5	通	臺灣客語辭典	
-噯	oi1c	oi1c	通	臺灣客語辭典	
+噯	oi01	oi01	通	臺灣客語辭典	
 安	on1	on1	通	臺灣客語辭典	
 鞍	on1	on1	通	臺灣客語辭典	
 按	on5	on5	通	臺灣客語辭典	
@@ -2458,7 +2458,7 @@ char	hpp	ipa	form	source	note
 普	pu1	pʰu1	通	臺灣客語辭典	
 舖	pu1	pʰu1	通	臺灣客語辭典	
 簿	pu1	pʰu1	通	臺灣客語辭典	
-簿	pu1c	pʰu1c	通	臺灣客語辭典	小稱變調讀
+簿	pu01	pʰu01	通	臺灣客語辭典	小稱變調讀
 芙	pu2	pʰu2	通	臺灣客語辭典	
 釜	pu2	pʰu2	通	臺灣客語辭典	
 烳	pu2	pʰu2	通	臺灣客語辭典	
@@ -2496,7 +2496,7 @@ char	hpp	ipa	form	source	note
 噴	pun5	pʰun5	通	臺灣客語辭典	
 楓	pung1	pʰuŋ1	通	臺灣客語辭典	
 蜂	pung1	pʰuŋ1	通	臺灣客語辭典	
-蜂	pung1c	pʰuŋ1c	通	臺灣客語辭典	小稱變調讀
+蜂	pung01	pʰuŋ01	通	臺灣客語辭典	小稱變調讀
 鋒	pung1	pʰuŋ1	通	臺灣客語辭典	
 蓬	pung2	pʰuŋ2	通	臺灣客語辭典	
 篷	pung2	pʰuŋ2	通	臺灣客語辭典	
@@ -2592,7 +2592,7 @@ char	hpp	ipa	form	source	note
 松	ciung2	tsʰiuŋ2	通	臺灣客語辭典	
 從	ciung2	tsʰiuŋ2	通	臺灣客語辭典	
 沙	sa1	sa1	通	臺灣客語辭典	
-沙	sa1c	sa1c	通	臺灣客語辭典	小稱變調讀
+沙	sa01	sa01	通	臺灣客語辭典	小稱變調讀
 挱	sa1	sa1	通	臺灣客語辭典	
 社	sha1	ʃa1	通	臺灣客語辭典	
 砂	sa1	sa1	通	臺灣客語辭典	
@@ -2670,11 +2670,11 @@ char	hpp	ipa	form	source	note
 塞	sed7	set7	通	臺灣客語辭典	
 蝨	sed7	set7	通	臺灣客語辭典	
 參	sem1	sem1	通	臺灣客語辭典	
-參	sem1c	sem1c	通	臺灣客語辭典	小稱變調讀
+參	sem01	sem01	通	臺灣客語辭典	小稱變調讀
 森	sem1	sem1	通	臺灣客語辭典	
 生	sen1	sen1	通	臺灣客語辭典	
 星	sen1	sen1	通	臺灣客語辭典	
-星	sen1c	sen1c	通	臺灣客語辭典	小稱變調讀
+星	sen01	sen01	通	臺灣客語辭典	小稱變調讀
 牲	sen1	sen1	通	臺灣客語辭典	
 牲	sang1	saŋ1	通	臺灣客語辭典	
 笙	sen1	sen1	通	臺灣客語辭典	
@@ -2711,14 +2711,14 @@ char	hpp	ipa	form	source	note
 屍	shi1	ʃi1	通	臺灣客語辭典	
 思	sii1	sɿ1	通	臺灣客語辭典	
 梳	sii1	sɿ1	通	臺灣客語辭典	
-梳	sii1c	sɿ1c	通	臺灣客語辭典	小稱變調讀
+梳	sii01	sɿ01	通	臺灣客語辭典	小稱變調讀
 師	sii1	sɿ1	通	臺灣客語辭典	
-師	sii1c	sɿ1c	通	臺灣客語辭典	小稱變調讀
+師	sii01	sɿ01	通	臺灣客語辭典	小稱變調讀
 斯	sii1	sɿ1	通	臺灣客語辭典	
 絲	se1	se1	通	臺灣客語辭典	
 詩	shi1	ʃi1	通	臺灣客語辭典	
 獅	sii1	sɿ1	通	臺灣客語辭典	
-獅	sii1c	sɿ1c	通	臺灣客語辭典	小稱變調讀
+獅	sii01	sɿ01	通	臺灣客語辭典	小稱變調讀
 時	shi2	ʃi2	通	臺灣客語辭典	
 士	sii5	sɿ5	通	臺灣客語辭典	
 史	sii3	sɿ3	通	臺灣客語辭典	
@@ -2784,7 +2784,7 @@ char	hpp	ipa	form	source	note
 挲	so1	so1	通	臺灣客語辭典	
 疏	so1	so1	通	臺灣客語辭典	
 梭	so1	so1	通	臺灣客語辭典	
-梭	so1c	so1c	通	臺灣客語辭典	小稱變調讀
+梭	so01	so01	通	臺灣客語辭典	小稱變調讀
 蓑	so1	so1	通	臺灣客語辭典	
 疏	so2	so2	通	臺灣客語辭典	
 所	so3	so3	通	臺灣客語辭典	
@@ -2878,7 +2878,7 @@ char	hpp	ipa	form	source	note
 隧	sui5	sui5	通	臺灣客語辭典	
 穗	sui5	sui5	通	臺灣客語辭典	
 孫	sun1	sun1	通	臺灣客語辭典	
-孫	sun1c	sun1c	通	臺灣客語辭典	小稱變調讀
+孫	sun01	sun01	通	臺灣客語辭典	小稱變調讀
 旬	sun2	sun2	通	臺灣客語辭典	
 巡	sun2	sun2	通	臺灣客語辭典	
 純	shun2	ʃun2	通	臺灣客語辭典	
@@ -3004,7 +3004,7 @@ char	hpp	ipa	form	source	note
 艇	tin2	tʰin2	通	臺灣客語辭典	
 定	tin5	tʰin5	通	臺灣客語辭典	
 拖	to1	tʰo1	通	臺灣客語辭典	
-拖	to1c	tʰo1c	通	臺灣客語辭典	小稱變調讀
+拖	to01	tʰo01	通	臺灣客語辭典	小稱變調讀
 滔	to1	tʰo1	通	臺灣客語辭典	
 導	to1	tʰo1	通	臺灣客語辭典	
 妥	to5	tʰo5	通	臺灣客語辭典	
@@ -3033,7 +3033,7 @@ char	hpp	ipa	form	source	note
 胎	toi1	tʰoi1	通	臺灣客語辭典	
 推	toi1	tʰoi1	通	臺灣客語辭典	
 梯	toi1	tʰoi1	通	臺灣客語辭典	
-梯	toi1c	tʰoi1c	通	臺灣客語辭典	小稱變調讀
+梯	toi01	tʰoi01	通	臺灣客語辭典	小稱變調讀
 抬	toi2	tʰoi2	通	臺灣客語辭典	
 苔	toi2	tʰoi2	通	臺灣客語辭典	
 臺	toi2	tʰoi2	通	臺灣客語辭典	
@@ -3259,7 +3259,7 @@ char	hpp	ipa	form	source	note
 廂	siong1	sioŋ1	通	臺灣客語辭典	
 傷	siong1	sioŋ1	通	臺灣客語辭典	
 箱	siong1	sioŋ1	通	臺灣客語辭典	
-箱	siong1c	sioŋ1c	通	臺灣客語辭典	小稱變調讀
+箱	siong01	sioŋ01	通	臺灣客語辭典	小稱變調讀
 襄	siong1	sioŋ1	通	臺灣客語辭典	
 祥	siong2	sioŋ2	通	臺灣客語辭典	
 詳	siong2	sioŋ2	通	臺灣客語辭典	
@@ -3285,7 +3285,7 @@ char	hpp	ipa	form	source	note
 匝	za1	tsa1	通	臺灣客語辭典	特音
 渣	za1	tsa1	通	臺灣客語辭典	
 遮	zha1	tʃa1	通	臺灣客語辭典	
-遮	zha1c	tʃa1c	通	臺灣客語辭典	小稱變調讀
+遮	zha01	tʃa01	通	臺灣客語辭典	小稱變調讀
 炸	za5	tsa5	通	臺灣客語辭典	
 詐	za5	tsa5	通	臺灣客語辭典	
 榨	za5	tsa5	通	臺灣客語辭典	
@@ -3442,7 +3442,7 @@ char	hpp	ipa	form	source	note
 嘴	zhoi5	tʃoi5	通	臺灣客語辭典	
 專	zhon1	tʃon1	通	臺灣客語辭典	
 磚	zhon1	tʃon1	通	臺灣客語辭典	
-磚	zhon1c	tʃon1c	通	臺灣客語辭典	小稱變調讀
+磚	zhon01	tʃon01	通	臺灣客語辭典	小稱變調讀
 轉	zhon3	tʃon3	通	臺灣客語辭典	
 轉	zhon5	tʃon5	通	臺灣客語辭典	
 妝	zong1	tsoŋ1	通	臺灣客語辭典	
@@ -3471,7 +3471,7 @@ char	hpp	ipa	form	source	note
 周	zhiu1	tʃiu1	通	臺灣客語辭典	
 洲	ziu1	tsiu1	通	臺灣客語辭典	
 珠	zhu1	tʃu1	通	臺灣客語辭典	
-珠	zhu1c	tʃu1c	通	臺灣客語辭典	小稱變調讀
+珠	zhu01	tʃu01	通	臺灣客語辭典	小稱變調讀
 株	zhu1	tʃu1	通	臺灣客語辭典	
 茱	zhu1	tʃu1	通	臺灣客語辭典	
 租	zu1	tsu1	通	臺灣客語辭典	
@@ -3481,7 +3481,7 @@ char	hpp	ipa	form	source	note
 誅	zhu1	tʃu1	通	臺灣客語辭典	
 諸	zhu1	tʃu1	通	臺灣客語辭典	
 豬	zhu1	tʃu1	通	臺灣客語辭典	
-豬	zhu1c	tʃu1c	通	臺灣客語辭典	小稱變調讀
+豬	zhu01	tʃu01	通	臺灣客語辭典	小稱變調讀
 主	zhu3	tʃu3	通	臺灣客語辭典	
 阻	zu3	tsu3	通	臺灣客語辭典	
 祖	zu3	tsu3	通	臺灣客語辭典	
@@ -3791,7 +3791,7 @@ char	hpp	ipa	form	source	note
 譴	kien3	kʰien3	通	臺灣客語辭典	
 抋	sim5	sim5	通	臺灣客語辭典	
 揈	fen1	fen1	通	臺灣客語辭典	
-揈	fen1c	fen1c	通	臺灣客語辭典	小稱變調讀
+揈	fen01	fen01	通	臺灣客語辭典	小稱變調讀
 嗀	og8	ok8	通	臺灣客語辭典	
 廿	kiam5	kʰiam5	通	臺灣客語辭典	特音
 廿	ngiam5	ŋiam5	通	臺灣客語辭典	又讀
@@ -3801,15 +3801,15 @@ char	hpp	ipa	form	source	note
 朳	bad8	pat8	通	臺灣客語辭典	
 缶	fui2	fui2	通	臺灣客語辭典	
 屄	be1	pe1	通	臺灣客語辭典	
-屄	be1c	pe1c	通	臺灣客語辭典	小稱變調讀
+屄	be01	pe01	通	臺灣客語辭典	小稱變調讀
 篴	ted8	tʰet8	通	臺灣客語辭典	
 蛢	pin1	pʰin1	通	臺灣客語辭典	
-蛢	pin1c	pʰin1c	通	臺灣客語辭典	小稱變調讀
+蛢	pin01	pʰin01	通	臺灣客語辭典	小稱變調讀
 稗	pe5	pʰe5	通	臺灣客語辭典	
 裌	gab7	kap7	通	臺灣客語辭典	
 猴	heu2	heu2	通	臺灣客語辭典	
 邊	bien1	pien1	通	臺灣客語辭典	
-邊	bien1c	pien1c	通	臺灣客語辭典	小稱變調讀
+邊	bien01	pien01	通	臺灣客語辭典	小稱變調讀
 啐	zud8	tsut8	通	臺灣客語辭典	
 笱	ho2	ho2	通	臺灣客語辭典	特音
 掇	dod7	tot7	通	臺灣客語辭典	
@@ -3830,7 +3830,7 @@ char	hpp	ipa	form	source	note
 罶	liu3	liu3	通	臺灣客語辭典	
 飄	piau1	pʰiau1	通	臺灣客語辭典	
 秮	dai1	tai1	通	臺灣客語辭典	
-秮	dai1c	tai1c	通	臺灣客語辭典	小稱變調讀
-疔	den1c	ten1c	通	臺灣客語辭典	
+秮	dai01	tai01	通	臺灣客語辭典	小稱變調讀
+疔	den01	ten01	通	臺灣客語辭典	
 鯰	ngiam2	ŋiam2	通	臺灣客語辭典	
 點	diam3	tiam3	通	臺灣客語辭典	
