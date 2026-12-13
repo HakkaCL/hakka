@@ -249,7 +249,7 @@ fn format_hpp_diacritic(syl: &Syllable, dialect_slug: &str) -> String {
     let profile = get_phon_profile(dialect_slug);
     let diacritics = profile.hpp_diacritics.unwrap_or(DEFAULT_HPP_DIACRITICS);
     let lookup_tone = match syl.tone.split_once('*') {
-        Some((base_t, target_t)) if !target_t.is_empty() => target_t,
+        Some((_, target_t)) if !target_t.is_empty() => target_t,
         Some((base_t, _)) => base_t,
         None => syl.tone.as_str(),
     };
@@ -293,7 +293,7 @@ pub fn format_syllable(syl: &Syllable, scheme: &str, dialect: &str) -> Result<St
                 syl.tone_value.clone()
             } else if !syl.tone.is_empty() {
                 let lookup_tone = match syl.tone.split_once('*') {
-                    Some((base_t, target_t)) if !target_t.is_empty() => target_t,
+                    Some((_, target_t)) if !target_t.is_empty() => target_t,
                     Some((base_t, _)) => base_t,
                     None => syl.tone.as_str(),
                 };
