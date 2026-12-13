@@ -811,7 +811,9 @@ fn taiwan_dabu_01_sandhi_and_chao_fallback_behavior() {
     assert_eq!(syl.tone, "01");
     assert_eq!(syl.tone_value, "35");
     assert_eq!(syl.hpp(), "liu01");
-    assert!(validate_syllable("liu01", "hpp", Some("tw-dabu")).warnings.is_empty());
+    assert!(validate_syllable("liu01", "hpp", Some("tw-dabu"))
+        .warnings
+        .is_empty());
     let diac = convert("liu01 shu5", "hpp", "hpp_diacritic", "tw-dabu").unwrap();
     assert_eq!(diac, "liuˊ shuˋ");
     let roundtrip = convert("liuˊ shuˋ", "hpp_diacritic", "hpp", "tw-dabu").unwrap();
@@ -826,7 +828,9 @@ fn taiwan_dabu_01_sandhi_and_chao_fallback_behavior() {
     assert_eq!(mx_sandhi.tone_value, "44");
     assert_eq!(mx_sandhi.reading_mark, "");
     assert_eq!(mx_sandhi.hpp(), "sa1*");
-    assert!(validate_syllable("sa1*", "hpp", Some("meixian")).warnings.is_empty());
+    assert!(validate_syllable("sa1*", "hpp", Some("meixian"))
+        .warnings
+        .is_empty());
     let mx_ipa = convert("sa1* zii3", "hpp", "ipa", "meixian").unwrap();
     assert_eq!(mx_ipa, "sa1* tsɿ3");
     let mx_back = convert("sa1* tsɿ3", "ipa", "hpp", "meixian").unwrap();
@@ -836,7 +840,9 @@ fn taiwan_dabu_01_sandhi_and_chao_fallback_behavior() {
     assert_eq!(sx_sandhi.tone, "1*2");
     assert_eq!(sx_sandhi.tone_value, "11");
     assert_eq!(sx_sandhi.hpp(), "san1*2");
-    assert!(validate_syllable("san1*2", "hpp", Some("tw-sixian")).warnings.is_empty());
+    assert!(validate_syllable("san1*2", "hpp", Some("tw-sixian"))
+        .warnings
+        .is_empty());
     let sx_val = convert("san1*2 go1", "hpp", "ipa_value", "tw-sixian").unwrap();
     assert_eq!(sx_val, "san¹¹ ko²⁴");
     let sx_diac = convert("san1*2 go1", "hpp", "hpp_diacritic", "tw-sixian").unwrap();
