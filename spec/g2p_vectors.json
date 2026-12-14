@@ -1,0 +1,1705 @@
+{
+  "schema_version": "1.0",
+  "module": "pyhakka.g2p",
+  "pyhakka_version": "0.3.0",
+  "description": "Curated cross-dialect G2P vectors. Every case is replayed exactly against pyhakka.g2p; citation fields never contain predicted MC readings.",
+  "provenance_values": [
+    "attested_word",
+    "attested_char",
+    "custom",
+    "mc_predicted",
+    "oov",
+    "non_han"
+  ],
+  "cases": [
+    {
+      "id": "huiyang_probe_01_copula",
+      "dialect": "huiyang",
+      "text": "𠊎係客家人",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "ngai2 he5 hag7 ga1 ngin2",
+        "surface_pron": "ngai2 he5 hag7 ga1 ngin2",
+        "hpp": "ngai2 he5 hag7 ga1 ngin2",
+        "surface_hpp": "ngai2 he5 hag7 ga1 ngin2",
+        "ipa": "ŋai2 he5 hak7 ka1 ŋin2",
+        "surface_ipa": "ŋai2 he5 hak7 ka1 ŋin2",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "𠊎",
+            "pron": "ngai2",
+            "hpp": "ngai2",
+            "ipa": "ŋai2",
+            "surface_pron": "ngai2",
+            "surface_hpp": "ngai2",
+            "surface_ipa": "ŋai2",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "ngai2"
+            ]
+          },
+          {
+            "text": "係",
+            "pron": "he5",
+            "hpp": "he5",
+            "ipa": "he5",
+            "surface_pron": "he5",
+            "surface_hpp": "he5",
+            "surface_ipa": "he5",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "he5"
+            ]
+          },
+          {
+            "text": "客",
+            "pron": "hag7",
+            "hpp": "hag7",
+            "ipa": "hak7",
+            "surface_pron": "hag7",
+            "surface_hpp": "hag7",
+            "surface_ipa": "hak7",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "hag7"
+            ]
+          },
+          {
+            "text": "家",
+            "pron": "ga1",
+            "hpp": "ga1",
+            "ipa": "ka1",
+            "surface_pron": "ga1",
+            "surface_hpp": "ga1",
+            "surface_ipa": "ka1",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "ga1"
+            ]
+          },
+          {
+            "text": "人",
+            "pron": "ngin2",
+            "hpp": "ngin2",
+            "ipa": "ŋin2",
+            "surface_pron": "ngin2",
+            "surface_hpp": "ngin2",
+            "surface_ipa": "ŋin2",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "ngin2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "huiyang_word_fameng",
+      "dialect": "huiyang",
+      "text": "發夢",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "bod7 mung5",
+        "surface_pron": "bod7 mung5",
+        "hpp": "bod7 mung5",
+        "surface_hpp": "bod7 mung5",
+        "ipa": "pot7 muŋ5",
+        "surface_ipa": "pot7 muŋ5",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "發夢",
+            "pron": "bod7 mung5",
+            "hpp": "bod7 mung5",
+            "ipa": "pot7 muŋ5",
+            "surface_pron": "bod7 mung5",
+            "surface_hpp": "bod7 mung5",
+            "surface_ipa": "pot7 muŋ5",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "發夢",
+            "candidates": [
+              "bod7 mung5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "huiyang_word_fashao",
+      "dialect": "huiyang",
+      "text": "發燒",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "fad7 sau1",
+        "surface_pron": "fad7 sau1",
+        "hpp": "fad7 sau1",
+        "surface_hpp": "fad7 sau1",
+        "ipa": "fat7 sau1",
+        "surface_ipa": "fat7 sau1",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "發燒",
+            "pron": "fad7 sau1",
+            "hpp": "fad7 sau1",
+            "ipa": "fat7 sau1",
+            "surface_pron": "fad7 sau1",
+            "surface_hpp": "fad7 sau1",
+            "surface_ipa": "fat7 sau1",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "發燒",
+            "candidates": [
+              "fad7 sau1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "huiyang_word_fenshu",
+      "dialect": "huiyang",
+      "text": "分數",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "fun5 su5",
+        "surface_pron": "fun5 su5",
+        "hpp": "fun5 su5",
+        "surface_hpp": "fun5 su5",
+        "ipa": "fun5 su5",
+        "surface_ipa": "fun5 su5",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "分數",
+            "pron": "fun5 su5",
+            "hpp": "fun5 su5",
+            "ipa": "fun5 su5",
+            "surface_pron": "fun5 su5",
+            "surface_hpp": "fun5 su5",
+            "surface_ipa": "fun5 su5",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "分數",
+            "candidates": [
+              "fun5 su5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "huiyang_word_fenbian",
+      "dialect": "huiyang",
+      "text": "分辨",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "fun1 pien5",
+        "surface_pron": "fun1 pien5",
+        "hpp": "fun1 pien5",
+        "surface_hpp": "fun1 pien5",
+        "ipa": "fun1 pʰien5",
+        "surface_ipa": "fun1 pʰien5",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "分辨",
+            "pron": "fun1 pien5",
+            "hpp": "fun1 pien5",
+            "ipa": "fun1 pʰien5",
+            "surface_pron": "fun1 pien5",
+            "surface_hpp": "fun1 pien5",
+            "surface_ipa": "fun1 pʰien5",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "分辨",
+            "candidates": [
+              "fun1 pien5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "huiyang_standalone_fa",
+      "dialect": "huiyang",
+      "text": "發",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "fad7",
+        "surface_pron": "fad7",
+        "hpp": "fad7",
+        "surface_hpp": "fad7",
+        "ipa": "fat7",
+        "surface_ipa": "fat7",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "發",
+            "pron": "fad7",
+            "hpp": "fad7",
+            "ipa": "fat7",
+            "surface_pron": "fad7",
+            "surface_hpp": "fad7",
+            "surface_ipa": "fat7",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "fad7",
+              "bod7"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "huiyang_standalone_fen",
+      "dialect": "huiyang",
+      "text": "分",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "fun1",
+        "surface_pron": "fun1",
+        "hpp": "fun1",
+        "surface_hpp": "fun1",
+        "ipa": "fun1",
+        "surface_ipa": "fun1",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "分",
+            "pron": "fun1",
+            "hpp": "fun1",
+            "ipa": "fun1",
+            "surface_pron": "fun1",
+            "surface_hpp": "fun1",
+            "surface_ipa": "fun1",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "fun1",
+              "fun5",
+              "bin1",
+              "bun1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "huiyang_mixed_ascii",
+      "dialect": "huiyang",
+      "text": "Hello 客家話 123！",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "hag7 ga1 va5",
+        "surface_pron": "hag7 ga1 va5",
+        "hpp": "hag7 ga1 va5",
+        "surface_hpp": "hag7 ga1 va5",
+        "ipa": "hak7 ka1 va5",
+        "surface_ipa": "hak7 ka1 va5",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "Hello ",
+            "pron": "",
+            "hpp": "",
+            "ipa": "",
+            "surface_pron": "",
+            "surface_hpp": "",
+            "surface_ipa": "",
+            "provenance": "non_han",
+            "is_han": false,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": []
+          },
+          {
+            "text": "客家話",
+            "pron": "hag7 ga1 va5",
+            "hpp": "hag7 ga1 va5",
+            "ipa": "hak7 ka1 va5",
+            "surface_pron": "hag7 ga1 va5",
+            "surface_hpp": "hag7 ga1 va5",
+            "surface_ipa": "hak7 ka1 va5",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "客家話",
+            "candidates": [
+              "hag7 ga1 va5"
+            ]
+          },
+          {
+            "text": " 123！",
+            "pron": "",
+            "hpp": "",
+            "ipa": "",
+            "surface_pron": "",
+            "surface_hpp": "",
+            "surface_ipa": "",
+            "provenance": "non_han",
+            "is_han": false,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "huiyang_ipa_scheme",
+      "dialect": "huiyang",
+      "text": "日頭月光",
+      "scheme": "ipa",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "ipa",
+        "pron": "ŋit7 tʰeu2 ŋiet8 koŋ1",
+        "surface_pron": "ŋit7 tʰeu2 ŋiet8 koŋ1",
+        "hpp": "ngid7 teu2 ngied8 gong1",
+        "surface_hpp": "ngid7 teu2 ngied8 gong1",
+        "ipa": "ŋit7 tʰeu2 ŋiet8 koŋ1",
+        "surface_ipa": "ŋit7 tʰeu2 ŋiet8 koŋ1",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "日頭",
+            "pron": "ŋit7 tʰeu2",
+            "hpp": "ngid7 teu2",
+            "ipa": "ŋit7 tʰeu2",
+            "surface_pron": "ŋit7 tʰeu2",
+            "surface_hpp": "ngid7 teu2",
+            "surface_ipa": "ŋit7 tʰeu2",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "日頭",
+            "candidates": [
+              "ŋit7 tʰeu2"
+            ]
+          },
+          {
+            "text": "月光",
+            "pron": "ŋiet8 koŋ1",
+            "hpp": "ngied8 gong1",
+            "ipa": "ŋiet8 koŋ1",
+            "surface_pron": "ŋiet8 koŋ1",
+            "surface_hpp": "ngied8 gong1",
+            "surface_ipa": "ŋiet8 koŋ1",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "月光",
+            "candidates": [
+              "ŋiet8 koŋ1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "huiyang_ipa_value_scheme",
+      "dialect": "huiyang",
+      "text": "日頭月光",
+      "scheme": "ipa_value",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "ipa_value",
+        "pron": "ŋit¹ tʰeu¹¹ ŋiet⁵ koŋ⁴⁴",
+        "surface_pron": "ŋit¹ tʰeu¹¹ ŋiet⁵ koŋ⁴⁴",
+        "hpp": "ngid7 teu2 ngied8 gong1",
+        "surface_hpp": "ngid7 teu2 ngied8 gong1",
+        "ipa": "ŋit7 tʰeu2 ŋiet8 koŋ1",
+        "surface_ipa": "ŋit7 tʰeu2 ŋiet8 koŋ1",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "日頭",
+            "pron": "ŋit¹ tʰeu¹¹",
+            "hpp": "ngid7 teu2",
+            "ipa": "ŋit7 tʰeu2",
+            "surface_pron": "ŋit¹ tʰeu¹¹",
+            "surface_hpp": "ngid7 teu2",
+            "surface_ipa": "ŋit7 tʰeu2",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "日頭",
+            "candidates": [
+              "ŋit¹ tʰeu¹¹"
+            ]
+          },
+          {
+            "text": "月光",
+            "pron": "ŋiet⁵ koŋ⁴⁴",
+            "hpp": "ngied8 gong1",
+            "ipa": "ŋiet8 koŋ1",
+            "surface_pron": "ŋiet⁵ koŋ⁴⁴",
+            "surface_hpp": "ngied8 gong1",
+            "surface_ipa": "ŋiet8 koŋ1",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "月光",
+            "candidates": [
+              "ŋiet⁵ koŋ⁴⁴"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "meixian_word_moonlight",
+      "dialect": "meixian",
+      "text": "日頭月光",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "meixian",
+        "scheme": "hpp",
+        "pron": "ngid7 teu2 ngiad8 guong1",
+        "surface_pron": "ngid7 teu2 ngiad8 guong1",
+        "hpp": "ngid7 teu2 ngiad8 guong1",
+        "surface_hpp": "ngid7 teu2 ngiad8 guong1",
+        "ipa": "ŋit7 tʰɛu2 ŋiat8 kuɔŋ1",
+        "surface_ipa": "ŋit7 tʰɛu2 ŋiat8 kuɔŋ1",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "日頭",
+            "pron": "ngid7 teu2",
+            "hpp": "ngid7 teu2",
+            "ipa": "ŋit7 tʰɛu2",
+            "surface_pron": "ngid7 teu2",
+            "surface_hpp": "ngid7 teu2",
+            "surface_ipa": "ŋit7 tʰɛu2",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "日頭",
+            "candidates": [
+              "ngid7 teu2"
+            ]
+          },
+          {
+            "text": "月光",
+            "pron": "ngiad8 guong1",
+            "hpp": "ngiad8 guong1",
+            "ipa": "ŋiat8 kuɔŋ1",
+            "surface_pron": "ngiad8 guong1",
+            "surface_hpp": "ngiad8 guong1",
+            "surface_ipa": "ŋiat8 kuɔŋ1",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "月光",
+            "candidates": [
+              "ngiad8 guong1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "changting_word_moonlight",
+      "dialect": "changting",
+      "text": "日頭月光",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "changting",
+        "scheme": "hpp",
+        "pron": "ni2 teu2 ie6 goong1",
+        "surface_pron": "ni2 teu2 ie6 goong1",
+        "hpp": "ni2 teu2 ie6 goong1",
+        "surface_hpp": "ni2 teu2 ie6 goong1",
+        "ipa": "ni2 tʰəɯ2 ie6 kɔŋ1",
+        "surface_ipa": "ni2 tʰəɯ2 ie6 kɔŋ1",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "日",
+            "pron": "ni2",
+            "hpp": "ni2",
+            "ipa": "ni2",
+            "surface_pron": "ni2",
+            "surface_hpp": "ni2",
+            "surface_ipa": "ni2",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "ni2"
+            ]
+          },
+          {
+            "text": "頭",
+            "pron": "teu2",
+            "hpp": "teu2",
+            "ipa": "tʰəɯ2",
+            "surface_pron": "teu2",
+            "surface_hpp": "teu2",
+            "surface_ipa": "tʰəɯ2",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "teu2"
+            ]
+          },
+          {
+            "text": "月光",
+            "pron": "ie6 goong1",
+            "hpp": "ie6 goong1",
+            "ipa": "ie6 kɔŋ1",
+            "surface_pron": "ie6 goong1",
+            "surface_hpp": "ie6 goong1",
+            "surface_ipa": "ie6 kɔŋ1",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "月光",
+            "candidates": [
+              "ie6 goong1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "changting_sandhi_33",
+      "dialect": "changting",
+      "text": "你聽我講",
+      "scheme": "hpp",
+      "sandhi": true,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "changting",
+        "scheme": "hpp",
+        "pron": "ni1 teng1 ngo3 goong3",
+        "surface_pron": "ni1 teng1 ngo2 goong3",
+        "hpp": "ni1 teng1 ngo3 goong3",
+        "surface_hpp": "ni1 teng1 ngo2 goong3",
+        "ipa": "ni1 tʰeŋ1 ŋo3 kɔŋ3",
+        "surface_ipa": "ni1 tʰeŋ1 ŋo2 kɔŋ3",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": true,
+        "tokens": [
+          {
+            "text": "你",
+            "pron": "ni1",
+            "hpp": "ni1",
+            "ipa": "ni1",
+            "surface_pron": "ni1",
+            "surface_hpp": "ni1",
+            "surface_ipa": "ni1",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "ni1",
+              "ni3",
+              "ni5",
+              "ni6"
+            ]
+          },
+          {
+            "text": "聽",
+            "pron": "teng1",
+            "hpp": "teng1",
+            "ipa": "tʰeŋ1",
+            "surface_pron": "teng1",
+            "surface_hpp": "teng1",
+            "surface_ipa": "tʰeŋ1",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "teng1"
+            ]
+          },
+          {
+            "text": "我",
+            "pron": "ngo3",
+            "hpp": "ngo3",
+            "ipa": "ŋo3",
+            "surface_pron": "ngo2",
+            "surface_hpp": "ngo2",
+            "surface_ipa": "ŋo2",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": true,
+            "word": null,
+            "candidates": [
+              "ngo3"
+            ]
+          },
+          {
+            "text": "講",
+            "pron": "goong3",
+            "hpp": "goong3",
+            "ipa": "kɔŋ3",
+            "surface_pron": "goong3",
+            "surface_hpp": "goong3",
+            "surface_ipa": "kɔŋ3",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "goong3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "xingning_word_moonlight",
+      "dialect": "xingning",
+      "text": "日頭月光",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "xingning",
+        "scheme": "hpp",
+        "pron": "nid7 tio2 nied8 gong1",
+        "surface_pron": "nid7 tio2 nied8 gong1",
+        "hpp": "nid7 tio2 nied8 gong1",
+        "surface_hpp": "nid7 tio2 nied8 gong1",
+        "ipa": "nit7 tʰiɔ2 niet8 kɔŋ1",
+        "surface_ipa": "nit7 tʰiɔ2 niet8 kɔŋ1",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "日頭",
+            "pron": "nid7 tio2",
+            "hpp": "nid7 tio2",
+            "ipa": "nit7 tʰiɔ2",
+            "surface_pron": "nid7 tio2",
+            "surface_hpp": "nid7 tio2",
+            "surface_ipa": "nit7 tʰiɔ2",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "日頭",
+            "candidates": [
+              "nid7 tio2",
+              "nied7 tio2"
+            ]
+          },
+          {
+            "text": "月光",
+            "pron": "nied8 gong1",
+            "hpp": "nied8 gong1",
+            "ipa": "niet8 kɔŋ1",
+            "surface_pron": "nied8 gong1",
+            "surface_hpp": "nied8 gong1",
+            "surface_ipa": "niet8 kɔŋ1",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "月光",
+            "candidates": [
+              "nied8 gong1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wuhua_word_meal",
+      "dialect": "wuhua",
+      "text": "食飯",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "wuhua",
+        "scheme": "hpp",
+        "pron": "shid8 fan3",
+        "surface_pron": "shid8 fan3",
+        "hpp": "shid8 fan3",
+        "surface_hpp": "shid8 fan3",
+        "ipa": "ʃit8 fan3",
+        "surface_ipa": "ʃit8 fan3",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "食飯",
+            "pron": "shid8 fan3",
+            "hpp": "shid8 fan3",
+            "ipa": "ʃit8 fan3",
+            "surface_pron": "shid8 fan3",
+            "surface_hpp": "shid8 fan3",
+            "surface_ipa": "ʃit8 fan3",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "食飯",
+            "candidates": [
+              "shid8 fan3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wuhua_sandhi_li_assimilation",
+      "dialect": "wuhua",
+      "text": "白雪雪哩，𠊎去食飯",
+      "scheme": "hpp",
+      "sandhi": true,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": {
+        "白雪雪哩": "pag8 sied7 sied7 li3",
+        "𠊎": "ngai2"
+      },
+      "expect": {
+        "dialect": "wuhua",
+        "scheme": "hpp",
+        "pron": "pag8 sied7 sied7 li3 ngai2 ki5 shid8 fan3",
+        "surface_pron": "pag8 sied7 sied7 di1 ngai2 ki5 shid8 fan3",
+        "hpp": "pag8 sied7 sied7 li3 ngai2 ki5 shid8 fan3",
+        "surface_hpp": "pag8 sied7 sied7 di1 ngai2 ki5 shid8 fan3",
+        "ipa": "pʰak8 siet7 siet7 li3 ŋai2 kʰi5 ʃit8 fan3",
+        "surface_ipa": "pʰak8 siet7 siet7 ti1 ŋai2 kʰi5 ʃit8 fan3",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": true,
+        "tokens": [
+          {
+            "text": "白雪雪哩",
+            "pron": "pag8 sied7 sied7 li3",
+            "hpp": "pag8 sied7 sied7 li3",
+            "ipa": "pʰak8 siet7 siet7 li3",
+            "surface_pron": "pag8 sied7 sied7 di1",
+            "surface_hpp": "pag8 sied7 sied7 di1",
+            "surface_ipa": "pʰak8 siet7 siet7 ti1",
+            "provenance": "custom",
+            "is_han": true,
+            "sandhi_applied": true,
+            "word": "白雪雪哩",
+            "candidates": [
+              "pag8 sied7 sied7 li3"
+            ]
+          },
+          {
+            "text": "，",
+            "pron": "",
+            "hpp": "",
+            "ipa": "",
+            "surface_pron": "",
+            "surface_hpp": "",
+            "surface_ipa": "",
+            "provenance": "non_han",
+            "is_han": false,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": []
+          },
+          {
+            "text": "𠊎",
+            "pron": "ngai2",
+            "hpp": "ngai2",
+            "ipa": "ŋai2",
+            "surface_pron": "ngai2",
+            "surface_hpp": "ngai2",
+            "surface_ipa": "ŋai2",
+            "provenance": "custom",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "𠊎",
+            "candidates": [
+              "ngai2"
+            ]
+          },
+          {
+            "text": "去",
+            "pron": "ki5",
+            "hpp": "ki5",
+            "ipa": "kʰi5",
+            "surface_pron": "ki5",
+            "surface_hpp": "ki5",
+            "surface_ipa": "kʰi5",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "ki5",
+              "shi5"
+            ]
+          },
+          {
+            "text": "食飯",
+            "pron": "shid8 fan3",
+            "hpp": "shid8 fan3",
+            "ipa": "ʃit8 fan3",
+            "surface_pron": "shid8 fan3",
+            "surface_hpp": "shid8 fan3",
+            "surface_ipa": "ʃit8 fan3",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "食飯",
+            "candidates": [
+              "shid8 fan3"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dabu_baihou_word_moonlight",
+      "dialect": "dabu-baihou",
+      "text": "月光",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "dabu-baihou",
+        "scheme": "hpp",
+        "pron": "ngied8 guong1",
+        "surface_pron": "ngied8 guong1",
+        "hpp": "ngied8 guong1",
+        "surface_hpp": "ngied8 guong1",
+        "ipa": "ŋiet8 kuɔŋ1",
+        "surface_ipa": "ŋiet8 kuɔŋ1",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "月光",
+            "pron": "ngied8 guong1",
+            "hpp": "ngied8 guong1",
+            "ipa": "ŋiet8 kuɔŋ1",
+            "surface_pron": "ngied8 guong1",
+            "surface_hpp": "ngied8 guong1",
+            "surface_ipa": "ŋiet8 kuɔŋ1",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "月光",
+            "candidates": [
+              "ngied8 guong1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hongkong_word_moonlight",
+      "dialect": "hongkong-newterritories",
+      "text": "日頭月光",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "hongkong-newterritories",
+        "scheme": "hpp",
+        "pron": "ngid7 teu2 ngied8 gong1",
+        "surface_pron": "ngid7 teu2 ngied8 gong1",
+        "hpp": "ngid7 teu2 ngied8 gong1",
+        "surface_hpp": "ngid7 teu2 ngied8 gong1",
+        "ipa": "ŋit7 tʰeu2 ŋiet8 koŋ1",
+        "surface_ipa": "ŋit7 tʰeu2 ŋiet8 koŋ1",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "日頭",
+            "pron": "ngid7 teu2",
+            "hpp": "ngid7 teu2",
+            "ipa": "ŋit7 tʰeu2",
+            "surface_pron": "ngid7 teu2",
+            "surface_hpp": "ngid7 teu2",
+            "surface_ipa": "ŋit7 tʰeu2",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "日頭",
+            "candidates": [
+              "ngid7 teu2"
+            ]
+          },
+          {
+            "text": "月光",
+            "pron": "ngied8 gong1",
+            "hpp": "ngied8 gong1",
+            "ipa": "ŋiet8 koŋ1",
+            "surface_pron": "ngied8 gong1",
+            "surface_hpp": "ngied8 gong1",
+            "surface_ipa": "ŋiet8 koŋ1",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "月光",
+            "candidates": [
+              "ngied8 gong1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tw_sixian_word_meal",
+      "dialect": "tw-sixian",
+      "text": "食飯",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "tw-sixian",
+        "scheme": "hpp",
+        "pron": "siid8 fan5",
+        "surface_pron": "siid8 fan5",
+        "hpp": "siid8 fan5",
+        "surface_hpp": "siid8 fan5",
+        "ipa": "sət8 fan5",
+        "surface_ipa": "sət8 fan5",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "食飯",
+            "pron": "siid8 fan5",
+            "hpp": "siid8 fan5",
+            "ipa": "sət8 fan5",
+            "surface_pron": "siid8 fan5",
+            "surface_hpp": "siid8 fan5",
+            "surface_ipa": "sət8 fan5",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "食飯",
+            "candidates": [
+              "siid8 fan5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tw_sixian_sandhi_yinping",
+      "dialect": "tw-sixian",
+      "text": "先生",
+      "scheme": "hpp",
+      "sandhi": true,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "tw-sixian",
+        "scheme": "hpp",
+        "pron": "xin1 sang1",
+        "surface_pron": "xin2 sang1",
+        "hpp": "xin1 sang1",
+        "surface_hpp": "xin2 sang1",
+        "ipa": "ɕin1 saŋ1",
+        "surface_ipa": "ɕin2 saŋ1",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": true,
+        "tokens": [
+          {
+            "text": "先生",
+            "pron": "xin1 sang1",
+            "hpp": "xin1 sang1",
+            "ipa": "ɕin1 saŋ1",
+            "surface_pron": "xin2 sang1",
+            "surface_hpp": "xin2 sang1",
+            "surface_ipa": "ɕin2 saŋ1",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": true,
+            "word": "先生",
+            "candidates": [
+              "xin1 sang1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tw_hailu_word_moonlight",
+      "dialect": "tw-hailu",
+      "text": "月光",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "tw-hailu",
+        "scheme": "hpp",
+        "pron": "ngied8 gong1",
+        "surface_pron": "ngied8 gong1",
+        "hpp": "ngied8 gong1",
+        "surface_hpp": "ngied8 gong1",
+        "ipa": "ŋiet8 koŋ1",
+        "surface_ipa": "ŋiet8 koŋ1",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "月光",
+            "pron": "ngied8 gong1",
+            "hpp": "ngied8 gong1",
+            "ipa": "ŋiet8 koŋ1",
+            "surface_pron": "ngied8 gong1",
+            "surface_hpp": "ngied8 gong1",
+            "surface_ipa": "ŋiet8 koŋ1",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "月光",
+            "candidates": [
+              "ngied8 gong1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tw_hailu_sandhi_yangru",
+      "dialect": "tw-hailu",
+      "text": "食飯",
+      "scheme": "hpp",
+      "sandhi": true,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "tw-hailu",
+        "scheme": "hpp",
+        "pron": "shid8 pon6",
+        "surface_pron": "shid7 pon6",
+        "hpp": "shid8 pon6",
+        "surface_hpp": "shid7 pon6",
+        "ipa": "ʃit8 pʰon6",
+        "surface_ipa": "ʃit7 pʰon6",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": true,
+        "tokens": [
+          {
+            "text": "食飯",
+            "pron": "shid8 pon6",
+            "hpp": "shid8 pon6",
+            "ipa": "ʃit8 pʰon6",
+            "surface_pron": "shid7 pon6",
+            "surface_hpp": "shid7 pon6",
+            "surface_ipa": "ʃit7 pʰon6",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": true,
+            "word": "食飯",
+            "candidates": [
+              "shid8 pon6"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tw_dabu_word_meal",
+      "dialect": "tw-dabu",
+      "text": "食飯",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "tw-dabu",
+        "scheme": "hpp",
+        "pron": "shid8 pon5",
+        "surface_pron": "shid8 pon5",
+        "hpp": "shid8 pon5",
+        "surface_hpp": "shid8 pon5",
+        "ipa": "ʃit8 pʰon5",
+        "surface_ipa": "ʃit8 pʰon5",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "食飯",
+            "pron": "shid8 pon5",
+            "hpp": "shid8 pon5",
+            "ipa": "ʃit8 pʰon5",
+            "surface_pron": "shid8 pon5",
+            "surface_hpp": "shid8 pon5",
+            "surface_ipa": "ʃit8 pʰon5",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "食飯",
+            "candidates": [
+              "shid8 pon5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tw_zhaoan_word_meal",
+      "dialect": "tw-zhaoan",
+      "text": "食飯",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "tw-zhaoan",
+        "scheme": "hpp",
+        "pron": "shied8 pon5",
+        "surface_pron": "shied8 pon5",
+        "hpp": "shied8 pon5",
+        "surface_hpp": "shied8 pon5",
+        "ipa": "ʃiet8 pʰon5",
+        "surface_ipa": "ʃiet8 pʰon5",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "食飯",
+            "pron": "shied8 pon5",
+            "hpp": "shied8 pon5",
+            "ipa": "ʃiet8 pʰon5",
+            "surface_pron": "shied8 pon5",
+            "surface_hpp": "shied8 pon5",
+            "surface_ipa": "ʃiet8 pʰon5",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "食飯",
+            "candidates": [
+              "shied8 pon5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "simplified_fameng",
+      "dialect": "huiyang",
+      "text": "发梦",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "bod7 mung5",
+        "surface_pron": "bod7 mung5",
+        "hpp": "bod7 mung5",
+        "surface_hpp": "bod7 mung5",
+        "ipa": "pot7 muŋ5",
+        "surface_ipa": "pot7 muŋ5",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "发梦",
+            "pron": "bod7 mung5",
+            "hpp": "bod7 mung5",
+            "ipa": "pot7 muŋ5",
+            "surface_pron": "bod7 mung5",
+            "surface_hpp": "bod7 mung5",
+            "surface_ipa": "pot7 muŋ5",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "發夢",
+            "candidates": [
+              "bod7 mung5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "simplified_kejiahua",
+      "dialect": "huiyang",
+      "text": "客家话",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "hag7 ga1 va5",
+        "surface_pron": "hag7 ga1 va5",
+        "hpp": "hag7 ga1 va5",
+        "surface_hpp": "hag7 ga1 va5",
+        "ipa": "hak7 ka1 va5",
+        "surface_ipa": "hak7 ka1 va5",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "客家话",
+            "pron": "hag7 ga1 va5",
+            "hpp": "hag7 ga1 va5",
+            "ipa": "hak7 ka1 va5",
+            "surface_pron": "hag7 ga1 va5",
+            "surface_hpp": "hag7 ga1 va5",
+            "surface_ipa": "hak7 ka1 va5",
+            "provenance": "attested_word",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "客家話",
+            "candidates": [
+              "hag7 ga1 va5"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "custom_word_ngaishi",
+      "dialect": "huiyang",
+      "text": "𠊎係客家人",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": {
+        "𠊎係": "ngai2 he5"
+      },
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "ngai2 he5 hag7 ga1 ngin2",
+        "surface_pron": "ngai2 he5 hag7 ga1 ngin2",
+        "hpp": "ngai2 he5 hag7 ga1 ngin2",
+        "surface_hpp": "ngai2 he5 hag7 ga1 ngin2",
+        "ipa": "ŋai2 he5 hak7 ka1 ŋin2",
+        "surface_ipa": "ŋai2 he5 hak7 ka1 ŋin2",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "𠊎係",
+            "pron": "ngai2 he5",
+            "hpp": "ngai2 he5",
+            "ipa": "ŋai2 he5",
+            "surface_pron": "ngai2 he5",
+            "surface_hpp": "ngai2 he5",
+            "surface_ipa": "ŋai2 he5",
+            "provenance": "custom",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": "𠊎係",
+            "candidates": [
+              "ngai2 he5"
+            ]
+          },
+          {
+            "text": "客",
+            "pron": "hag7",
+            "hpp": "hag7",
+            "ipa": "hak7",
+            "surface_pron": "hag7",
+            "surface_hpp": "hag7",
+            "surface_ipa": "hak7",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "hag7"
+            ]
+          },
+          {
+            "text": "家",
+            "pron": "ga1",
+            "hpp": "ga1",
+            "ipa": "ka1",
+            "surface_pron": "ga1",
+            "surface_hpp": "ga1",
+            "surface_ipa": "ka1",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "ga1"
+            ]
+          },
+          {
+            "text": "人",
+            "pron": "ngin2",
+            "hpp": "ngin2",
+            "ipa": "ŋin2",
+            "surface_pron": "ngin2",
+            "surface_hpp": "ngin2",
+            "surface_ipa": "ŋin2",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "ngin2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "oov_rare_character",
+      "dialect": "huiyang",
+      "text": "龘",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "",
+        "surface_pron": "",
+        "hpp": "",
+        "surface_hpp": "",
+        "ipa": "",
+        "surface_ipa": "",
+        "coverage": 0.0,
+        "oov_chars": [
+          "龘"
+        ],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "龘",
+            "pron": "",
+            "hpp": "",
+            "ipa": "",
+            "surface_pron": "",
+            "surface_hpp": "",
+            "surface_ipa": "",
+            "provenance": "oov",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "mixed_oov_ascii",
+      "dialect": "huiyang",
+      "text": "ABC龘 123",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "",
+        "surface_pron": "",
+        "hpp": "",
+        "surface_hpp": "",
+        "ipa": "",
+        "surface_ipa": "",
+        "coverage": 0.0,
+        "oov_chars": [
+          "龘"
+        ],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": "ABC",
+            "pron": "",
+            "hpp": "",
+            "ipa": "",
+            "surface_pron": "",
+            "surface_hpp": "",
+            "surface_ipa": "",
+            "provenance": "non_han",
+            "is_han": false,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": []
+          },
+          {
+            "text": "龘",
+            "pron": "",
+            "hpp": "",
+            "ipa": "",
+            "surface_pron": "",
+            "surface_hpp": "",
+            "surface_ipa": "",
+            "provenance": "oov",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": []
+          },
+          {
+            "text": " 123",
+            "pron": "",
+            "hpp": "",
+            "ipa": "",
+            "surface_pron": "",
+            "surface_hpp": "",
+            "surface_ipa": "",
+            "provenance": "non_han",
+            "is_han": false,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "non_han_only",
+      "dialect": "huiyang",
+      "text": " 123，ABC！",
+      "scheme": "hpp",
+      "sandhi": false,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "huiyang",
+        "scheme": "hpp",
+        "pron": "",
+        "surface_pron": "",
+        "hpp": "",
+        "surface_hpp": "",
+        "ipa": "",
+        "surface_ipa": "",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": false,
+        "tokens": [
+          {
+            "text": " 123，ABC！",
+            "pron": "",
+            "hpp": "",
+            "ipa": "",
+            "surface_pron": "",
+            "surface_hpp": "",
+            "surface_ipa": "",
+            "provenance": "non_han",
+            "is_han": false,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "meixian_sandhi_tone_value",
+      "dialect": "meixian",
+      "text": "新人",
+      "scheme": "ipa_value",
+      "sandhi": true,
+      "sandhi_style": "standard",
+      "fallback": "none",
+      "custom_lexicon": null,
+      "expect": {
+        "dialect": "meixian",
+        "scheme": "ipa_value",
+        "pron": "sin⁴⁴ ŋin¹¹",
+        "surface_pron": "sin⁴⁵ ŋin¹¹",
+        "hpp": "sin1 ngin2",
+        "surface_hpp": "sin1 ngin2",
+        "ipa": "sin1 ŋin2",
+        "surface_ipa": "sin1 ŋin2",
+        "coverage": 1.0,
+        "oov_chars": [],
+        "sandhi": true,
+        "tokens": [
+          {
+            "text": "新",
+            "pron": "sin⁴⁴",
+            "hpp": "sin1",
+            "ipa": "sin1",
+            "surface_pron": "sin⁴⁵",
+            "surface_hpp": "sin1",
+            "surface_ipa": "sin1",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "sin⁴⁴"
+            ]
+          },
+          {
+            "text": "人",
+            "pron": "ŋin¹¹",
+            "hpp": "ngin2",
+            "ipa": "ŋin2",
+            "surface_pron": "ŋin¹¹",
+            "surface_hpp": "ngin2",
+            "surface_ipa": "ŋin2",
+            "provenance": "attested_char",
+            "is_han": true,
+            "sandhi_applied": false,
+            "word": null,
+            "candidates": [
+              "ŋin¹¹"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -7,11 +7,12 @@
 | 層級（`tier`） | 資料範圍 | 數量統計 | 上游來源 | 資料授權 |
 |---|---|---|---|---|
 | `tier="standard"` | 標準惠陽腔 | 1 腔：12,528 字／26,634 詞 | [`HakkaCL/to-hakka`](https://github.com/HakkaCL/to-hakka) | CC BY 4.0（上游香港詞表 MIT） |
-| `tier="core"` | 十大主力腔調 | 10 腔：64,859 字；9 腔：120,202 詞 | [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables)、[`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) | CC BY 4.0（上游香港新界 MIT） |
+| `tier="core"` | 十大主力腔調 | 10 腔：66,595 字；9 腔：126,131 詞 | [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables)、[`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) | CC BY 4.0（上游香港新界 MIT） |
 | `tier="taiwan"` | 臺灣六腔 | 6 腔：22,504 字／89,489 詞 | [臺灣教育部《臺灣客語辭典》](https://hakkadict.moe.edu.tw/resource_download/) | CC BY-ND 3.0 TW |
 | `tier="mcpdict"` | 擴展與歷史方言點 | 212 腔：605,097 字 | [MCPDict（漢字音典）](https://github.com/osfans/MCPDict) | MIT License |
+| 中古音與音韻特徵 | 《切韻》地位、105 項特徵與反射先驗 | 3,467 地位／17,156 字對映／24,045 特徵值／240,315 先驗 | [`Hakka-CLDF`](https://github.com/HakkaCL/Hakka-CLDF)（基於 [Tshet-Uinh / 切韻音系](https://github.com/nk2028/qieyun-data)） | CC BY 4.0 / CC0 |
 
-> 合計 **229 個方言點**、**704,988** 筆字音、**236,325** 筆整詞讀音（16 點具整詞詞庫）與 **3,316** 組簡繁對映。
+> 合計 **229 個方言點**、**706,724** 筆字音、**242,254** 筆整詞讀音（16 點具整詞詞庫）、**3,316** 組簡繁對映，以及跨 229 點之中古音與音韻特徵表。
 
 ---
 
@@ -23,8 +24,8 @@
 
 ## 2. 十大主力腔調（`tier="core"`）
 
-- **字音表**：[`HakkaCL/Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables)（梅縣、長汀、興寧、五華、大埔百侯、惠陽淡水、惠陽 1987、惠東大嶺、深圳寶安、香港新界，共 64,859 字）。
-- **詞音表**：[`HakkaCL/Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables)（除惠陽 1987 外共 9 個方言點，合計 120,202 詞）。
+- **字音表**：[`HakkaCL/Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables)（梅縣、長汀、興寧、五華、大埔百侯、惠陽淡水、惠陽 1987、惠東大嶺、深圳寶安、香港新界，共 66,595 字）。
+- **詞音表**：[`HakkaCL/Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables)（除惠陽 1987 外共 9 個方言點，合計 126,131 詞）。
 - **授權**：[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，其中香港新界資料源自 [hkilang/TTS](https://github.com/hkilang/TTS)（MIT License）。
 
 ## 3. 臺灣六腔（`tier="taiwan"`）
@@ -43,7 +44,12 @@
 - **來源**：[MCPDict（漢字音典）](https://github.com/osfans/MCPDict) 客家話板塊 212 個方言點，共 605,097 字條（含閩西、贛南、粵北、方言島、16 點畬話及 4 個歷史音系斷面）。
 - **授權**：[MIT License](https://github.com/osfans/MCPDict/blob/master/LICENSE)。
 
-## 5. 學術引用
+## 5. 中古音與音段特徵元數據
+
+- **中古音地位、105 項音韻特徵與反射先驗**：同步自 [`HakkaCL/Hakka-CLDF`](https://github.com/HakkaCL/Hakka-CLDF)，其中《切韻》地位表上游源自 [nk2028/qieyun-data](https://github.com/nk2028/qieyun-data)（CC0 1.0）。
+- **CLTS 音段特徵表**：`pyhakka.dialectometry.clts_features` 內嵌之 211 個規範 BIPA 音段特徵源自 [CLDF-CLTS v4.0.2](https://github.com/cldf-clts/clts)（CC BY 4.0，List et al.）。
+
+## 6. 學術引用
 
 - 229 個方言點的逐點參考文獻均收錄於 SQLite `dialects.reference` 欄位及 [`spec/dialects.json`](spec/dialects.json)。
 - 連讀變調與音段同化規則的文獻出處列於 [`docs/sandhi-rules.md`](docs/sandhi-rules.md)。

@@ -120,6 +120,217 @@ def _cmd_sandhi(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_g2p(args: argparse.Namespace) -> int:
+    try:
+        from pyhakka.g2p import g2p
+    except ImportError as exc:
+        print(f"Error: g2p support is not available ({exc})", file=sys.stderr)
+        return 2
+
+    result = g2p(
+        args.text,
+        dialect=args.dialect,
+        scheme=args.scheme,
+        sandhi=args.sandhi,
+        fallback=args.fallback,
+    )
+    if args.json:
+        _print_json(
+            {
+                "text": result.text,
+                "dialect": result.dialect,
+                "scheme": result.scheme,
+                "pron": result.pron,
+                "surface_pron": result.surface_pron,
+                "hpp": result.hpp,
+                "surface_hpp": result.surface_hpp,
+                "ipa": result.ipa,
+                "surface_ipa": result.surface_ipa,
+                "sandhi": result.sandhi,
+                "coverage": result.coverage,
+                "tokens": [asdict(token) for token in result.tokens],
+            }
+        )
+        return 0
+    if args.inline:
+        print(result.inline(surface=args.sandhi))
+    else:
+        print(result.surface_pron if args.sandhi else result.pron)
+    return 0
+
+
+def _split_dialects(value: str | None) -> list[str] | None:
+    if not value:
+        return None
+    items = [item.strip() for item in value.split(",") if item.strip()]
+    return items or None
+
+
+def _cmd_mc(args: argparse.Namespace) -> int:
+    try:
+        from pyhakka.mc import (
+            compare_mc_feature,
+            list_mc_features,
+            lookup_mc,
+            query_mc_chars,
+            query_mc_reflexes,
+        )
+    except ImportError as exc:
+        print(f"Error: MC support is not available ({exc})", file=sys.stderr)
+        return 2
+
+    if args.char:
+        rows = lookup_mc(args.char)
+        if args.json:
+            _print_json([asdict(row) for row in rows])
+            return 0
+        for row in rows:
+            print(
+                f"{args.char}\t{row.mc_pos}\t{row.initial}/{row.voicing}/"
+                f"{row.she}/{row.division}/{row.kaihe}/{row.tone}"
+            )
+        return 0
+
+    if args.feature:
+        infos = {info.feature_id: info for info in list_mc_features()}
+        info = infos.get(args.feature)
+        if info is None:
+            print(f"Error: unknown MC feature {args.feature!r}", file=sys.stderr)
+            return 2
+        values = compare_mc_feature(
+            args.feature,
+            _split_dialects(args.dialects),
+            tier=args.tier,
+        )
+        if args.json:
+            _print_json(
+                {
+                    "feature": asdict(info),
+                    "values": {slug: asdict(value) for slug, value in values.items()},
+                }
+            )
+            return 0
+        print(f"{info.feature_id}\t{info.domain}\t{info.name}")
+        print(f"Condition: {info.mc_condition}  |  Slot: {info.target_slot}")
+        for slug, value in values.items():
+            reflex = value.dominant_reflex or "—"
+            print(
+                f"{slug:26s}\t{value.state_code:10s}\t{reflex}\t"
+                f"{value.support_count}/{value.total_count}"
+            )
+        return 0
+
+    has_filter = any(
+        (
+            args.initial,
+            args.voicing,
+            args.she,
+            args.division,
+            args.kaihe,
+            args.tone,
+        )
+    )
+    if args.dialects:
+        summaries = query_mc_reflexes(
+            initial=args.initial,
+            voicing=args.voicing,
+            she=args.she,
+            division=args.division,
+            kaihe=args.kaihe,
+            tone=args.tone,
+            dialects=_split_dialects(args.dialects),
+            tier=args.tier,
+        )
+        if args.json:
+            _print_json({slug: asdict(summary) for slug, summary in summaries.items()})
+            return 0
+        for slug, summary in summaries.items():
+            samples = " ".join(summary.sample_chars)
+            print(
+                f"{slug:26s}\t{summary.modal_reflex}\t"
+                f"{summary.total_readings}\t{samples}"
+            )
+        return 0
+
+    if has_filter:
+        rows = query_mc_chars(
+            initial=args.initial,
+            voicing=args.voicing,
+            she=args.she,
+            division=args.division,
+            kaihe=args.kaihe,
+            tone=args.tone,
+            limit=args.limit,
+        )
+        if args.json:
+            _print_json(
+                [
+                    {"char": char, **asdict(position)}
+                    for char, position in rows
+                ]
+            )
+            return 0
+        for char, position in rows:
+            print(
+                f"{char}\t{position.mc_pos}\t{position.initial}/{position.voicing}/"
+                f"{position.she}/{position.division}/{position.kaihe}/{position.tone}"
+            )
+        return 0
+
+    infos = list_mc_features()
+    if args.json:
+        _print_json([asdict(info) for info in infos])
+        return 0
+    for info in infos:
+        print(f"{info.feature_id:12s}\t{info.domain:9s}\t{info.name}")
+    print(f"Total: {len(infos)} MC features")
+    return 0
+
+
+def _cmd_distance(args: argparse.Namespace) -> int:
+    try:
+        from pyhakka.dialectometry import (
+            cladistic_distance,
+            nearest_dialects,
+            phonetic_distance,
+        )
+    except ImportError as exc:
+        print(f"Error: dialectometry support is not available ({exc})", file=sys.stderr)
+        return 2
+
+    if args.dialect_b:
+        result = (
+            cladistic_distance(args.dialect_a, args.dialect_b)
+            if args.metric == "cladistic"
+            else phonetic_distance(args.dialect_a, args.dialect_b)
+        )
+        if args.json:
+            _print_json(asdict(result))
+            return 0
+        print(
+            f"{result.dialect_a}\t{result.dialect_b}\t{result.distance:.6f}\t"
+            f"{result.metric}\tshared={result.shared_items}"
+        )
+        return 0
+
+    k = args.nearest if args.nearest is not None else 5
+    results = nearest_dialects(
+        args.dialect_a,
+        k=k,
+        metric=args.metric,
+        tier=args.tier,
+    )
+    if args.json:
+        _print_json([asdict(result) for result in results])
+        return 0
+    for result in results:
+        print(
+            f"{result.dialect_b:26s}\t{result.distance:.6f}\t"
+            f"{result.metric}\tshared={result.shared_items}"
+        )
+    return 0
+
+
 def _cmd_search(args: argparse.Namespace) -> int:
     rows = search_by_pron(
         args.pron,
@@ -279,6 +490,49 @@ def build_parser() -> argparse.ArgumentParser:
     p_in.add_argument("--json", action="store_true", help="Output JSON")
     p_in.set_defaults(func=_cmd_info)
 
+    # g2p
+    p_g2p = sub.add_parser("g2p", help="Grapheme-to-phoneme conversion for Hakka text")
+    p_g2p.add_argument("text", help="Han text to convert")
+    p_g2p.add_argument("-d", "--dialect", default=DEFAULT_DIALECT, help="Dialect slug or alias")
+    p_g2p.add_argument("-s", "--scheme", default=DEFAULT_SCHEME, help="Output scheme")
+    p_g2p.add_argument("--sandhi", action="store_true", help="Apply tone sandhi")
+    p_g2p.add_argument("--fallback", default="none", choices=("none", "mc"), help="OOV fallback")
+    p_g2p.add_argument("--inline", action="store_true", help="Print inline pronunciation")
+    p_g2p.add_argument("--json", action="store_true", help="Output JSON")
+    p_g2p.set_defaults(func=_cmd_g2p)
+
+    # mc
+    p_mc = sub.add_parser("mc", help="Query Middle Chinese positions, features and reflexes")
+    p_mc.add_argument("char", nargs="?", default=None, help="Optional character")
+    p_mc.add_argument("--initial", default=None, help="MC initial filter")
+    p_mc.add_argument("--voicing", default=None, help="MC voicing filter")
+    p_mc.add_argument("--she", default=None, help="MC 攝 filter")
+    p_mc.add_argument("--division", default=None, help="MC division filter")
+    p_mc.add_argument("--kaihe", default=None, help="MC 開合 filter")
+    p_mc.add_argument("--tone", default=None, help="MC tone filter")
+    p_mc.add_argument("--feature", default=None, help="MC feature ID")
+    p_mc.add_argument("--dialects", default=None, help="Comma-separated dialect slugs/aliases")
+    p_mc.add_argument(
+        "--tier", default="all", choices=("standard", "core", "taiwan", "mcpdict", "all")
+    )
+    p_mc.add_argument("--limit", type=int, default=500, help="Max results")
+    p_mc.add_argument("--json", action="store_true", help="Output JSON")
+    p_mc.set_defaults(func=_cmd_mc)
+
+    # distance
+    p_dist = sub.add_parser("distance", help="Compute dialect distances")
+    p_dist.add_argument("dialect_a", help="First dialect slug or alias")
+    p_dist.add_argument("dialect_b", nargs="?", default=None, help="Optional second dialect")
+    p_dist.add_argument(
+        "--metric", default="cladistic", choices=("cladistic", "phonetic"), help="Distance family"
+    )
+    p_dist.add_argument("--nearest", type=int, default=None, help="Return the K nearest dialects")
+    p_dist.add_argument(
+        "--tier", default="all", choices=("standard", "core", "taiwan", "mcpdict", "all")
+    )
+    p_dist.add_argument("--json", action="store_true", help="Output JSON")
+    p_dist.set_defaults(func=_cmd_distance)
+
     return parser
 
 
@@ -287,7 +541,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return int(args.func(args))
-    except (KeyError, ValueError) as exc:
+    except (KeyError, ValueError, RuntimeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 

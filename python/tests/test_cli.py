@@ -60,7 +60,87 @@ def test_cli_convert_lookup_compare_sandhi_search(capsys: pytest.CaptureFixture[
     assert any(r["char"] == "人" for r in srows)
 
 
+def test_cli_g2p(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["g2p", "日頭"]) == 0
+    assert capsys.readouterr().out.strip() == "ngid7 teu2"
+
+    assert main(["g2p", "你聽我講", "-d", "changting", "--sandhi"]) == 0
+    assert capsys.readouterr().out.strip() == "ni1 teng1 ngo2 goong3"
+
+    assert main(["g2p", "你聽我講", "-d", "changting"]) == 0
+    assert capsys.readouterr().out.strip() == "ni1 teng1 ngo3 goong3"
+
+    assert main(["g2p", "你聽我講", "-d", "changting", "--sandhi", "--inline"]) == 0
+    out_inline = capsys.readouterr().out.strip()
+    assert "我(ngo2)" in out_inline and "講(goong3)" in out_inline
+
+    assert main(["g2p", "㔶", "-d", "meixian", "--fallback", "mc", "--json"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["dialect"] == "meixian"
+    assert len(payload["tokens"]) == 1
+    assert payload["tokens"][0]["provenance"] == "mc_predicted"
+    assert payload["tokens"][0]["pron"] != ""
+
+
+def test_cli_mc(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["mc", "魚", "--json"]) == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert any(r["initial"] == "疑" and r["she"] == "遇" for r in rows)
+
+    assert main(["mc", "--feature", "TONE_01", "--dialects", "meixian,changting", "--json"]) == 0
+    feat = json.loads(capsys.readouterr().out)
+    assert feat["feature"]["feature_id"] == "TONE_01"
+    assert set(feat["values"].keys()) == {"meixian", "changting"}
+
+    assert (
+        main(
+            [
+                "mc",
+                "--initial",
+                "見",
+                "--division",
+                "三",
+                "--dialects",
+                "meixian,changting",
+                "--json",
+            ]
+        )
+        == 0
+    )
+    summaries = json.loads(capsys.readouterr().out)
+    assert set(summaries.keys()) == {"meixian", "changting"}
+    assert summaries["meixian"]["total_readings"] > 0
+
+    assert main(["mc", "--json"]) == 0
+    all_feats = json.loads(capsys.readouterr().out)
+    assert len(all_feats) == 105
+
+
+def test_cli_distance(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["distance", "meixian", "changting", "--metric", "cladistic", "--json"]) == 0
+    dist_c = json.loads(capsys.readouterr().out)
+    assert dist_c["metric"] == "cladistic"
+    assert 0.0 <= dist_c["distance"] <= 1.0
+    assert dist_c["shared_items"] > 0
+
+    assert main(["distance", "meixian", "changting", "--metric", "phonetic", "--json"]) == 0
+    dist_p = json.loads(capsys.readouterr().out)
+    assert dist_p["metric"] == "phonetic"
+    assert 0.0 <= dist_p["distance"] <= 1.0
+    assert dist_p["shared_items"] > 0
+
+    assert main(["distance", "meixian", "--nearest", "5", "--metric", "cladistic", "--json"]) == 0
+    nearest = json.loads(capsys.readouterr().out)
+    assert len(nearest) == 5
+    distances = [item["distance"] for item in nearest]
+    assert distances == sorted(distances)
+
+
 def test_cli_error_handling(capsys: pytest.CaptureFixture[str]) -> None:
     rc = main(["info", "unknown-dialect-xyz"])
     assert rc == 2
+    assert "Error:" in capsys.readouterr().err
+
+    rc_mc = main(["mc", "--feature", "NO_SUCH_FEATURE"])
+    assert rc_mc == 2
     assert "Error:" in capsys.readouterr().err

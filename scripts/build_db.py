@@ -12,6 +12,7 @@ indexed, read-only SQLite database at `src/pyhakka/data/hakka.sqlite3` plus
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -688,6 +689,287 @@ def init_schema(conn: sqlite3.Connection) -> None:
     )
 
 
+MC_SLOT_ORDER: dict[str, int] = {
+    "onset": 0,
+    "onset_coarse": 1,
+    "rhyme": 2,
+    "rhyme_coarse": 3,
+    "tone": 4,
+}
+
+MC_TABLES: tuple[str, ...] = (
+    "mc_positions",
+    "mc_char_positions",
+    "mc_features",
+    "mc_dialect_features",
+    "mc_reflex_priors",
+)
+
+
+def init_mc_schema(conn: sqlite3.Connection) -> None:
+    """Create the five optional Middle Chinese tables (see WP2 contract, section 1)."""
+    conn.executescript(
+        """
+        CREATE TABLE mc_positions (
+            id INTEGER PRIMARY KEY,
+            mc_pos TEXT UNIQUE NOT NULL,
+            mc_initial TEXT NOT NULL,
+            mc_voicing TEXT NOT NULL,
+            mc_she TEXT NOT NULL,
+            mc_division TEXT NOT NULL,
+            mc_kaihe TEXT NOT NULL,
+            mc_tone TEXT NOT NULL
+        );
+
+        CREATE TABLE mc_char_positions (
+            char TEXT NOT NULL,
+            mc_pos_id INTEGER NOT NULL REFERENCES mc_positions(id),
+            PRIMARY KEY (char, mc_pos_id)
+        ) WITHOUT ROWID;
+
+        CREATE TABLE mc_features (
+            feature_id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            domain TEXT NOT NULL,
+            description TEXT NOT NULL,
+            mc_condition TEXT NOT NULL,
+            target_slot TEXT NOT NULL,
+            codes_json TEXT NOT NULL
+        );
+
+        CREATE TABLE mc_dialect_features (
+            dialect_id INTEGER NOT NULL REFERENCES dialects(id),
+            feature_id TEXT NOT NULL REFERENCES mc_features(feature_id),
+            state_code TEXT NOT NULL,
+            dominant_reflex TEXT,
+            support_count INTEGER NOT NULL,
+            total_count INTEGER NOT NULL,
+            dominant_ratio REAL NOT NULL,
+            secondary_reflex TEXT,
+            secondary_ratio REAL NOT NULL,
+            entropy_bits REAL NOT NULL,
+            PRIMARY KEY (dialect_id, feature_id)
+        ) WITHOUT ROWID;
+
+        CREATE TABLE mc_reflex_priors (
+            dialect_id INTEGER NOT NULL REFERENCES dialects(id),
+            slot TEXT NOT NULL,
+            mc_key TEXT NOT NULL,
+            reflex TEXT NOT NULL,
+            count INTEGER NOT NULL,
+            total INTEGER NOT NULL,
+            PRIMARY KEY (dialect_id, slot, mc_key, reflex)
+        ) WITHOUT ROWID;
+        """
+    )
+
+
+def _iter_tsv(path: Path, required: tuple[str, ...]) -> Any:
+    """Yield rows from a UTF-8 TSV, validating the header."""
+    handle = path.open("r", encoding="utf-8", newline="")
+    try:
+        reader = csv.DictReader(handle, delimiter="\t")
+        missing = set(required) - set(reader.fieldnames or [])
+        if missing:
+            raise ValueError(f"{path}: missing columns {sorted(missing)}")
+        yield from reader
+    finally:
+        handle.close()
+
+
+def _nullable(value: str | None) -> str | None:
+    text = (value or "").strip()
+    return text or None
+
+
+def load_mc_tables(
+    conn: sqlite3.Connection,
+    mc_dir: Path,
+    dialect_ids: dict[str, int],
+) -> dict[str, Any]:
+    """Load the five MC tables from compact TSV/JSON sources into `conn`."""
+    required_files = {
+        "positions": mc_dir / "mc_positions.tsv",
+        "char_positions": mc_dir / "mc_char_positions.tsv",
+        "features": mc_dir / "mc_features.json",
+        "dialect_features": mc_dir / "mc_dialect_features.tsv",
+        "reflex_priors": mc_dir / "mc_reflex_priors.tsv",
+    }
+    missing = [str(path) for path in required_files.values() if not path.exists()]
+    if missing:
+        raise FileNotFoundError(f"MC source files missing: {', '.join(missing)}")
+
+    init_mc_schema(conn)
+    cur = conn.cursor()
+
+    # 1. mc_positions -----------------------------------------------------
+    position_rows: list[tuple[str, ...]] = []
+    for row in _iter_tsv(
+        required_files["positions"],
+        (
+            "mc_pos",
+            "mc_initial",
+            "mc_voicing",
+            "mc_she",
+            "mc_division",
+            "mc_kaihe",
+            "mc_tone",
+        ),
+    ):
+        position_rows.append(
+            (
+                row["mc_pos"],
+                row["mc_initial"],
+                row["mc_voicing"],
+                row["mc_she"],
+                row["mc_division"],
+                row["mc_kaihe"],
+                row["mc_tone"],
+            )
+        )
+    position_rows.sort(key=lambda item: item[0])
+    pos_ids: dict[str, int] = {}
+    insert_positions: list[tuple[int, str, str, str, str, str, str, str]] = []
+    for index, item in enumerate(position_rows, start=1):
+        pos_ids[item[0]] = index
+        insert_positions.append((index, *item))
+    cur.executemany("INSERT INTO mc_positions VALUES (?, ?, ?, ?, ?, ?, ?, ?)", insert_positions)
+
+    # 2. mc_char_positions ------------------------------------------------
+    char_position_rows: list[tuple[str, int]] = []
+    for row in _iter_tsv(required_files["char_positions"], ("char", "mc_pos")):
+        try:
+            mc_pos_id = pos_ids[row["mc_pos"]]
+        except KeyError as exc:
+            raise ValueError(f"Unknown mc_pos in char positions: {row['mc_pos']!r}") from exc
+        char_position_rows.append((row["char"], mc_pos_id))
+    char_position_rows.sort()
+    cur.executemany("INSERT INTO mc_char_positions VALUES (?, ?)", char_position_rows)
+
+    # 3. mc_features ------------------------------------------------------
+    payload = json.loads(required_files["features"].read_text(encoding="utf-8"))
+    features = payload.get("features") if isinstance(payload, dict) else payload
+    if not isinstance(features, list):
+        raise ValueError(f"{required_files['features']}: expected a feature list")
+    feature_rows: list[tuple[str, str, str, str, str, str, str]] = []
+    for feature in features:
+        codes_json = json.dumps(
+            feature.get("codes") or [],
+            ensure_ascii=False,
+            separators=(",", ":"),
+        )
+        feature_rows.append(
+            (
+                str(feature["feature_id"]),
+                str(feature["name"]),
+                str(feature["domain"]),
+                str(feature["description"]),
+                str(feature["mc_condition"]),
+                str(feature["target_slot"]),
+                codes_json,
+            )
+        )
+    feature_rows.sort(key=lambda item: item[0])
+    cur.executemany("INSERT INTO mc_features VALUES (?, ?, ?, ?, ?, ?, ?)", feature_rows)
+
+    # 4. mc_dialect_features ---------------------------------------------
+    dialect_feature_rows: list[tuple[Any, ...]] = []
+    for row in _iter_tsv(
+        required_files["dialect_features"],
+        (
+            "dialect_slug",
+            "feature_id",
+            "state_code",
+            "dominant_reflex",
+            "support_count",
+            "total_count",
+            "dominant_ratio",
+            "secondary_reflex",
+            "secondary_ratio",
+            "entropy_bits",
+        ),
+    ):
+        slug = row["dialect_slug"]
+        try:
+            dialect_id = dialect_ids[slug]
+        except KeyError as exc:
+            raise ValueError(f"MC dialect not present in `dialects`: {slug!r}") from exc
+        dialect_feature_rows.append(
+            (
+                dialect_id,
+                row["feature_id"],
+                row["state_code"],
+                _nullable(row["dominant_reflex"]),
+                int(row["support_count"]),
+                int(row["total_count"]),
+                float(row["dominant_ratio"]),
+                _nullable(row["secondary_reflex"]),
+                float(row["secondary_ratio"]),
+                float(row["entropy_bits"]),
+            )
+        )
+    dialect_feature_rows.sort(key=lambda item: (item[0], item[1]))
+    cur.executemany(
+        "INSERT INTO mc_dialect_features VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        dialect_feature_rows,
+    )
+
+    # 5. mc_reflex_priors -------------------------------------------------
+    prior_rows: list[tuple[Any, ...]] = []
+    slot_counts: dict[str, int] = {}
+    for row in _iter_tsv(
+        required_files["reflex_priors"],
+        ("dialect_slug", "slot", "mc_key", "reflex", "count", "total"),
+    ):
+        slug = row["dialect_slug"]
+        slot = row["slot"]
+        if slot not in MC_SLOT_ORDER:
+            raise ValueError(f"Unknown MC reflex-prior slot: {slot!r}")
+        try:
+            dialect_id = dialect_ids[slug]
+        except KeyError as exc:
+            raise ValueError(f"MC dialect not present in `dialects`: {slug!r}") from exc
+        prior_rows.append(
+            (
+                dialect_id,
+                slot,
+                row["mc_key"],
+                row["reflex"],
+                int(row["count"]),
+                int(row["total"]),
+            )
+        )
+        slot_counts[slot] = slot_counts.get(slot, 0) + 1
+    prior_rows.sort(key=lambda item: (item[0], MC_SLOT_ORDER[item[1]], item[2], item[3]))
+    cur.executemany(
+        "INSERT INTO mc_reflex_priors VALUES (?, ?, ?, ?, ?, ?)",
+        prior_rows,
+    )
+
+    cur.executescript(
+        """
+        CREATE INDEX idx_mc_char_pos_id ON mc_char_positions(mc_pos_id);
+        CREATE INDEX idx_mc_df_feature ON mc_dialect_features(feature_id, state_code);
+        """
+    )
+    conn.commit()
+
+    return {
+        "enabled": True,
+        "source": mc_dir.name,
+        "counts": {
+            "mc_positions": len(position_rows),
+            "mc_char_positions": len(char_position_rows),
+            "mc_features": len(feature_rows),
+            "mc_dialect_features": len(dialect_feature_rows),
+            "mc_reflex_priors": len(prior_rows),
+        },
+        "dialects": len({row[0] for row in dialect_feature_rows}),
+        "domains": sorted({row[2] for row in feature_rows}),
+        "prior_rows_by_slot": dict(sorted(slot_counts.items())),
+    }
+
+
 def build_database(
     char_tables_root: Path,
     word_tables_root: Path,
@@ -700,7 +982,11 @@ def build_database(
     taiwan_words_root: Path | None = None,
     out_js_dialects: Path | None = None,
     out_rust_dialects: Path | None = None,
+    mc_dir: Path | None = None,
+    require_mc: bool = False,
 ) -> dict[str, Any]:
+    if require_mc and (mc_dir is None or not mc_dir.is_dir()):
+        raise FileNotFoundError(f"Required MC source directory not found: {mc_dir}")
     if out_db.exists():
         out_db.unlink()
     out_db.parent.mkdir(parents=True, exist_ok=True)
@@ -1198,17 +1484,42 @@ def build_database(
         sorted(alias_map.items()),
     )
 
-    # Create lean, high-performance secondary indexes (clustered PKs handle primary lookups)
-    cur.executescript(
-        """
+    # 4. Optional Middle Chinese extension (5 tables; absent when data/mc is missing)
+    mc_stats: dict[str, Any] = {
+        "enabled": False,
+        "counts": {
+            "mc_positions": 0,
+            "mc_char_positions": 0,
+            "mc_features": 0,
+            "mc_dialect_features": 0,
+            "mc_reflex_priors": 0,
+        },
+    }
+    if mc_dir is not None and mc_dir.is_dir():
+        dialect_ids = {
+            str(row[0]): int(row[1]) for row in cur.execute("SELECT slug, id FROM dialects")
+        }
+        mc_stats = load_mc_tables(conn, mc_dir, dialect_ids)
+    elif require_mc:
+        raise FileNotFoundError(f"Required MC source directory not found: {mc_dir}")
+
+    # Create lean, high-performance secondary indexes (clustered PKs handle primary lookups).
+    #
+    # Space note: `word_readings` only exists for the 17 word-bearing varieties (<=26k
+    # rows each), so `WHERE dialect_id = ?` always uses the clustered primary key and the
+    # reverse `(dialect_id, hpp)` index is a convenience scan on top of that prefix.  When
+    # the MC extension is enabled we omit it to stay inside the 56 MiB database budget;
+    # the no-MC build remains byte-identical to the historical schema.
+    index_sql = """
         CREATE INDEX idx_char_dialect_hpp ON char_readings(dialect_id, hpp)
             WHERE hpp IS NOT NULL;
         CREATE INDEX idx_word_dialect_simp ON word_readings(dialect_id, word_simp)
             WHERE word_simp IS NOT NULL;
-        CREATE INDEX idx_word_dialect_hpp ON word_readings(dialect_id, hpp);
-        CREATE INDEX idx_simp_trad_trad ON simp_trad(trad);
-        """
-    )
+    """
+    if not mc_stats.get("enabled"):
+        index_sql += "CREATE INDEX idx_word_dialect_hpp ON word_readings(dialect_id, hpp);"
+    index_sql += "CREATE INDEX idx_simp_trad_trad ON simp_trad(trad);"
+    cur.executescript(index_sql)
 
     total_core_chars = sum(d["char_rows"] for d in dialect_stats)
     total_core_words = sum(d["word_rows"] for d in dialect_stats)
@@ -1234,6 +1545,9 @@ def build_database(
         "total_word_rows": str(total_word_rows_all),
         "simp_trad_pairs": str(len(simp_trad_pairs)),
     }
+    if mc_stats.get("enabled"):
+        for table, value in mc_stats.get("counts", {}).items():
+            meta_kv[table] = str(value)
     cur.executemany("INSERT INTO meta VALUES (?, ?)", meta_kv.items())
     conn.commit()
 
@@ -1339,7 +1653,9 @@ def build_database(
             "total_word_rows": total_word_rows_all,
             "simp_trad_pairs": len(simp_trad_pairs),
             "aliases": len(alias_map),
+            **mc_stats.get("counts", {}),
         },
+        "mc": mc_stats,
         "sources": {
             "Standard-Huiyang": {
                 "license": "CC BY 4.0",
@@ -1438,20 +1754,37 @@ def main() -> None:
         type=Path,
         default=root / "rust/data/dialects.tsv",
     )
-    args = parser.parse_args()
-    manifest = build_database(
-        args.char_tables,
-        args.word_tables,
-        args.mcpdict,
-        args.huiyang_data,
-        args.out_db,
-        args.out_manifest,
-        args.out_spec_dialects,
-        args.taiwan_chars,
-        args.taiwan_words,
-        args.out_js_dialects,
-        args.out_rust_dialects,
+    parser.add_argument(
+        "--mc-dir",
+        type=Path,
+        default=root / "data/mc",
+        help="Directory of compact MC source tables (default: <repo>/data/mc).",
     )
+    parser.add_argument(
+        "--require-mc",
+        action="store_true",
+        help="Fail instead of silently skipping when --mc-dir is missing.",
+    )
+    args = parser.parse_args()
+    try:
+        manifest = build_database(
+            args.char_tables,
+            args.word_tables,
+            args.mcpdict,
+            args.huiyang_data,
+            args.out_db,
+            args.out_manifest,
+            args.out_spec_dialects,
+            args.taiwan_chars,
+            args.taiwan_words,
+            args.out_js_dialects,
+            args.out_rust_dialects,
+            args.mc_dir,
+            args.require_mc,
+        )
+    except FileNotFoundError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        raise SystemExit(2) from exc
     print(json.dumps(manifest["counts"], ensure_ascii=False, indent=2))
     print(f"DB size: {manifest['db_bytes'] / (1024 * 1024):.2f} MB ({manifest['db_sha256'][:12]})")
 

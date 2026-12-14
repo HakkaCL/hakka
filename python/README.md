@@ -7,9 +7,12 @@
 - **核心模組**：
   - `pyhakka.phon`：音節解析、校驗與在 `hpp`、`hpp_diacritic`、`ipa`、`ipa_value`、`ipa_chao`、`gd`、`hkilang` 間雙向轉換；
   - `pyhakka.dialects`：**229 個客家方言點**音系元數據與 871 個別名（`1 standard + 10 core + 6 taiwan + 212 mcpdict`）；
-  - `pyhakka.lexicon`：**706,725 字音**與 **242,255 詞音**（16 點具整詞詞庫），內置 3,316 組簡繁自動橋接，支援查字、查詞、同音反查與跨點對比；
-  - `pyhakka.sandhi`：梅縣（`standard`／`traditional`）、五華（「哩」字順同化與變調）、長汀（`standard`／`rao`）、臺灣四縣／南四縣、臺灣海陸與大埔百侯連讀變調規則。
-- 若需標準惠陽腔句子級漢字轉拼音，請使用姊妹庫 [`to-hakka`](https://github.com/HakkaCL/to-hakka)。
+  - `pyhakka.lexicon`：**706,724 字音**與 **242,254 詞音**（16 點具整詞詞庫），內置 3,316 組簡繁自動橋接，支援查字、查詞、同音反查與跨點對比；
+  - `pyhakka.sandhi`：梅縣（`standard`／`traditional`）、五華（「哩」字順同化與變調）、長汀（`standard`／`rao`）、臺灣四縣／南四縣、臺灣海陸與大埔百侯連讀變調規則；
+  - `pyhakka.g2p`：多腔句子級字音轉換（16 詞庫腔調＋全 229 點字音／中古音回退），逐詞元標記 `provenance` 並可選輸出表層連讀變調音；
+  - `pyhakka.mc`：3,467 個《切韻》中古音地位、17,156 組字—地位對映、105 項音韻特徵（24,045 筆方言編碼）與 240,315 筆條件反射先驗，支援按條件檢索今讀與預測缺字讀音；
+  - `pyhakka.dialectometry`：純標準庫 CLTS 4.0.2 音韻距離（`phonetic_distance`）、96 特徵分支學距離（`cladistic_distance`）、近鄰／全矩陣與二維驚奇度異常分類（`surprisal_score`）。
+- 若僅需超輕量（< 1 MB）標準惠陽腔句子級轉拼音，亦可使用姊妹庫 [`to-hakka`](https://github.com/HakkaCL/to-hakka)。
 
 ## 安裝
 
@@ -35,6 +38,17 @@ pyhakka.search_by_pron("liu01 shu5", dialect="tw-dabu", scope="word")  # 柳樹
 # 3. 跨方言對比與連讀變調
 pyhakka.compare_dialects("魚", dialects=["huiyang", "meixian", "changting", "sixian"])
 pyhakka.apply_sandhi("pag8 sied7 sied7 li3", dialect="wuhua", chars="白雪雪哩").hpp  # 'pag8 sied7 sied7 di1'
+
+# 4. 多腔句子級 G2P（支援連讀變調與中古音回退）
+pyhakka.g2p("你聽我講", dialect="changting", sandhi=True).surface_pron  # 'ni1 teng1 ngo2 goong3'
+pyhakka.g2p("㔶", dialect="meixian", fallback="mc").tokens[0].provenance  # 'mc_predicted'
+
+# 5. 中古音查詢與方言計量距離
+pyhakka.lookup_mc("魚")
+pyhakka.compare_mc_feature("TONE_01", dialects=["meixian", "changting", "tw-hailu"])
+pyhakka.cladistic_distance("meixian", "changting")
+pyhakka.phonetic_distance("meixian", "changting")
+pyhakka.surprisal_score("拖", "wuhua")
 ```
 
 ## 臺灣六腔字詞查詢（`tier="taiwan"`）
@@ -62,6 +76,11 @@ pyhakka lookup 火車 -d sixian
 pyhakka search "liu01 shu5" -d tw-dabu --scope word
 pyhakka compare 魚 --dialects huiyang,meixian,changting,sixian
 pyhakka sandhi "hau3 shii3" -d changting
+pyhakka g2p "你聽我講" -d changting --sandhi
+pyhakka mc 魚
+pyhakka mc --feature TONE_01 --dialects meixian,changting,tw-hailu
+pyhakka distance meixian changting --metric phonetic
+pyhakka distance meixian --nearest 5 --metric cladistic
 ```
 
 ## 資料來源與授權

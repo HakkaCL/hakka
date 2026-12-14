@@ -1,0 +1,59 @@
+{
+  "aligned_rows": 646847,
+  "char_positions": 17156,
+  "dialect_feature_rows": 24045,
+  "dialects": 229,
+  "domains": {
+    "coda": 16,
+    "final": 24,
+    "initial": 36,
+    "isogloss": 9,
+    "tone": 20
+  },
+  "excluded_slice_rows": 210,
+  "features": 105,
+  "files": [
+    "mc_positions.tsv",
+    "mc_char_positions.tsv",
+    "mc_features.json",
+    "mc_dialect_features.tsv",
+    "mc_reflex_priors.tsv"
+  ],
+  "positions": 3467,
+  "prior_rows": 240315,
+  "prior_rows_by_slot": {
+    "onset": 89430,
+    "onset_coarse": 31192,
+    "rhyme": 78954,
+    "rhyme_coarse": 25658,
+    "tone": 15081
+  },
+  "sha256": {
+    "mc_char_positions.tsv": "6cc4b1c14cb7c20b1c6d08fdb260035e03ee1b2ea1bdfbf3663ed1eb9adb5067",
+    "mc_dialect_features.tsv": "e299ca57f3eecf74de8ed634d2a5c14d819ebe00506d058d225fa5c3f0689f93",
+    "mc_features.json": "1b4aa94e1908c239e900139fc8a6ac71da72138be64252687921c78f866de76b",
+    "mc_positions.tsv": "dcc5bba7b8077f715ecab9f730043cf8fa94551304f5e68a3941abcbeb609ee3",
+    "mc_reflex_priors.tsv": "25494b6ee1cbbdbcbea19c4585078aafb642b3003a7f9c6ce179d23697452b1c"
+  },
+  "sizes": {
+    "mc_char_positions.tsv": 333475,
+    "mc_dialect_features.tsv": 1675761,
+    "mc_features.json": 146214,
+    "mc_positions.tsv": 144712,
+    "mc_reflex_priors.tsv": 10395739
+  },
+  "sources": {
+    "aligned": {
+      "name": "mc_aligned_231.tsv.gz",
+      "sha256": "b453be82c309326c97e7cf7d331e1b0de600241334da136db2a5781f70687a0f"
+    },
+    "catalog": {
+      "name": "mc_feature_catalog.json",
+      "sha256": "1a3196e1d5d35a2be908f4e5fefed47286a91e84b5fababd5ff362de6c4898e3"
+    },
+    "innovations": {
+      "name": "mc_innovations_231.tsv",
+      "sha256": "996340ccad76c035284ed6143726249445cde8d2b3c73388164272646f950784"
+    }
+  }
+}
