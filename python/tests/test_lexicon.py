@@ -39,6 +39,11 @@ def test_dialect_registry_and_aliases() -> None:
     islands = pyhakka.list_dialects(islands_only=True)
     assert len(islands) >= 40
 
+    # All subgroup names are normalized to Traditional 粵 (11 canonical subgroups)
+    subgroups = {d.subgroup for d in all_d if d.subgroup}
+    assert all("粤" not in s for s in subgroups)
+    assert len(subgroups) == 11
+
     with pytest.raises(KeyError, match="Unknown Hakka dialect"):
         pyhakka.get_dialect("definitely-not-a-dialect")
 
