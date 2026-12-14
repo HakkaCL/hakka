@@ -17,7 +17,7 @@ Or add it directly to `Cargo.toml`:
 
 ```toml
 [dependencies]
-hakka = "0.2"
+hakka = "0.3"
 ```
 
 ## Quick start
