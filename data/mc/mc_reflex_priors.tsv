@@ -226657,11 +226657,10 @@ meixian	onset	崇|二|開	ts	2	13
 meixian	onset	常|三|	s	7	9
 meixian	onset	常|三|		1	9
 meixian	onset	常|三|	tsʰ	1	9
-meixian	onset	常|三|合	s	3	7
-meixian	onset	常|三|合	kʰ	1	7
-meixian	onset	常|三|合	tsʰ	1	7
-meixian	onset	常|三|合	tʰ	1	7
-meixian	onset	常|三|合	ŋ	1	7
+meixian	onset	常|三|合	s	3	6
+meixian	onset	常|三|合	kʰ	1	6
+meixian	onset	常|三|合	tsʰ	1	6
+meixian	onset	常|三|合	tʰ	1	6
 meixian	onset	常|三|開	s	40	52
 meixian	onset	常|三|開	tsʰ	4	52
 meixian	onset	常|三|開	h	2	52
@@ -227145,11 +227144,11 @@ meixian	onset_coarse	崇	tsʰ	15	27
 meixian	onset_coarse	崇	s	9	27
 meixian	onset_coarse	崇	ts	2	27
 meixian	onset_coarse	崇	kʰ	1	27
-meixian	onset_coarse	常	s	50	68
-meixian	onset_coarse	常	tsʰ	6	68
-meixian	onset_coarse	常	tʰ	3	68
-meixian	onset_coarse	常	h	2	68
-meixian	onset_coarse	常	kʰ	2	68
+meixian	onset_coarse	常	s	50	67
+meixian	onset_coarse	常	tsʰ	6	67
+meixian	onset_coarse	常	tʰ	3	67
+meixian	onset_coarse	常	h	2	67
+meixian	onset_coarse	常	kʰ	2	67
 meixian	onset_coarse	幫	p	127	185
 meixian	onset_coarse	幫	f	30	185
 meixian	onset_coarse	幫	pʰ	21	185
@@ -227604,11 +227603,11 @@ meixian	rhyme	止|三||舒	i	44	47
 meixian	rhyme	止|三||舒	a p	1	47
 meixian	rhyme	止|三||舒	i n	1	47
 meixian	rhyme	止|三||舒	i t	1	47
-meixian	rhyme	止|三|合|舒	u i	37	65
-meixian	rhyme	止|三|合|舒	i	15	65
-meixian	rhyme	止|三|合|舒	ɔ i	5	65
-meixian	rhyme	止|三|合|舒	a i	3	65
-meixian	rhyme	止|三|合|舒	i a	3	65
+meixian	rhyme	止|三|合|舒	u i	37	64
+meixian	rhyme	止|三|合|舒	i	15	64
+meixian	rhyme	止|三|合|舒	ɔ i	5	64
+meixian	rhyme	止|三|合|舒	a i	3	64
+meixian	rhyme	止|三|合|舒	i a	3	64
 meixian	rhyme	止|三|開|舒	i	91	207
 meixian	rhyme	止|三|開|舒	ɿ	82	207
 meixian	rhyme	止|三|開|舒	a i	8	207
@@ -227846,11 +227845,11 @@ meixian	rhyme_coarse	梗|舒	i n	55	214
 meixian	rhyme_coarse	梗|舒	i a ŋ	47	214
 meixian	rhyme_coarse	梗|舒	ɛ n	20	214
 meixian	rhyme_coarse	梗|舒	ə n	8	214
-meixian	rhyme_coarse	止|舒	i	151	320
-meixian	rhyme_coarse	止|舒	ɿ	82	320
-meixian	rhyme_coarse	止|舒	u i	37	320
-meixian	rhyme_coarse	止|舒	a i	11	320
-meixian	rhyme_coarse	止|舒	i a	9	320
+meixian	rhyme_coarse	止|舒	i	151	319
+meixian	rhyme_coarse	止|舒	ɿ	82	319
+meixian	rhyme_coarse	止|舒	u i	37	319
+meixian	rhyme_coarse	止|舒	a i	11	319
+meixian	rhyme_coarse	止|舒	i a	9	319
 meixian	rhyme_coarse	江|入	ɔ k	24	31
 meixian	rhyme_coarse	江|入	u k	2	31
 meixian	rhyme_coarse	江|入	a	1	31
@@ -227971,11 +227970,11 @@ meixian	tone	平|全清	5	38	572
 meixian	tone	平|全清	2	34	572
 meixian	tone	平|全清	3	20	572
 meixian	tone	平|全清	8	9	572
-meixian	tone	平|全濁	2	337	390
-meixian	tone	平|全濁	1	29	390
-meixian	tone	平|全濁	5	15	390
-meixian	tone	平|全濁	3	6	390
-meixian	tone	平|全濁	7	3	390
+meixian	tone	平|全濁	2	337	389
+meixian	tone	平|全濁	1	28	389
+meixian	tone	平|全濁	5	15	389
+meixian	tone	平|全濁	3	6	389
+meixian	tone	平|全濁	7	3	389
 meixian	tone	平|次清	1	143	183
 meixian	tone	平|次清	5	14	183
 meixian	tone	平|次清	2	13	183

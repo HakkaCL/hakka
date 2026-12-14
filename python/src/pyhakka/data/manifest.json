@@ -2,7 +2,7 @@
   "schema_version": 2,
   "db_file": "hakka.sqlite3",
   "db_bytes": 55832576,
-  "db_sha256": "4bedd38b348137e5d6124ab9262a7b628c987491dc936bb95ff08eb1523a5bb4",
+  "db_sha256": "0dbcacf2f4ef69916023526f3f400284c5daf1fe0a599548ca5c276033bc7fdb",
   "counts": {
     "standard_dialects": 1,
     "core_dialects": 10,
@@ -24,7 +24,7 @@
     "mc_char_positions": 17156,
     "mc_features": 105,
     "mc_dialect_features": 24045,
-    "mc_reflex_priors": 240315
+    "mc_reflex_priors": 240314
   },
   "mc": {
     "enabled": true,
@@ -34,7 +34,7 @@
       "mc_char_positions": 17156,
       "mc_features": 105,
       "mc_dialect_features": 24045,
-      "mc_reflex_priors": 240315
+      "mc_reflex_priors": 240314
     },
     "dialects": 229,
     "domains": [
@@ -45,7 +45,7 @@
       "tone"
     ],
     "prior_rows_by_slot": {
-      "onset": 89430,
+      "onset": 89429,
       "onset_coarse": 31192,
       "rhyme": 78954,
       "rhyme_coarse": 25658,

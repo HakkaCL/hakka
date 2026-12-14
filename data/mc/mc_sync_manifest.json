@@ -1,5 +1,5 @@
 {
-  "aligned_rows": 646847,
+  "aligned_rows": 646845,
   "char_positions": 17156,
   "dialect_feature_rows": 24045,
   "dialects": 229,
@@ -20,9 +20,9 @@
     "mc_reflex_priors.tsv"
   ],
   "positions": 3467,
-  "prior_rows": 240315,
+  "prior_rows": 240314,
   "prior_rows_by_slot": {
-    "onset": 89430,
+    "onset": 89429,
     "onset_coarse": 31192,
     "rhyme": 78954,
     "rhyme_coarse": 25658,
@@ -30,22 +30,22 @@
   },
   "sha256": {
     "mc_char_positions.tsv": "6cc4b1c14cb7c20b1c6d08fdb260035e03ee1b2ea1bdfbf3663ed1eb9adb5067",
-    "mc_dialect_features.tsv": "e299ca57f3eecf74de8ed634d2a5c14d819ebe00506d058d225fa5c3f0689f93",
+    "mc_dialect_features.tsv": "f6a3299131404f2819cb332f578b23b3263863a60e060100bb41eb4d4e1bb8af",
     "mc_features.json": "1b4aa94e1908c239e900139fc8a6ac71da72138be64252687921c78f866de76b",
     "mc_positions.tsv": "dcc5bba7b8077f715ecab9f730043cf8fa94551304f5e68a3941abcbeb609ee3",
-    "mc_reflex_priors.tsv": "25494b6ee1cbbdbcbea19c4585078aafb642b3003a7f9c6ce179d23697452b1c"
+    "mc_reflex_priors.tsv": "da78f52943d5f1f88193781825e7f609db7278e5f2d803dcbb2e24f2daec809e"
   },
   "sizes": {
     "mc_char_positions.tsv": 333475,
     "mc_dialect_features.tsv": 1675761,
     "mc_features.json": 146214,
     "mc_positions.tsv": 144712,
-    "mc_reflex_priors.tsv": 10395739
+    "mc_reflex_priors.tsv": 10395706
   },
   "sources": {
     "aligned": {
       "name": "mc_aligned_231.tsv.gz",
-      "sha256": "b453be82c309326c97e7cf7d331e1b0de600241334da136db2a5781f70687a0f"
+      "sha256": "1f3e173da34c89ec4df7c41ef6aa9fc9abad737a35ebf2a32d9e0d856b1f39af"
     },
     "catalog": {
       "name": "mc_feature_catalog.json",
@@ -53,7 +53,7 @@
     },
     "innovations": {
       "name": "mc_innovations_231.tsv",
-      "sha256": "996340ccad76c035284ed6143726249445cde8d2b3c73388164272646f950784"
+      "sha256": "ee186d71024546e2800a3ac7d11761116c675cdba61819e87f7276d2f35705fd"
     }
   }
 }

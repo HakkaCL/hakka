@@ -43,10 +43,10 @@ EXPECTED_MC_COUNTS = {
     "mc_char_positions": 17156,
     "mc_features": 105,
     "mc_dialect_features": 24045,
-    "mc_reflex_priors": 240315,
+    "mc_reflex_priors": 240314,
 }
 EXPECTED_PRIOR_SLOT_COUNTS = {
-    "onset": 89430,
+    "onset": 89429,
     "onset_coarse": 31192,
     "rhyme": 78954,
     "rhyme_coarse": 25658,

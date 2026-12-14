@@ -10,7 +10,7 @@
 | `tier="core"` | 十大主力腔調 | 10 腔：66,595 字；9 腔：126,131 詞 | [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables)、[`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) | CC BY 4.0（上游香港新界 MIT） |
 | `tier="taiwan"` | 臺灣六腔 | 6 腔：22,504 字／89,489 詞 | [臺灣教育部《臺灣客語辭典》](https://hakkadict.moe.edu.tw/resource_download/) | CC BY-ND 3.0 TW |
 | `tier="mcpdict"` | 擴展與歷史方言點 | 212 腔：605,097 字 | [MCPDict（漢字音典）](https://github.com/osfans/MCPDict) | MIT License |
-| 中古音與音韻特徵 | 《切韻》地位、105 項特徵與反射先驗 | 3,467 地位／17,156 字對映／24,045 特徵值／240,315 先驗 | [Tshet-Uinh / 切韻音系](https://github.com/nk2028/qieyun-data) 與 HakkaCL 音韻分析 | CC0 1.0 / CC BY 4.0 |
+| 中古音與音韻特徵 | 《切韻》地位、105 項特徵與反射先驗 | 3,467 地位／17,156 字對映／24,045 特徵值／240,314 先驗 | [Tshet-Uinh / 切韻音系](https://github.com/nk2028/qieyun-data) 與 HakkaCL 音韻分析 | CC0 1.0 / CC BY 4.0 |
 
 > 合計 **229 個方言點**、**706,724** 筆字音、**242,254** 筆整詞讀音（16 點具整詞詞庫）、**3,316** 組簡繁對映，以及跨 229 點之中古音與音韻特徵表。
 
