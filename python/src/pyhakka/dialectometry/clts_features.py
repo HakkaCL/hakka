@@ -15,12 +15,12 @@ Field order of :data:`SEGMENTS` tuples
   secondary articulation is not lost;
 * ``voicing``, ``aspiration``, ``rounding`` and ``nasalization`` are floats in
   ``{0.0, 1.0}``;
-* ``height``/``backness`` are the continuous Gower codes used by the WP4 E1
-  pipeline (``None`` for consonants).
+* ``height``/``backness`` are continuous Gower vowel codes
+  (``None`` for consonants).
 
-The broad transcription rules follow ``clts_mapping_spec.yaml`` and the
-anti-artefact normalisation used in ``run_e1_phylo_she.py``.  The static table
-contains every BIPA/broad segment type attested in Hakka-CLDF plus a set of
+The broad transcription rules normalise common Sinological IPA conventions and
+artefacts before segmentation.  The static table contains every BIPA/broad
+segment type attested across the bundled 229-dialect corpus plus a set of
 common IPA segments, so the parser never needs an external phonetic database.
 """
 
@@ -1000,9 +1000,8 @@ SEGMENTS: dict[str, SegmentFeatures] = {
 }
 # END GENERATED SEGMENTS
 
-# Gower weights.  The consonant weights follow WP4 E1 (place/manner/voicing/
-# aspiration/nasal) with a small rounding component so that labialised
-# segments such as kʷ are not identical to their plain counterparts.
+# Gower weights for consonants (place/manner/voicing/aspiration/nasalisation)
+# and vowels (height/backness/rounding/nasalisation).
 W_CONSONANT: dict[int, float] = {
     1: 0.30,  # place
     2: 0.30,  # manner
@@ -1019,8 +1018,8 @@ W_VOWEL: dict[int, float] = {
 SLOT_WEIGHTS: tuple[float, float, float, float] = (1.0, 0.6, 1.0, 0.8)
 DEFAULT_GAP_PENALTY = 0.55
 
-# Height/backness codes from run_e1_phylo_she.py (WP4), used only when the
-# static table is regenerated from CLTS.
+# Continuous height/backness codes used when regenerating the static table
+# from CLTS.
 _HEIGHT_CODE: dict[str, float] = {
     "open": 0.0,
     "near-open": 0.25,
@@ -1221,7 +1220,7 @@ def _assign_slots(segments: list[str]) -> tuple[str, str, str, str]:
             )
         return onset, "", segments[first], "".join(segments[first + 1 :])
 
-    # A handful of CLDF readings write a syllabic obstruent or a bare coda
+    # A handful of dialect readings write a syllabic obstruent or a bare coda
     # without the explicit syllabicity diacritic.  Treat the final segment as
     # the nucleus so that these rows still decompose deterministically.
     return "".join(segments[:-1]), "", segments[-1], ""
@@ -1232,10 +1231,9 @@ def normalize_ipa_to_broad(ipa: str) -> tuple[str, str, str, str, str]:
     """Decompose one IPA syllable into ``(onset, medial, nucleus, coda, tone)``.
 
     The result is deterministic, tone is returned separately and never enters
-    the segmental slots.  Character-style artefacts covered by
-    ``clts_mapping_spec.yaml`` (``tsh``, ``x``, ``ȵ``, ``ɿ``, ``ʅ``, ``ᴀ``,
-    ``ᴇ``, unreleased stops, syllabic nasals, tie bars, ...) are neutralised
-    before segmentation.
+    the segmental slots.  Common Sinological IPA variants and artefacts
+    (``tsh``, ``x``, ``ȵ``, ``ɿ``, ``ʅ``, ``ᴀ``, ``ᴇ``, unreleased stops,
+    syllabic nasals, tie bars, ...) are neutralised before segmentation.
     """
     text = _normalize_text(_primary_syllable(ipa))
     tone, body = _split_tone(text)
@@ -1281,9 +1279,9 @@ def segment_distance(seg_a: str, seg_b: str) -> float:
 def syllable_distance(ipa_a: str, ipa_b: str, *, gap_penalty: float = DEFAULT_GAP_PENALTY) -> float:
     """Labelled 4-slot Needleman-Wunsch distance in ``[0.0, 1.0]``.
 
-    The four slots are phonologically labelled.  As in WP4 E1, a substitution
-    between non-homologous slots costs more than two gaps, so the general NW
-    recursion reduces exactly to the homologous-slot sum implemented here.
+    The four slots are phonologically labelled; a substitution between
+    non-homologous slots costs more than two gaps, so the general NW recursion
+    reduces exactly to the homologous-slot sum implemented here.
     Tone is deliberately ignored.
     """
     if not 0.0 <= gap_penalty <= 1.0:

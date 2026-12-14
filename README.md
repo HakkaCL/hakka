@@ -45,7 +45,7 @@ cargo add hakka
   - 內置確定性簡繁橋接（3,316 組對映），繁體與簡體皆可直接查字、查詞、同音反查與跨點對比。
 - **連讀變調與音段同化引擎（`sandhi`）**：內置梅縣（`standard` / `traditional`）、五華（「哩」字六類韻尾順同化與變調）、長汀（`standard` / `rao`）、臺灣四縣／南四縣、臺灣海陸與大埔百侯規則。詳見 [docs/sandhi-rules.md](docs/sandhi-rules.md)。
 - **多腔句子級字音轉換（`g2p`）**：以最大正向詞彙切分、構詞質量確認的單字消歧、簡繁自動橋接與可選中古音貝葉斯回退（`fallback="mc"`）組成四階段引擎；每個詞元皆嚴格標記來源（`attested_word` / `attested_char` / `mc_predicted` / `oov` / `custom` / `non_han`），絕不混淆實證讀音與推斷讀音，並可一鍵連動 `sandhi=True` 輸出表層變調音。
-- **中古音地位、演變特徵與條件反射（`mc`）**：內置與 [`Hakka-CLDF`](https://github.com/HakkaCL/Hakka-CLDF) 同步的 **3,467 個《切韻》音韻地位**、**17,156 組漢字—地位對映**、**105 項客家音韻特徵**（96 項系統發生特徵＋9 項區域同言線指標）跨 229 點編碼，以及 **240,315 筆條件反射先驗**，支援按字查中古音、按音韻條件（聲母／清濁／攝／等／開合／聲調）檢索方言今讀與預測缺字讀音。
+- **中古音地位、演變特徵與條件反射（`mc`）**：基於 [nk2028/qieyun-data](https://github.com/nk2028/qieyun-data) 與 229 點音系整理內置 **3,467 個《切韻》音韻地位**、**17,156 組漢字—地位對映**、**105 項客家音韻特徵**（96 項系統發生特徵＋9 項區域同言線指標）跨 229 點編碼，以及 **240,315 筆條件反射先驗**，支援按字查中古音、按音韻條件（聲母／清濁／攝／等／開合／聲調）檢索方言今讀與預測缺字讀音。
 - **純標準庫方言計量學（`dialectometry`）**：內置 211 個規範 CLTS 4.0.2 音段特徵向量，零第三方依賴計算四槽位 Needleman–Wunsch 音韻距離（`phonetic_distance`）、96 特徵分支學 Gower 距離（`cladistic_distance`）、全矩陣（`distance_matrix`）、近鄰檢索（`nearest_dialects`），以及「中古音驚奇度 × 鄰點共識」二維異常分類（`surprisal_score`：`NORMAL` / `Q1_BUG` / `Q2_SUBSTRATUM` / `Q3_CONVERGENT`）。
 
 ---
@@ -156,10 +156,7 @@ pyhakka distance meixian --nearest 5 --metric cladistic
 # 從《臺灣客語辭典》重新匯入臺灣六腔字詞 TSV 至 data/taiwan_chars/ 與 data/taiwan_words/
 python3 scripts/import_moe_taiwan.py --ods-dir /path/to/moe_ods
 
-# 從 Hakka-CLDF 同步中古音與 105 項特徵表至 data/mc/
-python3 scripts/sync_mc_from_cldf.py --cldf-dir ../hakka-cldf
-
-# 重建 SQLite 資料庫（含中古音五表）、manifest.json，並同步 spec/dialects.json、js/ 與 rust/ 元數據
+# 重建 SQLite 資料庫（含 data/mc/ 中古音五表）、manifest.json，並同步 spec/dialects.json、js/ 與 rust/ 元數據
 python3 scripts/build_db.py --require-mc
 
 # 重新產生跨語言一致性測試向量（spec/phon_vectors.json、spec/sandhi_vectors.json）

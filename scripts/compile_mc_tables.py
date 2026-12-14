@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Compile compact, deterministic Middle Chinese (MC) source tables for PyHakka.
 
-Reads the aligned MC corpus and the 105-feature innovation catalogue from the
-``hakka-cldf`` sibling repository and emits five copyright-clean data files:
+Reads an aligned Middle Chinese corpus and 105-feature innovation catalogue
+from ``--src-dir`` and emits five copyright-clean data files:
 
 * ``mc_positions.tsv``        -- unique MC phonological positions
 * ``mc_char_positions.tsv``   -- unique ``(character, MC position)`` pairs
@@ -16,7 +16,7 @@ are read or written.
 
 Usage::
 
-    python3 scripts/sync_mc_from_cldf.py --src-dir ../hakka-cldf/data/mc --out-dir data/mc
+    python3 scripts/compile_mc_tables.py --src-dir /path/to/mc_source --out-dir data/mc
 """
 
 from __future__ import annotations
@@ -409,32 +409,25 @@ def sync(
     return summary
 
 
-def _default_source_dir(root: Path) -> Path:
-    candidates = [
-        root.parent / "hakka-cldf" / "data" / "mc",
-        root.parents[2] / "hakka-cldf" / "data" / "mc",
-    ]
-    for candidate in candidates:
-        if (candidate / "mc_aligned_231.tsv.gz").exists():
-            return candidate
-    return candidates[0]
-
-
 def main(argv: list[str] | None = None) -> int:
     root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(
         description="Compile compact Middle Chinese source tables for PyHakka."
     )
-    parser.add_argument("--src-dir", type=Path, default=None, help="hakka-cldf/data/mc")
-    parser.add_argument("--aligned", type=Path, default=None, help="mc_aligned_231.tsv.gz")
-    parser.add_argument("--innovations", type=Path, default=None, help="mc_innovations_231.tsv")
-    parser.add_argument("--catalog", type=Path, default=None, help="mc_feature_catalog.json")
+    parser.add_argument(
+        "--src-dir",
+        type=Path,
+        default=None,
+        help="Directory containing mc_aligned_231.tsv.gz, mc_innovations_231.tsv, and mc_feature_catalog.json",
+    )
+    parser.add_argument("--aligned", type=Path, default=None, help="Path to mc_aligned_231.tsv.gz")
+    parser.add_argument("--innovations", type=Path, default=None, help="Path to mc_innovations_231.tsv")
+    parser.add_argument("--catalog", type=Path, default=None, help="Path to mc_feature_catalog.json")
     parser.add_argument("--out-dir", type=Path, default=root / "data" / "mc")
     args = parser.parse_args(argv)
 
-    src_dir = args.src_dir if args.src_dir is not None else _default_source_dir(root)
     try:
-        summary = sync(src_dir, args.out_dir, args.aligned, args.innovations, args.catalog)
+        summary = sync(args.src_dir, args.out_dir, args.aligned, args.innovations, args.catalog)
     except (OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

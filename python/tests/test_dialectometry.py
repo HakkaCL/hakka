@@ -223,7 +223,7 @@ DIALECTS: tuple[tuple[str, str, str], ...] = (
     ("xingning", "core", "meihui"),
 )
 
-# Real state codes from hakka-cldf/data/mc/mc_innovations_231.tsv.
+# Representative state codes matching data/mc/mc_dialect_features.tsv.
 MC_STATES: tuple[tuple[str, tuple[str, ...], str], ...] = (
     ("TONE_01", ("CANON",) * 11, "tone"),
     ("INIT_01", ("ASP",) * 11, "initial"),
