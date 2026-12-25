@@ -1,6 +1,6 @@
 # 資料來源與授權聲明（NOTICE）
 
-`Hakka`（`PyHakka` / `@hakkacl/hakka` / `hakka`）的程式碼均以 [MIT License](LICENSE) 開源發佈。內置於 [`python/src/pyhakka/data/hakka.sqlite3`](python/src/pyhakka/data/hakka.sqlite3) 的語言學資料僅收錄客觀「字／詞—讀音」對照，不含原書或辭典之釋義、對譯、例句與版面編排，並依四個層級與上游授權獨立整理。
+`Hakka`（`PyHakka` / `@hakkacl/hakka` / `hakka`）的程式碼均以 [MITNC-1.1](LICENSE)（MIT + No Capture）授權發佈。內置於 [`python/src/pyhakka/data/hakka.sqlite3`](python/src/pyhakka/data/hakka.sqlite3) 的語言學資料僅收錄客觀「字／詞—讀音」對照，不含原書或辭典之釋義、對譯、例句與版面編排，並依四個層級與上游授權獨立整理。
 
 ## 資料來源與授權總覽
 

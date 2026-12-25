@@ -167,5 +167,5 @@ python3 scripts/export_spec_vectors.py
 
 ## 授權
 
-- **程式碼**：[MIT License](LICENSE)
+- **程式碼**：[MITNC-1.1](LICENSE)（MIT + No Capture）
 - **內置語言學資料**：詳見 [NOTICE.md](NOTICE.md)。

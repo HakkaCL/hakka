@@ -239,7 +239,7 @@ external data files required at run time.
 
 ## License
 
-MIT for crate code. Bundled dialect metadata in `data/dialects.tsv` derives from
+MITNC-1.1 (MIT + No Capture) for crate code. Bundled dialect metadata in `data/dialects.tsv` derives from
 HakkaCL curated tables (`standard`/`core`, CC BY 4.0), MOE Taiwan Hakka Dictionary
 (`taiwan`, CC BY-ND 3.0 TW), and MCPDict (`mcpdict`, MIT); see the repository
 [`NOTICE.md`](https://github.com/HakkaCL/hakka/blob/main/NOTICE.md) for full

@@ -85,5 +85,5 @@ pyhakka distance meixian --nearest 5 --metric cladistic
 
 ## 資料來源與授權
 
-- **程式碼**：MIT License
+- **程式碼**：MITNC-1.1（MIT + No Capture）
 - **內置語言學資料**：僅含字詞讀音對照，依層級分別適用 `CC BY 4.0`、`CC BY-ND 3.0 TW` 與 `MIT`。完整聲明見 [`NOTICE.md`](https://github.com/HakkaCL/hakka/blob/main/NOTICE.md)。
