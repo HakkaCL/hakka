@@ -1598,6 +1598,17 @@ def build_database(
         if out_js_dialects is not None:
             out_js_dialects.parent.mkdir(parents=True, exist_ok=True)
             out_js_dialects.write_text(spec_text, encoding="utf-8")
+            js_esm_path = out_js_dialects.parent.parent / "src" / "dialects_data.js"
+            js_esm_path.parent.mkdir(parents=True, exist_ok=True)
+            js_esm_header = (
+                "// Auto-generated from js/data/dialects.json — do not edit manually.\n"
+                "// Bundled as an ES module so `@hakkacl/hakka` runs in browsers and Node.js\n"
+                "// without `node:fs` or JSON import attributes.\n"
+            )
+            js_esm_path.write_text(
+                f"{js_esm_header}export default {spec_text.strip()};\n",
+                encoding="utf-8",
+            )
         if out_rust_dialects is not None:
             out_rust_dialects.parent.mkdir(parents=True, exist_ok=True)
             tsv_lines = []

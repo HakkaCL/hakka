@@ -1,11 +1,12 @@
 /**
  * Dialect registry, metadata records, and alias resolution.
  *
- * The registry is bundled as `data/dialects.json`, so the package is fully
- * self-contained and has no runtime dependencies.
+ * The registry is bundled as a static ES module (`dialects_data.js`, synced
+ * from `data/dialects.json`), so the package runs in both browsers and Node.js
+ * with zero runtime dependencies.
  */
 
-import { readFileSync } from "node:fs";
+import DATA from "./dialects_data.js";
 
 export const DEFAULT_DIALECT = "huiyang";
 export const DEFAULT_SCHEME = "hpp";
@@ -20,9 +21,6 @@ export class UnknownDialectError extends Error {
     this.suggestions = suggestions;
   }
 }
-
-const DATA_URL = new URL("../data/dialects.json", import.meta.url);
-const DATA = JSON.parse(readFileSync(DATA_URL, "utf8"));
 
 if (!Array.isArray(DATA.dialects)) {
   throw new Error("Invalid dialects.json: missing dialects array");

@@ -4,7 +4,7 @@
  */
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 
 import {
@@ -309,4 +309,36 @@ test("Taiwan Dabu 01, sandhi *, and unmapped Chao fallback behavior", () => {
   assert.equal(chao.tone_value, "53");
   assert.equal(chao.hpp, "bi53");
   assert.equal(convert("eu3 bi53 xi3", "hpp", "ipa", "sixian"), "eu3 pi53 ɕi3");
+});
+
+test("browser compatibility: zero node:* imports in js/src and dialects_data.js matches dialects.json", async () => {
+  const srcRoot = new URL("../src/", import.meta.url);
+  const stack = [srcRoot];
+  const jsFiles = [];
+  while (stack.length > 0) {
+    const dir = stack.pop();
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const child = new URL(`${entry.name}${entry.isDirectory() ? "/" : ""}`, dir);
+      if (entry.isDirectory()) {
+        stack.push(child);
+      } else if (entry.name.endsWith(".js")) {
+        jsFiles.push(child);
+      }
+    }
+  }
+  assert.ok(jsFiles.length >= 8);
+  const nodeBuiltinRe =
+    /\bfrom\s+["']node:|\bimport\s+["']node:|\bimport\s*\(\s*["']node:|\brequire\s*\(\s*["']node:|\breadFileSync\s*\(/;
+  for (const fileUrl of jsFiles) {
+    const text = readFileSync(fileUrl, "utf8");
+    assert.ok(
+      !nodeBuiltinRe.test(text),
+      `Unexpected Node-only import/API in ${fileUrl.pathname}`,
+    );
+  }
+  const dataModule = await import("../src/dialects_data.js");
+  const jsonData = JSON.parse(
+    readFileSync(new URL("../data/dialects.json", import.meta.url), "utf8"),
+  );
+  assert.deepEqual(dataModule.default, jsonData);
 });
