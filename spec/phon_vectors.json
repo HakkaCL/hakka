@@ -366,9 +366,23 @@
       "expected": "ngid7 teu2 ngied8 gong1 sia5"
     },
     {
+      "input": "ngĭt tēu ngièt góng sià",
+      "src": "hkilang",
+      "dst": "hpp",
+      "dialect": "hongkong-newterritories",
+      "expected": "ngid7 teu2 ngied8 gong1 sia5"
+    },
+    {
       "input": "ngid7 teu2 ngied8 gong1 sia5",
       "src": "hpp",
       "dst": "hkilang",
+      "dialect": "hongkong-newterritories",
+      "expected": "ngĭt tēu ngièt góng sià"
+    },
+    {
+      "input": "ngid7 teu2 ngied8 gong1 sia5",
+      "src": "hpp",
+      "dst": "hkilang_numeric",
       "dialect": "hongkong-newterritories",
       "expected": "ngit5 teu2 ngiet6 gong1 sia4"
     },
@@ -380,11 +394,39 @@
       "expected": "id7 iu1 ia2 ien1 iung5 'iu1"
     },
     {
+      "input": "yĭt yíu yā yén yùng íu",
+      "src": "hkilang",
+      "dst": "hpp",
+      "dialect": "hongkong-newterritories",
+      "expected": "id7 iu1 ia2 ien1 iung5 'iu1"
+    },
+    {
       "input": "id7 iu1 ia2 ien1 iung5 'iu1",
       "src": "hpp",
       "dst": "hkilang",
       "dialect": "hongkong-newterritories",
+      "expected": "yĭt yíu yā yén yùng íu"
+    },
+    {
+      "input": "id7 iu1 ia2 ien1 iung5 'iu1",
+      "src": "hpp",
+      "dst": "hkilang_numeric",
+      "dialect": "hongkong-newterritories",
       "expected": "yit5 yiu1 ya2 yen1 yung4 iu1"
+    },
+    {
+      "input": "siu3 sui3 ngiun2 giung1 kiud7 ngiug8 m1 m2 ng2 ng3",
+      "src": "hpp",
+      "dst": "hkilang",
+      "dialect": "hongkong-newterritories",
+      "expected": "sĭu sŭi ngiūn giúng kiŭt ngiùk ḿ m̄ n̄g n̆g"
+    },
+    {
+      "input": "sĭu sŭi ngiūn giúng kiŭt ngiùk ḿ m̄ n̄g n̆g",
+      "src": "hkilang",
+      "dst": "hpp",
+      "dialect": "hongkong-newterritories",
+      "expected": "siu3 sui3 ngiun2 giung1 kiud7 ngiug8 m1 m2 ng2 ng3"
     },
     {
       "input": "o1 oo1 chii2 leu2",

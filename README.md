@@ -36,7 +36,7 @@ cargo add hakka
 
 ## 核心能力
 
-- **多方案記音解析與無損互轉（`phon`）**：以 **Hakka Pinyin Plus (H++)**（擴展客拼，scheme：`hpp`）為標準中間層，支援與國際音標（`ipa` / `ipa_value` / `ipa_chao`）、聲調符號版（`hpp_diacritic`）、廣東客家話拼音（`gd`）、香港本土語言保育協會羅馬字（`hkilang`）之間雙向互轉與聲韻調切分。規範詳見 [docs/hpp-spec.md](docs/hpp-spec.md)。
+- **多方案記音解析與無損互轉（`phon`）**：以 **Hakka Pinyin Plus (H++)**（擴展客拼，scheme：`hpp`）為標準中間層，支援與國際音標（`ipa` / `ipa_value` / `ipa_chao`）、聲調符號版（`hpp_diacritic`）、廣東客家話拼音（`gd`）、香港本土語言保育協會羅馬字（`hkilang` 調符版／`hkilang_numeric` 數字版）之間雙向互轉與聲韻調切分。規範詳見 [docs/hpp-spec.md](docs/hpp-spec.md)。
 - **229 個客家方言點覆蓋（`dialects` / `lexicon`）**：按來源劃分為 4 個 `tier`，合計 **16 點具整詞詞庫**、**706,724 字條**、**242,254 詞條**與 **871 個別名**：
   - **標準點（`tier="standard"`，1 點）**：`huiyang`（標準惠陽腔，六調 `44/11/31/53/1/5`，12,528 字／26,634 詞，預設腔調）；
   - **核心精校點（`tier="core"`，10 點）**：梅縣、長汀、興寧、五華、大埔百侯、惠陽淡水、惠陽 1987、惠東大嶺、深圳寶安、香港新界（源自 [`Hakka-Char-Tables`](https://github.com/HakkaCL/Hakka-Char-Tables) 66,595 字 ＋ [`Hakka-Word-Tables`](https://github.com/HakkaCL/Hakka-Word-Tables) 9 點共 126,131 詞）；

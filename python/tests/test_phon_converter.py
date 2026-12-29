@@ -55,19 +55,51 @@ def test_meixian_gd_bidirectional_roundtrip() -> None:
 
 
 def test_hkilang_bidirectional_roundtrip() -> None:
+    # Backwards-compatible numeric 1-6 input under src="hkilang"
     assert (
         convert("ngit5 teu2 ngiet6 gong1 sia4", src="hkilang", dst="hpp", dialect="hk")
         == "ngid7 teu2 ngied8 gong1 sia5"
     )
+    # Canonical HKILANG tone diacritics (Tone 1 acute, 2 macron, 3/5 breve U+0306, 4/6 grave)
     assert (
         convert("ngid7 teu2 ngied8 gong1 sia5", src="hpp", dst="hkilang", dialect="hk")
+        == "ng\u012dt t\u0113u ngi\u00e8t g\u00f3ng si\u00e0"
+    )
+    assert (
+        convert("ng\u012dt t\u0113u ngi\u00e8t g\u00f3ng si\u00e0", src="hkilang", dst="hpp", dialect="hk")
+        == "ngid7 teu2 ngied8 gong1 sia5"
+    )
+    # ASCII numeric variant
+    assert (
+        convert("ngid7 teu2 ngied8 gong1 sia5", src="hpp", dst="hkilang_numeric", dialect="hk")
         == "ngit5 teu2 ngiet6 gong1 sia4"
     )
+    assert (
+        convert("ngit5 teu2 ngiet6 gong1 sia4", src="hkilang_numeric", dst="hpp", dialect="hk")
+        == "ngid7 teu2 ngied8 gong1 sia5"
+    )
     # HKILANG palatal y- / bare iu <-> H++ zero-onset i- / glottal 'iu bijection
-    hk_pal = "yit5 yiu1 ya2 yen1 yung4 iu1"
+    hk_pal = "y\u012dt y\u00edu y\u0101 y\u00e9n y\u00f9ng \u00edu"
+    hk_pal_num = "yit5 yiu1 ya2 yen1 yung4 iu1"
     hpp_pal = "id7 iu1 ia2 ien1 iung5 'iu1"
     assert convert(hk_pal, src="hkilang", dst="hpp", dialect="hk") == hpp_pal
+    assert convert(hk_pal_num, src="hkilang", dst="hpp", dialect="hk") == hpp_pal
     assert convert(hpp_pal, src="hpp", dst="hkilang", dialect="hk") == hk_pal
+    assert convert(hpp_pal, src="hpp", dst="hkilang_numeric", dialect="hk") == hk_pal_num
+    # Open iu/ui (mark on first vowel), closed iun/iung/iut/iuk (mark on u), and syllabic nasals
+    hpp_ext = "siu3 sui3 ngiun2 giung1 kiud7 ngiug8 m1 m2 ng2 ng3"
+    hk_ext = "s\u012du s\u016di ngi\u016bn gi\u00fang ki\u016dt ngi\u00f9k \u1e3f m\u0304 n\u0304g n\u0306g"
+    assert convert(hpp_ext, src="hpp", dst="hkilang", dialect="hk") == hk_ext
+    assert convert(hk_ext, src="hkilang", dst="hpp", dialect="hk") == hpp_ext
+    # Breve must be U+0306 (never caron U+030C), while parser accepts caron forgivingly
+    import unicodedata
+    assert "\u0306" in unicodedata.normalize("NFD", convert("id7", src="hpp", dst="hkilang", dialect="hk"))
+    assert "\u030c" not in unicodedata.normalize("NFD", convert("id7", src="hpp", dst="hkilang", dialect="hk"))
+    assert convert("y\u01d0t", src="hkilang", dst="hpp", dialect="hk") == "id7"
+    assert convert("s\u01ce", src="hkilang", dst="hpp", dialect="hk") == "sa3"
+    # Sandhi target & capitalized hyphenated text
+    assert convert("sa1*2", src="hpp", dst="hkilang", dialect="hk") == "s\u0101"
+    assert convert("Hi\u00f3ng-g\u014fng H\u0103k-g\u00e1-v\u00e0", src="hkilang", dst="hpp", dialect="hk") == "hiong1 gong3 hag7 ga1 va5"
 
 
 def test_extended_vowels_ae_oe() -> None:

@@ -97,13 +97,20 @@ Tone values are available through `toneValueFor(toneClass)` and
 | `ipa_value` | `ipa-value`, `ipa_numeric` | IPA with superscript Chao tone values |
 | `ipa_chao` | `ipa-chao`, `chao` | IPA with Chao tone letters |
 | `gd` | `guangdong`, `gd_pinyin`, `meixian_pinyin` | Guangdong Hakka Pinyin (1–6 tones) |
-| `hkilang` | `hk`, `hk_assoc` | Hong Kong Indigenous Language Association romanization |
+| `hkilang` | `hk`, `hk_assoc` | Hong Kong Indigenous Language Association romanization (tone diacritics; parser also accepts numeric `1–6`) |
+| `hkilang_numeric` | `hkilang-numeric`, `hk_numeric`, `hkilang_num` | HKILANG ASCII numeric variant (`1–6` tones, `-p/-t/-k`, `y-`) |
 
 ```js
+convert("ngĭt tēu ngièt góng sià", "hkilang", "hpp", "hk");
+// "ngid7 teu2 ngied8 gong1 sia5"
+
 convert("ngit5 teu2 ngiet6 gong1 sia4", "hkilang", "hpp", "hk");
 // "ngid7 teu2 ngied8 gong1 sia5"
 
 convert("id7 iu1 ia2 ien1 iung5 'iu1", "hpp", "hkilang", "hk");
+// "yĭt yíu yā yén yùng íu"
+
+convert("id7 iu1 ia2 ien1 iung5 'iu1", "hpp", "hkilang_numeric", "hk");
 // "yit5 yiu1 ya2 yen1 yung4 iu1"
 
 convert("liu01 shu5", "hpp", "hpp_diacritic", "tw-dabu");

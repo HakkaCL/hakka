@@ -617,6 +617,45 @@ fn parse_gd(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable, Hakk
     })
 }
 
+fn decompose_hkilang_char(ch: char) -> Option<(char, char)> {
+    let pair = match ch {
+        '\u{00E0}' => ('a', '\u{0300}'),
+        '\u{00E1}' => ('a', '\u{0301}'),
+        '\u{0101}' => ('a', '\u{0304}'),
+        '\u{0103}' => ('a', '\u{0306}'),
+        '\u{01CE}' => ('a', '\u{030C}'),
+        '\u{00E8}' => ('e', '\u{0300}'),
+        '\u{00E9}' => ('e', '\u{0301}'),
+        '\u{0113}' => ('e', '\u{0304}'),
+        '\u{0115}' => ('e', '\u{0306}'),
+        '\u{011B}' => ('e', '\u{030C}'),
+        '\u{00EC}' => ('i', '\u{0300}'),
+        '\u{00ED}' => ('i', '\u{0301}'),
+        '\u{012B}' => ('i', '\u{0304}'),
+        '\u{012D}' => ('i', '\u{0306}'),
+        '\u{01D0}' => ('i', '\u{030C}'),
+        '\u{00F2}' => ('o', '\u{0300}'),
+        '\u{00F3}' => ('o', '\u{0301}'),
+        '\u{014D}' => ('o', '\u{0304}'),
+        '\u{014F}' => ('o', '\u{0306}'),
+        '\u{01D2}' => ('o', '\u{030C}'),
+        '\u{00F9}' => ('u', '\u{0300}'),
+        '\u{00FA}' => ('u', '\u{0301}'),
+        '\u{016B}' => ('u', '\u{0304}'),
+        '\u{016D}' => ('u', '\u{0306}'),
+        '\u{01D4}' => ('u', '\u{030C}'),
+        '\u{1E3F}' => ('m', '\u{0301}'),
+        '\u{0144}' => ('n', '\u{0301}'),
+        '\u{01F9}' => ('n', '\u{0300}'),
+        '\u{0148}' => ('n', '\u{030C}'),
+        '\u{00FD}' => ('y', '\u{0301}'),
+        '\u{0233}' => ('y', '\u{0304}'),
+        '\u{1EF3}' => ('y', '\u{0300}'),
+        _ => return None,
+    };
+    Some(pair)
+}
+
 fn parse_hkilang(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable, HakkaError> {
     let raw = token.trim().trim_end_matches('.');
     if raw.is_empty() {
@@ -627,10 +666,57 @@ fn parse_hkilang(token: &str, dialect: Option<&DialectInfo>) -> Result<Syllable,
 
     let work = from_superscript_digits(raw);
     let (body, raw_tone) = split_trailing_tone(&work, false);
-    let tone6 = raw_tone.to_string();
-    let base = body.to_lowercase();
+    let mut tone6 = raw_tone.to_string();
 
-    let mut base = base;
+    let mut base = String::new();
+    let mut diac_mark: Option<char> = None;
+    for ch in body.to_lowercase().chars() {
+        if matches!(
+            ch,
+            '\u{0300}' | '\u{0301}' | '\u{0304}' | '\u{0306}' | '\u{030C}'
+        ) {
+            if diac_mark.is_none() {
+                diac_mark = Some(ch);
+            }
+            continue;
+        }
+        if let Some((b, m)) = decompose_hkilang_char(ch) {
+            base.push(b);
+            if diac_mark.is_none() {
+                diac_mark = Some(m);
+            }
+        } else {
+            base.push(ch);
+        }
+    }
+
+    if tone6.is_empty() {
+        if let Some(mark) = diac_mark {
+            let is_entering =
+                base.chars().count() > 1 && matches!(base.chars().last(), Some('p' | 't' | 'k'));
+            tone6 = match mark {
+                '\u{0301}' => "1",
+                '\u{0304}' => "2",
+                '\u{0306}' | '\u{030C}' => {
+                    if is_entering {
+                        "5"
+                    } else {
+                        "3"
+                    }
+                }
+                '\u{0300}' => {
+                    if is_entering {
+                        "6"
+                    } else {
+                        "4"
+                    }
+                }
+                _ => "",
+            }
+            .to_string();
+        }
+    }
+
     if base.chars().count() > 1 {
         if let Some(last) = base.chars().last() {
             if matches!(last, 'p' | 't' | 'k') {
@@ -993,7 +1079,7 @@ pub fn parse_syllable(text: &str, scheme: &str, dialect: &str) -> Result<Syllabl
         "ipa" => parse_ipa(text, dialect_info, false),
         "ipa_value" | "ipa_chao" => parse_ipa(text, dialect_info, true),
         "gd" => parse_gd(text, dialect_info),
-        "hkilang" => parse_hkilang(text, dialect_info),
+        "hkilang" | "hkilang_numeric" => parse_hkilang(text, dialect_info),
         _ => Err(HakkaError::InvalidSyllable(format!(
             "Unsupported scheme for parsing: '{}'",
             scheme

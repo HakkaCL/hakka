@@ -13,7 +13,8 @@ export type CanonicalScheme =
   | "ipa_value"
   | "ipa_chao"
   | "gd"
-  | "hkilang";
+  | "hkilang"
+  | "hkilang_numeric";
 
 /**
  * A scheme name or one of the accepted aliases (`hpp`, `pinyin`, `sixian`-style
@@ -32,7 +33,10 @@ export type SchemeAlias =
   | "gd-pinyin"
   | "meixian_pinyin"
   | "hk"
-  | "hk_assoc";
+  | "hk_assoc"
+  | "hkilang-numeric"
+  | "hk_numeric"
+  | "hkilang_num";
 
 /** Any accepted scheme spelling. Unknown strings are rejected at runtime. */
 export type SchemeName = CanonicalScheme | SchemeAlias | (string & {});

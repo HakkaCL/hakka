@@ -441,7 +441,7 @@ def _parse_gd(token: str, dialect_info: DialectInfo | None) -> Syllable:
 
 
 def _parse_hkilang(token: str, dialect_info: DialectInfo | None) -> Syllable:
-    """Parse HKILANG romanization (1-6 tones, -p/-t/-k codas, `y-` for zero-onset `i-`)."""
+    """Parse HKILANG romanization (diacritic marks or 1-6 digits, -p/-t/-k codas, `y-` for i-)."""
     raw = token.strip().rstrip(".")
     if not raw:
         raise ValueError("Empty syllable token")
@@ -453,7 +453,28 @@ def _parse_hkilang(token: str, dialect_info: DialectInfo | None) -> Syllable:
         tone6 = m.group(1)
         work = work[: m.start()]
 
-    base = work.lower()
+    decomposed = unicodedata.normalize("NFD", work.lower())
+    diac_mark = ""
+    chars: list[str] = []
+    for ch in decomposed:
+        if ch in ("\u0300", "\u0301", "\u0304", "\u0306", "\u030c"):
+            if not diac_mark:
+                diac_mark = ch
+            continue
+        chars.append(ch)
+    base = "".join(chars)
+
+    if not tone6 and diac_mark:
+        is_entering = len(base) > 1 and base[-1] in ("p", "t", "k")
+        if diac_mark == "\u0301":
+            tone6 = "1"
+        elif diac_mark == "\u0304":
+            tone6 = "2"
+        elif diac_mark in ("\u0306", "\u030c"):
+            tone6 = "5" if is_entering else "3"
+        elif diac_mark == "\u0300":
+            tone6 = "6" if is_entering else "4"
+
     if base.endswith(("p", "t", "k")) and len(base) > 1:
         base = base[:-1] + {"p": "b", "t": "d", "k": "g"}[base[-1]]
 
@@ -763,7 +784,7 @@ def parse_syllable(
         return _parse_ipa(text, dialect_info, force_tone_value=(canon_scheme != "ipa"))
     if canon_scheme == "gd":
         return _parse_gd(text, dialect_info)
-    if canon_scheme == "hkilang":
+    if canon_scheme in ("hkilang", "hkilang_numeric"):
         return _parse_hkilang(text, dialect_info)
     raise ValueError(f"Unsupported scheme for parsing: {scheme!r}")
 

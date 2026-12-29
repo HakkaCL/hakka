@@ -215,7 +215,63 @@ fn format_gd(syl: &Syllable) -> String {
     format!("{}{}{}{}{}{}", onset, medial, nucleus, coda, nasal, tone6)
 }
 
-fn format_hkilang(syl: &Syllable) -> String {
+fn hkilang_tone_mark(tone: &str) -> Option<char> {
+    match tone {
+        "1" | "01" => Some('\u{0301}'),
+        "2" => Some('\u{0304}'),
+        "3" | "4" | "7" => Some('\u{0306}'),
+        "5" | "6" | "8" => Some('\u{0300}'),
+        _ => None,
+    }
+}
+
+fn push_with_diacritic(out: &mut String, base: char, mark: char) {
+    let composed = match (base, mark) {
+        ('a', '\u{0300}') => Some('\u{00E0}'),
+        ('a', '\u{0301}') => Some('\u{00E1}'),
+        ('a', '\u{0304}') => Some('\u{0101}'),
+        ('a', '\u{0306}') => Some('\u{0103}'),
+        ('e', '\u{0300}') => Some('\u{00E8}'),
+        ('e', '\u{0301}') => Some('\u{00E9}'),
+        ('e', '\u{0304}') => Some('\u{0113}'),
+        ('e', '\u{0306}') => Some('\u{0115}'),
+        ('i', '\u{0300}') => Some('\u{00EC}'),
+        ('i', '\u{0301}') => Some('\u{00ED}'),
+        ('i', '\u{0304}') => Some('\u{012B}'),
+        ('i', '\u{0306}') => Some('\u{012D}'),
+        ('o', '\u{0300}') => Some('\u{00F2}'),
+        ('o', '\u{0301}') => Some('\u{00F3}'),
+        ('o', '\u{0304}') => Some('\u{014D}'),
+        ('o', '\u{0306}') => Some('\u{014F}'),
+        ('u', '\u{0300}') => Some('\u{00F9}'),
+        ('u', '\u{0301}') => Some('\u{00FA}'),
+        ('u', '\u{0304}') => Some('\u{016B}'),
+        ('u', '\u{0306}') => Some('\u{016D}'),
+        ('m', '\u{0301}') => Some('\u{1E3F}'),
+        ('n', '\u{0300}') => Some('\u{01F9}'),
+        ('n', '\u{0301}') => Some('\u{0144}'),
+        ('y', '\u{0300}') => Some('\u{1EF3}'),
+        ('y', '\u{0301}') => Some('\u{00FD}'),
+        ('y', '\u{0304}') => Some('\u{0233}'),
+        _ => None,
+    };
+    if let Some(ch) = composed {
+        out.push(ch);
+    } else {
+        out.push(base);
+        out.push(mark);
+    }
+}
+
+fn push_marked_str(out: &mut String, s: &str, mark: char) {
+    let mut chars = s.chars();
+    if let Some(first) = chars.next() {
+        push_with_diacritic(out, first, mark);
+        out.extend(chars);
+    }
+}
+
+fn format_hkilang_numeric(syl: &Syllable) -> String {
     let tone6 = map_tone_8_to_6(&syl.tone);
     if syl.is_syllabic_consonant() {
         return format!("{}{}", syl.nucleus, tone6);
@@ -243,6 +299,67 @@ fn format_hkilang(syl: &Syllable) -> String {
     }
 
     format!("{}{}{}{}{}{}", onset, medial, nucleus, coda, nasal, tone6)
+}
+
+fn format_hkilang(syl: &Syllable) -> String {
+    let lookup_tone = match syl.tone.split_once('*') {
+        Some((_, target_t)) if !target_t.is_empty() => target_t,
+        Some((base_t, _)) => base_t,
+        None => syl.tone.as_str(),
+    };
+    let mark = hkilang_tone_mark(lookup_tone);
+
+    if syl.is_syllabic_consonant() {
+        let mut out = String::new();
+        if let Some(m) = mark {
+            push_marked_str(&mut out, &syl.nucleus, m);
+        } else {
+            out.push_str(&syl.nucleus);
+        }
+        return out;
+    }
+
+    let coda = match syl.coda.as_str() {
+        "b" => "p",
+        "d" => "t",
+        "g" => "k",
+        other => other,
+    };
+    let nasal = if syl.nasalized { "nn" } else { "" };
+
+    let mut onset = syl.onset.as_str();
+    let mut medial = syl.medial.as_str();
+    let nucleus = syl.nucleus.as_str();
+
+    if onset == "'" {
+        onset = "";
+    } else if onset.is_empty() && (medial == "i" || nucleus == "i") {
+        onset = "y";
+        if medial == "i" && !(nucleus == "u" && coda.is_empty()) {
+            medial = "";
+        }
+    }
+
+    let Some(m) = mark else {
+        return format!("{}{}{}{}{}", onset, medial, nucleus, coda, nasal);
+    };
+
+    let mut out = String::new();
+    out.push_str(onset);
+    let mark_on_medial =
+        coda.is_empty() && ((medial == "i" && nucleus == "u") || (medial == "u" && nucleus == "i"));
+    if mark_on_medial {
+        push_marked_str(&mut out, medial, m);
+        out.push_str(nucleus);
+    } else if !nucleus.is_empty() {
+        out.push_str(medial);
+        push_marked_str(&mut out, nucleus, m);
+    } else {
+        out.push_str(medial);
+    }
+    out.push_str(coda);
+    out.push_str(nasal);
+    out
 }
 
 fn format_hpp_diacritic(syl: &Syllable, dialect_slug: &str) -> String {
@@ -278,6 +395,7 @@ pub fn format_syllable(syl: &Syllable, scheme: &str, dialect: &str) -> Result<St
         "hpp_diacritic" => Ok(format_hpp_diacritic(syl, slug)),
         "gd" => Ok(format_gd(syl)),
         "hkilang" => Ok(format_hkilang(syl)),
+        "hkilang_numeric" => Ok(format_hkilang_numeric(syl)),
         "ipa" => {
             let segments = format_ipa_segments(syl, slug);
             let tone_part = if !syl.tone.is_empty() {

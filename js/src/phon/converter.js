@@ -242,7 +242,19 @@ function formatGd(syllable) {
   return `${onset}${medial}${nucleus}${coda}${nasal}${tone6}`;
 }
 
-function formatHkilang(syllable) {
+const HKILANG_TONE_MARKS = Object.freeze({
+  1: "\u0301",
+  "01": "\u0301",
+  2: "\u0304",
+  3: "\u0306",
+  4: "\u0306",
+  5: "\u0300",
+  6: "\u0300",
+  7: "\u0306",
+  8: "\u0300",
+});
+
+function formatHkilangNumeric(syllable) {
   const tone6 = mapTone8To6(syllable.tone);
   if (isSyllabicConsonant(syllable)) {
     return `${syllable.nucleus}${tone6}`;
@@ -265,6 +277,50 @@ function formatHkilang(syllable) {
   }
 
   return `${onset}${medial}${nucleus}${coda}${nasal}${tone6}`;
+}
+
+function formatHkilang(syllable) {
+  let lookupTone = syllable.tone;
+  if (lookupTone.includes("*")) {
+    const starIdx = lookupTone.indexOf("*");
+    const baseTone = lookupTone.slice(0, starIdx);
+    const targetTone = lookupTone.slice(starIdx + 1);
+    lookupTone = targetTone || baseTone;
+  }
+  const mark = hasOwn(HKILANG_TONE_MARKS, lookupTone) ? HKILANG_TONE_MARKS[lookupTone] : "";
+
+  if (isSyllabicConsonant(syllable)) {
+    const nuc = syllable.nucleus;
+    if (!mark || !nuc) return nuc;
+    return `${nuc[0]}${mark}${nuc.slice(1)}`.normalize("NFC");
+  }
+
+  const coda = { b: "p", d: "t", g: "k" }[syllable.coda] ?? syllable.coda;
+  const nasal = syllable.nasalized ? "nn" : "";
+
+  let { onset, medial } = syllable;
+  const { nucleus } = syllable;
+
+  if (onset === "'") {
+    onset = "";
+  } else if (onset === "" && (medial === "i" || nucleus === "i")) {
+    onset = "y";
+    if (medial === "i" && !(nucleus === "u" && coda === "")) {
+      medial = "";
+    }
+  }
+
+  if (!mark) {
+    return `${onset}${medial}${nucleus}${coda}${nasal}`;
+  }
+
+  if (coda === "" && ((medial === "i" && nucleus === "u") || (medial === "u" && nucleus === "i"))) {
+    return `${onset}${medial}${mark}${nucleus}${coda}${nasal}`.normalize("NFC");
+  }
+  if (nucleus) {
+    return `${onset}${medial}${nucleus[0]}${mark}${nucleus.slice(1)}${coda}${nasal}`.normalize("NFC");
+  }
+  return `${onset}${medial}${coda}${nasal}`;
 }
 
 function formatHpsDiacritic(syllable, dialectSlug) {
@@ -322,6 +378,9 @@ export function formatSyllable(syllable, scheme = "hpp", dialect = DEFAULT_DIALE
   }
   if (canonicalScheme === "hkilang") {
     return formatHkilang(normalized);
+  }
+  if (canonicalScheme === "hkilang_numeric") {
+    return formatHkilangNumeric(normalized);
   }
 
   const segmentalIpa = formatIpaSegments(normalized, slug);

@@ -625,7 +625,37 @@ function parseHkilang(token, dialectInfo) {
     work = work.slice(0, toneMatch.index);
   }
 
-  let base = work.toLowerCase();
+  const decomposed = work.toLowerCase().normalize("NFD");
+  let diacMark = "";
+  let base = "";
+  for (const ch of decomposed) {
+    if (
+      ch === "\u0300" ||
+      ch === "\u0301" ||
+      ch === "\u0304" ||
+      ch === "\u0306" ||
+      ch === "\u030c"
+    ) {
+      if (!diacMark) diacMark = ch;
+      continue;
+    }
+    base += ch;
+  }
+
+  if (!tone6 && diacMark) {
+    const isEntering =
+      base.length > 1 && (base.endsWith("p") || base.endsWith("t") || base.endsWith("k"));
+    if (diacMark === "\u0301") {
+      tone6 = "1";
+    } else if (diacMark === "\u0304") {
+      tone6 = "2";
+    } else if (diacMark === "\u0306" || diacMark === "\u030c") {
+      tone6 = isEntering ? "5" : "3";
+    } else if (diacMark === "\u0300") {
+      tone6 = isEntering ? "6" : "4";
+    }
+  }
+
   if (base.length > 1 && (base.endsWith("p") || base.endsWith("t") || base.endsWith("k"))) {
     base = base.slice(0, -1) + { p: "b", t: "d", k: "g" }[base.at(-1)];
   }
@@ -997,7 +1027,7 @@ export function parseSyllable(text, scheme = "hpp", dialect = DEFAULT_DIALECT) {
   if (canonicalScheme === "gd") {
     return parseGd(text, dialectInfo);
   }
-  if (canonicalScheme === "hkilang") {
+  if (canonicalScheme === "hkilang" || canonicalScheme === "hkilang_numeric") {
     return parseHkilang(text, dialectInfo);
   }
   throw new Error(`Unsupported scheme for parsing: '${resolved.scheme}'`);

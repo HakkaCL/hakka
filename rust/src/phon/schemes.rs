@@ -11,6 +11,7 @@ pub const CANONICAL_SCHEMES: &[&str] = &[
     "ipa_chao",
     "gd",
     "hkilang",
+    "hkilang_numeric",
 ];
 
 /// Normalise a scheme name or alias to one of [`CANONICAL_SCHEMES`].
@@ -24,6 +25,7 @@ pub fn normalize_scheme(scheme: &str) -> Result<&'static str, HakkaError> {
         "ipa_chao" | "ipa-chao" | "chao" => "ipa_chao",
         "gd" | "guangdong" | "gd_pinyin" | "gd-pinyin" | "meixian_pinyin" => "gd",
         "hkilang" | "hk" | "hk_assoc" => "hkilang",
+        "hkilang_numeric" | "hkilang-numeric" | "hk_numeric" | "hkilang_num" => "hkilang_numeric",
         _ => {
             return Err(HakkaError::UnknownScheme {
                 scheme: scheme.to_string(),

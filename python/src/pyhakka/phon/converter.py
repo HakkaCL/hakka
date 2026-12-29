@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import unicodedata
+
 from pyhakka.dialects import DEFAULT_DIALECT, DialectInfo, get_dialect
 from pyhakka.phon.parser import parse_syllables
 from pyhakka.phon.schemes import (
@@ -186,8 +188,21 @@ def _format_gd(syl: Syllable) -> str:
     return f"{onset}{medial}{nucleus}{coda}{nasal}{tone6}"
 
 
-def _format_hkilang(syl: Syllable) -> str:
-    """Format canonical `Syllable` to HKILANG romanization (1-6 tones, -p/-t/-k, `y-` for i-)."""
+_HKILANG_TONE_MARKS: dict[str, str] = {
+    "1": "\u0301",
+    "01": "\u0301",
+    "2": "\u0304",
+    "3": "\u0306",
+    "4": "\u0306",
+    "5": "\u0300",
+    "6": "\u0300",
+    "7": "\u0306",
+    "8": "\u0300",
+}
+
+
+def _format_hkilang_numeric(syl: Syllable) -> str:
+    """Format canonical `Syllable` to ASCII numeric HKILANG (1-6 tones, -p/-t/-k, `y-` for i-)."""
     tone6 = _map_tone_8_to_6(syl.tone)
     if syl.is_syllabic_consonant:
         return f"{syl.nucleus}{tone6}"
@@ -208,6 +223,47 @@ def _format_hkilang(syl: Syllable) -> str:
             medial = ""
 
     return f"{onset}{medial}{nucleus}{coda}{nasal}{tone6}"
+
+
+def _format_hkilang(syl: Syllable) -> str:
+    """Format canonical `Syllable` to canonical HKILANG with tone diacritics (NFC)."""
+    if "*" in syl.tone:
+        base_t, target_t = syl.tone.split("*", 1)
+        lookup_t = target_t or base_t
+    else:
+        lookup_t = syl.tone
+    mark = _HKILANG_TONE_MARKS.get(lookup_t, "")
+
+    if syl.is_syllabic_consonant:
+        nuc = syl.nucleus
+        if not mark or not nuc:
+            return nuc
+        return unicodedata.normalize("NFC", f"{nuc[0]}{mark}{nuc[1:]}")
+
+    coda = {"b": "p", "d": "t", "g": "k"}.get(syl.coda, syl.coda)
+    nasal = "nn" if syl.nasalized else ""
+
+    onset = syl.onset
+    medial = syl.medial
+    nucleus = syl.nucleus
+
+    if onset == "'":
+        onset = ""
+    elif onset == "" and (medial == "i" or nucleus == "i"):
+        onset = "y"
+        if medial == "i" and not (nucleus == "u" and coda == ""):
+            medial = ""
+
+    if not mark:
+        return f"{onset}{medial}{nucleus}{coda}{nasal}"
+
+    if coda == "" and ((medial == "i" and nucleus == "u") or (medial == "u" and nucleus == "i")):
+        return unicodedata.normalize("NFC", f"{onset}{medial}{mark}{nucleus}{coda}{nasal}")
+    if nucleus:
+        return unicodedata.normalize(
+            "NFC", f"{onset}{medial}{nucleus[0]}{mark}{nucleus[1:]}{coda}{nasal}"
+        )
+    return f"{onset}{medial}{coda}{nasal}"
 
 
 def _format_hpp_diacritic(syl: Syllable, dialect_slug: str) -> str:
@@ -240,6 +296,8 @@ def format_syllable(
         return _format_gd(syl)
     if canon == "hkilang":
         return _format_hkilang(syl)
+    if canon == "hkilang_numeric":
+        return _format_hkilang_numeric(syl)
 
     seg_ipa = _format_ipa_segments(syl, slug)
     if canon == "ipa":

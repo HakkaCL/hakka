@@ -381,9 +381,23 @@ const CONVERT_CASES: &[ConvertCase] = &[
         expected: "ngid7 teu2 ngied8 gong1 sia5",
     },
     ConvertCase {
+        input: "ng\u{012D}t t\u{0113}u ngi\u{00E8}t g\u{00F3}ng si\u{00E0}",
+        src: "hkilang",
+        dst: "hpp",
+        dialect: "hongkong-newterritories",
+        expected: "ngid7 teu2 ngied8 gong1 sia5",
+    },
+    ConvertCase {
         input: "ngid7 teu2 ngied8 gong1 sia5",
         src: "hpp",
         dst: "hkilang",
+        dialect: "hongkong-newterritories",
+        expected: "ng\u{012D}t t\u{0113}u ngi\u{00E8}t g\u{00F3}ng si\u{00E0}",
+    },
+    ConvertCase {
+        input: "ngid7 teu2 ngied8 gong1 sia5",
+        src: "hpp",
+        dst: "hkilang_numeric",
         dialect: "hongkong-newterritories",
         expected: "ngit5 teu2 ngiet6 gong1 sia4",
     },
@@ -395,11 +409,39 @@ const CONVERT_CASES: &[ConvertCase] = &[
         expected: "id7 iu1 ia2 ien1 iung5 'iu1",
     },
     ConvertCase {
+        input: "y\u{012D}t y\u{00ED}u y\u{0101} y\u{00E9}n y\u{00F9}ng \u{00ED}u",
+        src: "hkilang",
+        dst: "hpp",
+        dialect: "hongkong-newterritories",
+        expected: "id7 iu1 ia2 ien1 iung5 'iu1",
+    },
+    ConvertCase {
         input: "id7 iu1 ia2 ien1 iung5 'iu1",
         src: "hpp",
         dst: "hkilang",
         dialect: "hongkong-newterritories",
+        expected: "y\u{012D}t y\u{00ED}u y\u{0101} y\u{00E9}n y\u{00F9}ng \u{00ED}u",
+    },
+    ConvertCase {
+        input: "id7 iu1 ia2 ien1 iung5 'iu1",
+        src: "hpp",
+        dst: "hkilang_numeric",
+        dialect: "hongkong-newterritories",
         expected: "yit5 yiu1 ya2 yen1 yung4 iu1",
+    },
+    ConvertCase {
+        input: "siu3 sui3 ngiun2 giung1 kiud7 ngiug8 m1 m2 ng2 ng3",
+        src: "hpp",
+        dst: "hkilang",
+        dialect: "hongkong-newterritories",
+        expected: "s\u{012D}u s\u{016D}i ngi\u{016B}n gi\u{00FA}ng ki\u{016D}t ngi\u{00F9}k \u{1E3F} m\u{0304} n\u{0304}g n\u{0306}g",
+    },
+    ConvertCase {
+        input: "s\u{012D}u s\u{016D}i ngi\u{016B}n gi\u{00FA}ng ki\u{016D}t ngi\u{00F9}k \u{1E3F} m\u{0304} n\u{0304}g n\u{0306}g",
+        src: "hkilang",
+        dst: "hpp",
+        dialect: "hongkong-newterritories",
+        expected: "siu3 sui3 ngiun2 giung1 kiud7 ngiug8 m1 m2 ng2 ng3",
     },
     ConvertCase {
         input: "o1 oo1 chii2 leu2",
@@ -468,7 +510,7 @@ const CONVERT_CASES: &[ConvertCase] = &[
 
 #[test]
 fn phon_convert_vectors_all_match() {
-    assert_eq!(CONVERT_CASES.len(), 21);
+    assert_eq!(CONVERT_CASES.len(), 27);
     for case in CONVERT_CASES {
         let actual = convert(case.input, case.src, case.dst, case.dialect)
             .unwrap_or_else(|error| panic!("{}: {}", case.input, error));
@@ -856,4 +898,32 @@ fn taiwan_dabu_01_sandhi_and_chao_fallback_behavior() {
     assert_eq!(chao.hpp(), "bi53");
     let chao_ipa = convert("eu3 bi53 xi3", "hpp", "ipa", "sixian").unwrap();
     assert_eq!(chao_ipa, "eu3 pi53 ɕi3");
+}
+
+#[test]
+fn hkilang_diacritic_and_numeric_roundtrip() {
+    let hk = "hongkong-newterritories";
+    let yit = convert("id7", "hpp", "hkilang", hk).unwrap();
+    assert_eq!(yit, "y\u{012D}t");
+    assert_eq!(convert("y\u{01D0}t", "hkilang", "hpp", hk).unwrap(), "id7");
+    assert_eq!(convert("s\u{01CE}", "hkilang", "hpp", hk).unwrap(), "sa3");
+    assert_eq!(convert("sa1*2", "hpp", "hkilang", hk).unwrap(), "s\u{0101}");
+    assert_eq!(
+        convert(
+            "Hi\u{00F3}ng-g\u{014F}ng H\u{0103}k-g\u{00E1}-v\u{00E0}",
+            "hkilang",
+            "hpp",
+            hk
+        )
+        .unwrap(),
+        "hiong1 gong3 hag7 ga1 va5"
+    );
+    assert_eq!(
+        convert("ngit5 teu2 ngiet6 gong1 sia4", "hkilang_numeric", "hpp", hk).unwrap(),
+        "ngid7 teu2 ngied8 gong1 sia5"
+    );
+    assert_eq!(
+        convert("ngid7 teu2 ngied8 gong1 sia5", "hpp", "hkilang_numeric", hk).unwrap(),
+        "ngit5 teu2 ngiet6 gong1 sia4"
+    );
 }

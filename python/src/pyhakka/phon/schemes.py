@@ -12,6 +12,7 @@ CANONICAL_SCHEMES: tuple[str, ...] = (
     "ipa_chao",
     "gd",
     "hkilang",
+    "hkilang_numeric",
 )
 
 SCHEME_ALIASES: dict[str, str] = {
@@ -35,6 +36,10 @@ SCHEME_ALIASES: dict[str, str] = {
     "hkilang": "hkilang",
     "hk": "hkilang",
     "hk_assoc": "hkilang",
+    "hkilang_numeric": "hkilang_numeric",
+    "hkilang-numeric": "hkilang_numeric",
+    "hk_numeric": "hkilang_numeric",
+    "hkilang_num": "hkilang_numeric",
 }
 
 # Tone 1-6 (Guangdong / HKILANG) <-> canonical 1-8 tone classes

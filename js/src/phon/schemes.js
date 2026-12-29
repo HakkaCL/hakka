@@ -12,6 +12,7 @@ export const CANONICAL_SCHEMES = Object.freeze([
   "ipa_chao",
   "gd",
   "hkilang",
+  "hkilang_numeric",
 ]);
 
 /** Accepted aliases -> canonical scheme name. */
@@ -36,6 +37,10 @@ export const SCHEME_ALIASES = Object.freeze({
   hkilang: "hkilang",
   hk: "hkilang",
   hk_assoc: "hkilang",
+  hkilang_numeric: "hkilang_numeric",
+  "hkilang-numeric": "hkilang_numeric",
+  hk_numeric: "hkilang_numeric",
+  hkilang_num: "hkilang_numeric",
 });
 
 /** Tone 1-6 (Guangdong / HKILANG) <-> canonical 1-8 tone classes. */

@@ -5,7 +5,7 @@
 - **預設腔調**：標準惠陽腔（`huiyang`，六調 `44/11/31/53/1/5`，12,528 字／26,634 詞）
 - **預設記音**：**Hakka Pinyin Plus (H++)**（scheme：`hpp`）
 - **核心模組**：
-  - `pyhakka.phon`：音節解析、校驗與在 `hpp`、`hpp_diacritic`、`ipa`、`ipa_value`、`ipa_chao`、`gd`、`hkilang` 間雙向轉換；
+  - `pyhakka.phon`：音節解析、校驗與在 `hpp`、`hpp_diacritic`、`ipa`、`ipa_value`、`ipa_chao`、`gd`、`hkilang`（調符版）、`hkilang_numeric`（數字版）間雙向轉換；
   - `pyhakka.dialects`：**229 個客家方言點**音系元數據與 871 個別名（`1 standard + 10 core + 6 taiwan + 212 mcpdict`）；
   - `pyhakka.lexicon`：**706,724 字音**與 **242,254 詞音**（16 點具整詞詞庫），內置 3,316 組簡繁自動橋接，支援查字、查詞、同音反查與跨點對比；
   - `pyhakka.sandhi`：梅縣（`standard`／`traditional`）、五華（「哩」字順同化與變調）、長汀（`standard`／`rao`）、臺灣四縣／南四縣、臺灣海陸與大埔百侯連讀變調規則；

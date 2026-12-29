@@ -50,7 +50,7 @@ test("parse conformance: every phon_vectors.json parse vector", async (t) => {
 });
 
 test("convert conformance: every phon_vectors.json convert vector", async (t) => {
-  assert.equal(phonVectors.convert.length, 21);
+  assert.equal(phonVectors.convert.length, 27);
   for (const vector of phonVectors.convert) {
     await t.test(`${vector.src} -> ${vector.dst} (${vector.dialect})`, () => {
       const actual = convert(vector.input, vector.src, vector.dst, vector.dialect);
@@ -95,6 +95,7 @@ test("dialect registry: defaults, counts, tiers, and filters", () => {
     "ipa_chao",
     "gd",
     "hkilang",
+    "hkilang_numeric",
   ]);
 
   const all = listDialects();
@@ -341,4 +342,25 @@ test("browser compatibility: zero node:* imports in js/src and dialects_data.js 
     readFileSync(new URL("../data/dialects.json", import.meta.url), "utf8"),
   );
   assert.deepEqual(dataModule.default, jsonData);
+});
+
+test("HKILANG diacritic and numeric bidirectional conversion", () => {
+  const hk = "hongkong-newterritories";
+  assert.equal(convert("id7", "hpp", "hkilang", hk), "y\u012dt");
+  assert.ok(convert("id7", "hpp", "hkilang", hk).normalize("NFD").includes("\u0306"));
+  assert.ok(!convert("id7", "hpp", "hkilang", hk).normalize("NFD").includes("\u030c"));
+  assert.equal(convert("y\u01d0t", "hkilang", "hpp", hk), "id7");
+  assert.equal(convert("s\u01ce", "hkilang", "hpp", hk), "sa3");
+  assert.equal(convert("sa1*2", "hpp", "hkilang", hk), "s\u0101");
+  assert.equal(convert("Hi\u00f3ng-g\u014fng H\u0103k-g\u00e1-v\u00e0", "hkilang", "hpp", hk), "hiong1 gong3 hag7 ga1 va5");
+  assert.equal(convert("ngid7 teu2 ngied8 gong1 sia5", "hpp", "hkilang_numeric", hk), "ngit5 teu2 ngiet6 gong1 sia4");
+  assert.equal(convert("ngit5 teu2 ngiet6 gong1 sia4", "hkilang_numeric", "hpp", hk), "ngid7 teu2 ngied8 gong1 sia5");
+  assert.equal(
+    convert("siu3 sui3 ngiun2 giung1 kiud7 ngiug8 m1 m2 ng2 ng3", "hpp", "hkilang", hk),
+    "s\u012du s\u016di ngi\u016bn gi\u00fang ki\u016dt ngi\u00f9k \u1e3f m\u0304 n\u0304g n\u0306g",
+  );
+  assert.equal(
+    convert("s\u012du s\u016di ngi\u016bn gi\u00fang ki\u016dt ngi\u00f9k \u1e3f m\u0304 n\u0304g n\u0306g", "hkilang", "hpp", hk),
+    "siu3 sui3 ngiun2 giung1 kiud7 ngiug8 m1 m2 ng2 ng3",
+  );
 });

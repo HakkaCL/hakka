@@ -60,7 +60,8 @@ fn main() -> Result<(), hakka::HakkaError> {
 | `ipa_value` | `ipa-value`, `ipa_numeric` | `ŋin¹¹` |
 | `ipa_chao` | `ipa-chao`, `chao` | `ŋin˩˩` |
 | `gd` | `guangdong`, `gd_pinyin`, `gd-pinyin`, `meixian_pinyin` | `ngin2` |
-| `hkilang` | `hk`, `hk_assoc` | `ngit5` |
+| `hkilang` | `hk`, `hk_assoc` | `ngĭt` |
+| `hkilang_numeric` | `hkilang-numeric`, `hk_numeric`, `hkilang_num` | `ngit5` |
 
 Conversion is dialect-aware. IPA output reflects each variety's sibilant
 series, vowel qualities, and tone values:
