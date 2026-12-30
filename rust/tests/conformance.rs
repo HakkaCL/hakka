@@ -926,4 +926,12 @@ fn hkilang_diacritic_and_numeric_roundtrip() {
         convert("ngid7 teu2 ngied8 gong1 sia5", "hpp", "hkilang_numeric", hk).unwrap(),
         "ngit5 teu2 ngiet6 gong1 sia4"
     );
+    assert_eq!(
+        convert("ngid7 teu2", "hpp", "hkilang_diacritic", hk).unwrap(),
+        convert("ngid7 teu2", "hpp", "hkilang", hk).unwrap()
+    );
+    assert_eq!(
+        convert("ngid7 teu2", "hpp", "hkilang-diacritic", hk).unwrap(),
+        convert("ngid7 teu2", "hpp", "hkilang", hk).unwrap()
+    );
 }

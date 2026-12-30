@@ -100,6 +100,11 @@ def test_hkilang_bidirectional_roundtrip() -> None:
     # Sandhi target & capitalized hyphenated text
     assert convert("sa1*2", src="hpp", dst="hkilang", dialect="hk") == "s\u0101"
     assert convert("Hi\u00f3ng-g\u014fng H\u0103k-g\u00e1-v\u00e0", src="hkilang", dst="hpp", dialect="hk") == "hiong1 gong3 hag7 ga1 va5"
+    # Symmetric hkilang_diacritic alias
+    from pyhakka.phon.schemes import normalize_scheme
+    assert normalize_scheme("hkilang_diacritic") == "hkilang"
+    assert normalize_scheme("hkilang-diacritic") == "hkilang"
+    assert convert("ngid7 teu2", src="hpp", dst="hkilang_diacritic", dialect="hk") == convert("ngid7 teu2", src="hpp", dst="hkilang", dialect="hk")
 
 
 def test_extended_vowels_ae_oe() -> None:

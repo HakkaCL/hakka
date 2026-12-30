@@ -34,6 +34,8 @@ export type SchemeAlias =
   | "meixian_pinyin"
   | "hk"
   | "hk_assoc"
+  | "hkilang_diacritic"
+  | "hkilang-diacritic"
   | "hkilang-numeric"
   | "hk_numeric"
   | "hkilang_num";

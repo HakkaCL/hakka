@@ -24,7 +24,7 @@ pub fn normalize_scheme(scheme: &str) -> Result<&'static str, HakkaError> {
         "ipa_value" | "ipa-value" | "ipa_numeric" => "ipa_value",
         "ipa_chao" | "ipa-chao" | "chao" => "ipa_chao",
         "gd" | "guangdong" | "gd_pinyin" | "gd-pinyin" | "meixian_pinyin" => "gd",
-        "hkilang" | "hk" | "hk_assoc" => "hkilang",
+        "hkilang" | "hkilang_diacritic" | "hkilang-diacritic" | "hk" | "hk_assoc" => "hkilang",
         "hkilang_numeric" | "hkilang-numeric" | "hk_numeric" | "hkilang_num" => "hkilang_numeric",
         _ => {
             return Err(HakkaError::UnknownScheme {

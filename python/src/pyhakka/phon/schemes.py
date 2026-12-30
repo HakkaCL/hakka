@@ -34,6 +34,8 @@ SCHEME_ALIASES: dict[str, str] = {
     "gd-pinyin": "gd",
     "meixian_pinyin": "gd",
     "hkilang": "hkilang",
+    "hkilang_diacritic": "hkilang",
+    "hkilang-diacritic": "hkilang",
     "hk": "hkilang",
     "hk_assoc": "hkilang",
     "hkilang_numeric": "hkilang_numeric",

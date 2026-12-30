@@ -363,4 +363,12 @@ test("HKILANG diacritic and numeric bidirectional conversion", () => {
     convert("s\u012du s\u016di ngi\u016bn gi\u00fang ki\u016dt ngi\u00f9k \u1e3f m\u0304 n\u0304g n\u0306g", "hkilang", "hpp", hk),
     "siu3 sui3 ngiun2 giung1 kiud7 ngiug8 m1 m2 ng2 ng3",
   );
+  assert.equal(
+    convert("ngid7 teu2", "hpp", "hkilang_diacritic", hk),
+    convert("ngid7 teu2", "hpp", "hkilang", hk),
+  );
+  assert.equal(
+    convert("ngid7 teu2", "hpp", "hkilang-diacritic", hk),
+    convert("ngid7 teu2", "hpp", "hkilang", hk),
+  );
 });
